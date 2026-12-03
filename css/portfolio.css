@@ -877,11 +877,25 @@ body.is-standalone main.wrap { padding-top: 36px; }
 .jw-pro-steps b { color: var(--ink); }
 .jw-pro-foot { margin: auto 0 0; font-size: 12.5px; line-height: 1.7; color: var(--ink-3); }
 
+/* ===== 用户群（/portfolio/journal-workflow/#community） ===== */
+#community > .sec-head { max-width: none; }
+#community > .sec-head p { max-width: 820px; }
+.jw-comm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.jw-comm-card { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 26px 28px 24px; }
+.jw-comm-card h3 { margin: 2px 0 0; font-size: 20px; line-height: 1.35; }
+.jw-comm-card .jw-pro-actions { margin-top: auto; }
+.jw-comm-code {
+  display: block; padding: 11px 14px; border-radius: 10px;
+  background: var(--page); border: 1px solid var(--rule);
+  font: 500 12.5px/1.65 "SF Mono", Menlo, Consolas, monospace;
+  color: var(--ink); word-break: break-all; user-select: all;
+}
+
 @media (max-width: 820px) {
-  .jw-pro-grid { grid-template-columns: 1fr; }
+  .jw-pro-grid, .jw-comm-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .jw-pro-card { padding: 20px 18px; }
+  .jw-pro-card, .jw-comm-card { padding: 20px 18px; }
   .jw-pro-qr-box { grid-template-columns: 1fr; text-align: center; justify-items: center; }
   .jw-pro-actions { justify-content: center; }
 }
