@@ -860,14 +860,14 @@ body.is-standalone main.wrap { padding-top: 36px; }
 .jw-pro-qr-info p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
 .jw-pro-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .jw-pro-cta {
-  display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px;
-  border-radius: 99px; font-size: 13.5px; font-weight: 600;
-  background: var(--ink); color: var(--surface);
-  transition: background .2s, transform .2s var(--ease);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px;
+  border-radius: 10px; font-size: 13px; font-weight: 600; line-height: 1.3; white-space: nowrap;
+  background: var(--ink); color: var(--surface); border: 1px solid var(--ink); cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s, transform .2s var(--ease);
 }
-.jw-pro-cta:hover { background: var(--blue); color: var(--surface); transform: translateY(-1px); }
+.jw-pro-cta:hover { background: #30302e; border-color: #30302e; color: var(--surface); transform: translateY(-1px); }
 .jw-pro-cta.is-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--rule); }
-.jw-pro-cta.is-ghost:hover { border-color: var(--blue); color: var(--blue); background: var(--surface); }
+.jw-pro-cta.is-ghost:hover { border-color: var(--ink); color: var(--ink); background: var(--page); }
 .jw-pro-steps {
   margin: 0; padding: 12px 14px 12px 32px; border-radius: 10px;
   background: var(--page); border: 1px solid var(--rule);
