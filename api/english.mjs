@@ -158,7 +158,7 @@ export async function POST(request) {
         const c = p.contact && typeof p.contact === "object" ? { name: clip(p.contact.name, 20), kind: ["微信", "电话", "邮箱", "其他"].includes(p.contact.kind) ? p.contact.kind : "其他", value: clip(p.contact.value, 60) } : null;
         const entry = { at: new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 16).replace("T", " "), text, ...(c?.value ? { contact: c } : {}), page: clip(p.page, 10) };
         try { await feedbackPush(entry); return Response.json({ ok: true }); }
-        catch { return Response.json({ error: "反馈暂时存不进去，可以直接发邮件到 matsuriismywaifu@gmail.com" }, { status: 503 }); }
+        catch { return Response.json({ error: "反馈暂时存不进去，可以直接发邮件到 klauschen2799@gmail.com" }, { status: 503 }); }
     }
 
     if (action === "afterclass") {
