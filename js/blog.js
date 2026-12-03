@@ -17,7 +17,7 @@ toTop.replaceWith(wrapTop);
 wrapTop.append(toTop);
 function onScroll() {
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-  head.classList.toggle("scrolled", y > 8);
+  if (head) head.classList.toggle("scrolled", y > 8);
   wrapTop.classList.toggle("on", y > 600);
   if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
 }
@@ -46,7 +46,12 @@ if (!calm) for (const el of $$(".glitch")) {
 document.addEventListener("click", (e) => {
   if (e.target.closest(".to-top")) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
   const cta = e.target.closest(".cta");
-  if (cta) location.href = cta.closest("[data-href]").dataset.href;
+  if (cta && cta.tagName !== "A") {
+    const href = cta.dataset.href || cta.closest("[data-href]")?.dataset.href;
+    if (!href) return;
+    if (cta.dataset.external === "true") window.open(href, "_blank", "noopener");
+    else location.href = href;
+  }
 });
 
 /* ---------- 项目页：每个 h2 连同下面的段落收成一张卡片 ---------- */
@@ -67,10 +72,13 @@ for (const prose of $$(".prose.as-cards")) {
 
 /* ---------- 组件：orb、流光边框、金属按钮 ---------- */
 if (FX) {
-  const brand = $(".brand"), brandOrb = FX.orb("breathing", 20);
-  $(".brand-orb").append(brandOrb.el);
-  brand.addEventListener("mouseenter", () => brandOrb.set({ state: "working" }));
-  brand.addEventListener("mouseleave", () => brandOrb.set({ state: "breathing" }));
+  const brand = $(".brand"), brandSlot = $(".brand-orb");
+  if (brand && brandSlot) {
+    const brandOrb = FX.orb("breathing", 20);
+    brandSlot.append(brandOrb.el);
+    brand.addEventListener("mouseenter", () => brandOrb.set({ state: "working" }));
+    brand.addEventListener("mouseleave", () => brandOrb.set({ state: "breathing" }));
+  }
 
   for (const slot of $$(".orb-slot")) {
     const orb = FX.orb(slot.dataset.orb, +slot.dataset.size || 20, { speed: 0.7 });   // 尺寸只能是 20、32、64，别的会报错画不出来
