@@ -852,11 +852,20 @@ body.is-standalone main.wrap { padding-top: 36px; }
   display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 18px; align-items: center;
   padding: 18px; border-radius: 14px; background: #f5f5f3; border: 1px solid rgba(20, 20, 19, .09);
 }
+.jw-pro-qr-figure { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .jw-pro-qr-img {
   display: block; width: 176px; height: auto; border-radius: 14px;
   border: 1px solid rgba(20, 20, 19, .10); background: #fff;
   box-shadow: 0 2px 6px rgba(17, 17, 16, .06), 0 18px 38px -12px rgba(17, 17, 16, .28);
+  -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto;
+  pointer-events: auto;
 }
+.jw-pro-qr-cap {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 12px; line-height: 1.4; color: var(--ink-3);
+}
+.jw-pro-qr-cap a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+.jw-pro-qr-cap a:hover { color: var(--ink); }
 .jw-pro-qr-info h4 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
 .jw-pro-qr-info p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
 .jw-pro-actions { display: flex; flex-wrap: wrap; gap: 10px; }
