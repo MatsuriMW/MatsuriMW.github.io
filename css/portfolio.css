@@ -688,11 +688,11 @@
 }
 
 .jw-jump {
-  display: flex; flex-wrap: wrap; gap: 8px;
-  margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin: 22px 0 14px; padding-top: 18px; border-top: 1px solid var(--rule);
 }
 .jw-jump a {
-  display: inline-flex; align-items: center; padding: 5px 12px;
+  display: inline-flex; align-items: center; padding: 5px 8px;
   font-size: 13px; font-weight: 500; color: var(--ink-2);
   background: var(--surface); border: 1px solid var(--rule); border-radius: 99px;
   transition: border-color .2s, color .2s, background .2s, transform .2s var(--ease);
