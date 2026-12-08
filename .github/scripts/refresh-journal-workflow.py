@@ -15,8 +15,8 @@ PAGE = Path("portfolio/journal-workflow/index.html")
 SHANGHAI = ZoneInfo("Asia/Shanghai")
 APP_REPO = "outline-journal-app"
 PLUGINS = (
-    ("agent-deck", "obsidian-agent-deck", "Agent Deck"),
-    ("nautilus-spiral", "nautilus-spiral", "Nautilus Spiral"),
+    ("obsidian-agent-deck", "Agent Deck"),
+    ("nautilus-spiral", "Nautilus Spiral"),
 )
 VERSION = re.compile(r"v?(\d+\.\d+\.\d+)")
 LATEST_LABEL = '<span class="jw-latest-tag" data-i18n-en="Latest">最新</span>'
@@ -107,18 +107,18 @@ def format_app_label(version):
     return f"0.{patch:02d}" if major == 0 and minor == 0 else version
 
 
-def parse_bundled_versions(body, fallback_versions):
-    deck_v, spiral_v, pomo_v = fallback_versions
-    if m := re.search(r"Agent Deck\s+(\d+\.\d+\.\d+)", body):
-        deck_v = m[1]
-    if m := re.search(r"(?:螺旋日程|Nautilus Spiral)\s+(\d+\.\d+\.\d+)", body):
-        spiral_v = m[1]
-    if m := re.search(r"Nautilus Pomo\s+(\d+\.\d+\.\d+)", body):
-        pomo_v = m[1]
-    return deck_v, spiral_v, pomo_v
+def bundled_plugins(body):
+    versions = []
+    for zh, en in (("Agent Deck", "Agent Deck"), ("螺旋日程", "Nautilus Spiral"), ("Nautilus Pomo", "Nautilus Pomo")):
+        if match := re.search(rf"(?:{zh}|{en})\s+v?(\d+\.\d+\.\d+)", body):
+            versions.append((f"{zh} {match[1]}", f"{en} {match[1]}"))
+    if not versions:
+        return ""
+    zh, en = zip(*versions, strict=True)
+    return f'<p data-i18n-en="Bundled plugins: {", ".join(en)}.">内置插件包括{"、".join(zh)}。</p>'
 
 
-def refresh_download_section(page, app_release, fallback_versions):
+def refresh_download_section(page, app_release):
     app_version, release = app_release
     app_label = format_app_label(app_version)
     published = datetime.fromisoformat(release["published_at"]).astimezone(SHANGHAI).date()
@@ -137,7 +137,6 @@ def refresh_download_section(page, app_release, fallback_versions):
     sha_url = escape(sha_asset["browser_download_url"], quote=True)
     release_url = escape(release["html_url"], quote=True)
 
-    deck_v, spiral_v, pomo_v = parse_bundled_versions(release.get("body") or "", fallback_versions)
     subject = f"Outline%20Journal%20{app_label}%20Beta"
 
     section = (
@@ -148,8 +147,8 @@ def refresh_download_section(page, app_release, fallback_versions):
         '</div>'
         '<h2 data-i18n-en="Standalone Desktop App (Outline Journal)">独立桌面端（Outline Journal）</h2>'
         '<p data-i18n-en="Prefer an all-in-one setup without configuring Obsidian plugins? Outline Journal packages the daily outline, Agent Deck, and Nautilus Spiral workflows into a standalone macOS &amp; Windows app — still 100% local plain Markdown.">不想折腾 Obsidian 插件配置？独立桌面端直接打包了大纲日记、Agent Deck 与螺旋日程核心工作流，下载打开即用；数据仍以本地纯 Markdown 为唯一正本。</p>'
-        f'<p><span data-i18n-en="The {app_label} beta bundles Agent Deck {deck_v}, Nautilus Spiral {spiral_v}, and Nautilus Pomo {pomo_v}. Please email me if you hit a problem.">'
-        f'{app_label} 测试版内置 Agent Deck {deck_v}、螺旋日程 {spiral_v} 和 Nautilus Pomo {pomo_v}。有问题请发邮件告诉我。</span> '
+        f'{bundled_plugins(release.get("body") or "")}'
+        '<p><span data-i18n-en="The desktop app is still in beta, so you may run into bugs. If you do, feel free to email me.">桌面端目前仍是测试版，可能会遇到较多 Bug。有问题欢迎发邮件联系我。</span> '
         f'<a href="mailto:matsuriismywaifu@gmail.com?subject={subject}">matsuriismywaifu@gmail.com</a></p>'
         '</div>'
         '<div class="grid jw-dl-grid">'
@@ -211,30 +210,14 @@ def refresh_changelog(page, repo, name, recent, fallback):
     return replace_region(page, pattern, update)
 
 
-def render(page, counts, stars, recent, fallback, app_release):
-    (deck_downloads, spiral_downloads), (deck_stars, spiral_stars) = counts, stars
+def render(page, recent, fallback, app_release):
     deck_version, spiral_version = [items[0][0] for items in recent]
-    downloads, total_stars = sum(counts), sum(stars)
-    cards = (
-        '<div class="grid pf-stats pf-stats--3">'
-        f'<div><b>v{deck_version}</b><span data-i18n-en="Agent Deck Latest&lt;br&gt;Nautilus Spiral v{spiral_version}">'
-        f'Agent Deck 最新版本<br>螺旋日程 v{spiral_version}</span></div>'
-        f'<div><b data-n={downloads}>{downloads}</b><span data-i18n-en="Obsidian Community Downloads&lt;br&gt;'
-        f'Agent Deck {deck_downloads} · Spiral {spiral_downloads}">次 Obsidian 市场下载<br>'
-        f'Agent Deck {deck_downloads} · 螺旋日程 {spiral_downloads}</span></div>'
-        f'<div><b data-n={total_stars}>{total_stars}</b><span data-i18n-en="GitHub Stars (Combined)&lt;br&gt;'
-        f'Agent Deck {deck_stars} · Spiral {spiral_stars}">个 GitHub Star（合计）<br>'
-        f'Agent Deck {deck_stars} · 螺旋日程 {spiral_stars}</span></div></div>'
-    )
-    page = replace_region(
-        page, r'<div class="grid pf-stats pf-stats--3">.*?(?=<section class="pf-sec" id="download">)', cards
-    )
-    page = refresh_download_section(page, app_release, (deck_version, spiral_version, "0.2.3"))
+    page = refresh_download_section(page, app_release)
     page = replace_region(
         page, r'<span class="jw-ver-pills"><span>Agent Deck v[\d.]+</span><span>Nautilus Spiral v[\d.]+</span></span>',
         f'<span class="jw-ver-pills"><span>Agent Deck v{deck_version}</span><span>Nautilus Spiral v{spiral_version}</span></span>',
     )
-    for (_, repo, name), items, version in zip(PLUGINS, recent, (deck_version, spiral_version), strict=True):
+    for (repo, name), items, version in zip(PLUGINS, recent, (deck_version, spiral_version), strict=True):
         page = refresh_changelog(page, repo, name, items, fallback if repo == "obsidian-agent-deck" else {})
         page = replace_region(
             page, r'<span class="pj-logver">v[\d.]+</span>(?=</div><h3[^>]*>' + re.escape("螺旋日程 Nautilus Spiral" if name == "Nautilus Spiral" else name) + r'</h3>)',
@@ -245,12 +228,7 @@ def render(page, counts, stars, recent, fallback, app_release):
 
 def main():
     original = PAGE.read_bytes()
-    stats = json.loads(request("repos/obsidianmd/obsidian-releases/contents/community-plugin-stats.json", raw=True))
-    counts = [stats[plugin_id]["downloads"] for plugin_id, _, _ in PLUGINS]
-    stars = [request(f"repos/MatsuriMW/{repo}")["stargazers_count"] for _, repo, _ in PLUGINS]
-    if any(type(value) is not int or value < 0 for value in counts + stars):
-        raise ValueError("Upstream supplied an invalid download or star count")
-    recent = [releases(repo) for _, repo, _ in PLUGINS]
+    recent = [releases(repo) for repo, _ in PLUGINS]
     app_release = latest_app_release()
     try:
         fallback = change_sections(request(
@@ -260,15 +238,15 @@ def main():
         if error.code != 404:
             raise
         fallback = {}
-    updated = render(original.decode(), counts, stars, recent, fallback, app_release).encode()
-    for (_, _, name), items, downloads, stargazers in zip(PLUGINS, recent, counts, stars, strict=True):
-        print(f"{name} v{items[0][0]}: {downloads} downloads, {stargazers} stars")
+    updated = render(original.decode(), recent, fallback, app_release).encode()
+    for (_, name), items in zip(PLUGINS, recent, strict=True):
+        print(f"{name} v{items[0][0]}")
     print(f"Outline Journal v{app_release[0]}")
     if updated == original:
         print("Page already up to date.")
         return
     payload = {
-        "message": "Refresh Journal Workflow plugin statistics and releases",
+        "message": "Refresh Journal Workflow releases",
         "sha": hashlib.sha1(b"blob " + str(len(original)).encode() + b"\0" + original).hexdigest(),
         "branch": "master",
         "content": base64.b64encode(updated).decode(),
