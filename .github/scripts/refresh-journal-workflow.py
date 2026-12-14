@@ -85,7 +85,7 @@ def change_sections(markdown):
 def summary(markdown):
     bullets = []
     for line in re.findall(r"(?m)^[-*] (.+)$", markdown):
-        heading = re.match(r"\*\*(.+?)\*\*[：:]", line)
+        heading = re.match(r"\*\*(.+?)\*\*[：:。.]", line)
         if heading:
             line = heading[1].split("（[", 1)[0]
         line = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)
@@ -110,7 +110,7 @@ def format_app_label(version):
 def bundled_plugins(body):
     versions = []
     for zh, en in (("Agent Deck", "Agent Deck"), ("螺旋日程", "Nautilus Spiral"), ("Nautilus Pomo", "Nautilus Pomo")):
-        if match := re.search(rf"(?:{zh}|{en})\s+v?(\d+\.\d+\.\d+)", body):
+        if match := re.search(rf"(?:{zh}|{en})(?:\s*[（(][^）)\n]+[）)])?\s+v?(\d+\.\d+\.\d+)", body):
             versions.append((f"{zh} {match[1]}", f"{en} {match[1]}"))
     if not versions:
         return ""
