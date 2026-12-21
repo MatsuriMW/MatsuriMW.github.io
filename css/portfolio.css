@@ -844,6 +844,43 @@
 }
 .jw-dl-foot a { font-weight: 600; }
 
+/* ===== 螺旋日程 iOS 预览画廊 ===== */
+.jw-ios-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 99px; margin-bottom: 10px;
+  font: 600 11.5px/1.3 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  color: #7c4d12; background: #faecd8; border: 1px solid rgba(201,134,50,.28);
+}
+.jw-ios-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px; margin-top: 22px;
+}
+.jw-ios-shot {
+  margin: 0; display: flex; flex-direction: column; gap: 10px;
+  padding: 14px 14px 16px; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--rule);
+  transition: transform .24s var(--ease), border-color .24s var(--ease), box-shadow .24s var(--ease);
+}
+.jw-ios-shot:hover {
+  transform: translateY(-2px); border-color: rgba(0,0,0,.14);
+  box-shadow: 0 12px 28px -18px rgba(0,0,0,.22);
+}
+.jw-ios-frame {
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(0,0,0,.06); background: var(--page);
+}
+.jw-ios-frame img { display: block; width: 100%; height: auto; }
+.jw-ios-cap {
+  font-size: 13px; line-height: 1.55; color: var(--ink-2); text-align: center;
+}
+.jw-ios-cap b { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 2px; }
+@media (max-width: 860px) {
+  .jw-ios-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+@media (max-width: 460px) {
+  .jw-ios-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ===== 独立落地页顶部留白（无站点顶栏） + 螺旋日程 Pro 购买与激活区 ===== */
 html:has(body.is-standalone) { scroll-padding-top: 24px; }
 body.is-standalone main.wrap { padding-top: 36px; }
