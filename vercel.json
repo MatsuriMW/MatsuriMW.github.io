@@ -8,7 +8,11 @@
     { "source": "/projects", "destination": "/portfolio/", "permanent": true },
     { "source": "/projects/(.*)", "destination": "/portfolio/$1", "permanent": true },
     { "source": "/tags", "destination": "/archives/", "permanent": false },
-    { "source": "/tags/", "destination": "/archives/", "permanent": false }
+    { "source": "/tags/", "destination": "/archives/", "permanent": false },
+    { "source": "/aigc", "destination": "/skills/", "permanent": true },
+    { "source": "/aigc/", "destination": "/skills/", "permanent": true },
+    { "source": "/portfolio/skills", "destination": "/skills/", "permanent": true },
+    { "source": "/portfolio/skills/", "destination": "/skills/", "permanent": true }
   ],
   "rewrites": [
     { "source": "/api/policy/:path*", "destination": "/api/policy?route=:path*" }
