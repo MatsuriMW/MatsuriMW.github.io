@@ -6,8 +6,8 @@
 <title>AI 干得越快，人 review 得越累：我给 Claude Code 做了个侧栏 · 马自立的blog</title>
 
 <meta name="description" content="
-一场会话聊到第 40 轮，你接了个电话，3 分钟后回来。刚才定了什么？还有哪件事在等你拍板？你只能往上翻。
-Claude Code 一轮能改十几个文件，跑几十条命令。写代码的速度已经不是瓶颈。瓶颈落到了人身上：它做完了，你要判断做得...">
+
+2026-12-21 更新：Outline Sidebar 现已推出 Google Antigravity 原生插件版（v1.2.1）（同仓也维护 DeepSeek Harness dsh 版 v1.5.2，原 Claude Co...">
 <meta name="theme-color" content="#f6f5f1">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/blog.css">
@@ -75,14 +75,17 @@ Claude Code 一轮能改十几个文件，跑几十条命令。写代码的速�
     </div>
     <h1>AI 干得越快，人 review 得越累：我给 Claude Code 做了个侧栏</h1>
     <div class="meta-line">
-      <span><svg class="ph" aria-hidden="true"><use href="#ph-text-aa"/></svg>4,520 字</span>
-      <span><svg class="ph" aria-hidden="true"><use href="#ph-clock"/></svg>约 11 分钟读完</span>
-      <span><svg class="ph" aria-hidden="true"><use href="#ph-calendar-blank"/></svg>更新于 2026-11-03</span>
+      <span><svg class="ph" aria-hidden="true"><use href="#ph-text-aa"/></svg>5,639 字</span>
+      <span><svg class="ph" aria-hidden="true"><use href="#ph-clock"/></svg>约 14 分钟读完</span>
+      <span><svg class="ph" aria-hidden="true"><use href="#ph-calendar-blank"/></svg>更新于 2026-12-21</span>
     </div>
   </header>
 
   <div class="post-grid">
     <div class="card prose"><p><img src="/images/posts/outline-sidebar-cover.jpg" alt="AI 干得越快，人 review 得越累：我给 Claude Code 做了个侧栏"></p>
+<blockquote>
+<p><strong>2026-12-21 更新</strong>：Outline Sidebar 现已推出 <strong>Google Antigravity 原生插件版（v1.2.1）</strong>（同仓也维护 DeepSeek Harness <code>dsh</code> 版 <code>v1.5.2</code>，原 Claude Code 版止于 <code>v0.15.0</code> 归档）。设计上收敛成了零维护成本的三层只读认知目录，详见文末<a href="#update-2026-12">后续更新</a>，或直接下载 <a target="_blank" rel="noopener" href="https://github.com/MatsuriMW/outline-sidebar/releases/latest/download/outline-sidebar-antigravity-v1.2.1.zip">Antigravity 版独立压缩包</a>。</p>
+</blockquote>
 <p>一场会话聊到第 40 轮，你接了个电话，3 分钟后回来。刚才定了什么？还有哪件事在等你拍板？你只能往上翻。</p>
 <p>Claude Code 一轮能改十几个文件，跑几十条命令。写代码的速度已经不是瓶颈。瓶颈落到了人身上：它做完了，你要判断做得对不对，再决定下一步往哪走。</p>
 <p>为什么 AI 干得越快，人 review 得越累呢？</p>
@@ -155,6 +158,21 @@ Claude Code 一轮能改十几个文件，跑几十条命令。写代码的速�
 <p><strong>大纲只管看清已经发生的事；下一步怎么排，交给管整个项目的那一层。</strong> 6 号视图里的 token 和用时、第三节的验证结果，都是以后安排任务时能直接用的数据。</p>
 <p>下次被打断回来，看侧边栏。</p>
 <hr>
+<p><a id="update-2026-12"></a></p>
+<h2 id="后续更新（2026-12-21）：推出-Google-Antigravity-版"><a class="header-anchor" href="#后续更新（2026-12-21）：推出-Google-Antigravity-版">¶</a>后续更新（2026-12-21）：推出 Google Antigravity 版</h2>
+<p>这篇文章写的是最初的 Claude Code 版（后来迭代到 <code>v0.15.0</code>，现已停止维护并留在仓库归档）。之后我把这套思路带到了 <strong>Google Antigravity</strong>（<code>v1.2.1</code>）和 <strong>DeepSeek Harness（<code>dsh</code>）</strong>（<code>v1.5.2</code>），两端同仓共享零依赖的纯 ESM 核心。</p>
+<p>在重做 Antigravity 版时，我做了一次减法：砍掉了侧栏上的 20 种任务状态、验收关口和 4 秒自动发消息，把侧边栏收敛成一个<strong>零维护成本的三层只读认知目录</strong>。不需要在侧栏里手动勾选审批，它只替你守住两件事——一眼看清整场长会话的推演层级，以及切走再回来时在 3 秒内接回思路：</p>
+<ul>
+<li><strong>严格单会话隔离与零延迟自动同步</strong>：运行在官方 Sidecar（<code>sidecars/outline_pane</code>），绑定 <code>conversationId</code> 绝不串台；打开即从本地 <code>transcript.jsonl</code> 自动同步目录，首轮回复自动弹出侧栏。</li>
+<li><strong>顶部 3 秒回魂卡与三透镜</strong>：置顶显示当前话题、最新定论和待决/待复验锚点，原地切换全览 / 结论 / 待定。</li>
+<li><strong>Swarm 与子代理折叠分支树</strong>：<code>invoke_subagent</code> 和 Swarm worker 直接挂在发起轮次下面，显示模型与实时状态，支持一键跳转子会话。</li>
+<li><strong>轮次详情抽屉与后台静默 Refine</strong>：展开即可查看完整提问、回复、可点击改动文件和命令证据；点击「精细化」在后台静默调轻量模型按话题聚成最多 3 层树，零污染主对话，并保留固定与重要度标记。</li>
+<li><strong>零 Token 被动文件过期雷达</strong>：沿用了第三节「事实会过期」的思路，由被动 <code>PostToolUse</code> 钩子追踪文件与命令，改动已验证定论依赖的文件自动标低饱和赭石色「待复验」，测试重跑通过自动解除。</li>
+</ul>
+<img src="/images/posts/outline-sidebar-antigravity.png" alt="Google Antigravity 版 Outline Sidebar（v1.2.1）" width="380">
+<p><em>Google Antigravity 版侧栏（v1.2.1，暖纸浅色主题）：顶部 3 秒回魂卡、三透镜筛选、三层话题树与 Swarm 分支、文件过期「待复验」提示，以及底部加高注意力刻度尺。</em></p>
+<p>Antigravity 版可以直接从 <a target="_blank" rel="noopener" href="https://github.com/MatsuriMW/outline-sidebar/releases/tag/v1.2.1">GitHub Releases</a> 下载独立压缩包 <a target="_blank" rel="noopener" href="https://github.com/MatsuriMW/outline-sidebar/releases/latest/download/outline-sidebar-antigravity-v1.2.1.zip"><code>outline-sidebar-antigravity-v1.2.1.zip</code></a>，解压后运行 <code>agy plugin install ./outline-sidebar</code> 即可使用；三端差异与更新记录见<a href="/portfolio/outline-sidebar/">项目页</a>。</p>
+<hr>
 <h2 id="信源"><a class="header-anchor" href="#信源">¶</a>信源</h2>
 <ul>
 <li>Simon, H. A. (1971). Designing Organizations for an Information-Rich World. In M. Greenberger (Ed.), <em>Computers, Communications, and the Public Interest</em>. Johns Hopkins Press.</li>
@@ -173,7 +191,7 @@ Claude Code 一轮能改十几个文件，跑几十条命令。写代码的速�
 
   
   <div class="chips post-tags">
-    <a class="chip" href="/tags/Claude-Code/"><svg class="ph" aria-hidden="true"><use href="#ph-hash"/></svg>Claude Code</a><a class="chip" href="/tags/Agent/"><svg class="ph" aria-hidden="true"><use href="#ph-hash"/></svg>Agent</a>
+    <a class="chip" href="/tags/Claude-Code/"><svg class="ph" aria-hidden="true"><use href="#ph-hash"/></svg>Claude Code</a><a class="chip" href="/tags/Antigravity/"><svg class="ph" aria-hidden="true"><use href="#ph-hash"/></svg>Antigravity</a><a class="chip" href="/tags/Agent/"><svg class="ph" aria-hidden="true"><use href="#ph-hash"/></svg>Agent</a>
   </div>
   
 
