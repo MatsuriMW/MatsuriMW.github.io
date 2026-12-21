@@ -40,7 +40,7 @@
           <a class="menu-btn" href="/portfolio/"><svg class="ph" aria-hidden="true"><use href="#ph-github-logo"/></svg>作品集</a>
           <button class="menu-caret" type="button" aria-label="展开作品集里的项目" aria-haspopup="true" aria-expanded="false"><svg class="ph" aria-hidden="true"><use href="#ph-caret-down"/></svg></button>
           <div class="drop">
-            <a href="/portfolio/outline-sidebar/"><b>🗂 Outline Sidebar</b><span>Antigravity / dsh 会话大纲</span></a><a href="/portfolio/second-brain/"><b>🧠 第二大脑</b><span>对我的笔记库提问的 RAG</span></a><a href="/portfolio/english-prep/"><b>📝 英语备课 Agent</b><span>教培 Personal Agent</span></a><a href="/portfolio/employee-policy/"><b>🧾 企业知识库问答（生产级）</b><span>规则 + RAG + 转人工</span></a><a href="/portfolio/telegram-companion/"><b>💬 Telegram Companion</b><span>Telegram 陪伴机器人</span></a><a href="/portfolio/journal-workflow/"><b>📓 日志工作流</b><span>Agent Deck + 螺旋日程</span></a>
+            <a href="/portfolio/outline-sidebar/"><b>🗂 Outline Sidebar</b><span>Antigravity / dsh 会话认知目录</span></a><a href="/portfolio/second-brain/"><b>🧠 第二大脑</b><span>对我的笔记库提问的 RAG</span></a><a href="/portfolio/english-prep/"><b>📝 英语备课 Agent</b><span>教培 Personal Agent</span></a><a href="/portfolio/employee-policy/"><b>🧾 企业知识库问答（生产级）</b><span>规则 + RAG + 转人工</span></a><a href="/portfolio/telegram-companion/"><b>💬 Telegram Companion</b><span>Telegram 陪伴机器人</span></a><a href="/portfolio/journal-workflow/"><b>📓 日志工作流</b><span>Agent Deck + 螺旋日程 + 桌面端</span></a>
           </div>
         </div>
         
@@ -158,9 +158,9 @@
 <p><strong>大纲只管看清已经发生的事；下一步怎么排，交给管整个项目的那一层。</strong> 6 号视图里的 token 和用时、第三节的验证结果，都是以后安排任务时能直接用的数据。</p>
 <p>下次被打断回来，看侧边栏。</p>
 <hr>
-<p><a id="update-2026-12"></a></p>
+<a id="update-2026-12">
 <h2 id="后续更新（2026-12-21）：推出-Google-Antigravity-版"><a class="header-anchor" href="#后续更新（2026-12-21）：推出-Google-Antigravity-版">¶</a>后续更新（2026-12-21）：推出 Google Antigravity 版</h2>
-<p>这篇文章写的是最初的 Claude Code 版（后来迭代到 <code>v0.15.0</code>，现已停止维护并留在仓库归档）。之后我把这套思路带到了 <strong>Google Antigravity</strong>（<code>v1.2.1</code>）和 <strong>DeepSeek Harness（<code>dsh</code>）</strong>（<code>v1.5.2</code>），两端同仓共享零依赖的纯 ESM 核心。</p>
+<p>这篇文章写的是最初的 Claude Code 版（后来迭代到 <code>v0.15.0</code>，现已停止维护并留在仓库归档）。之后我把这套思路带到了 <strong>Google Antigravity</strong>（<code>v1.2.1</code>）和 <strong>DeepSeek Harness（</strong><code>dsh</code><strong>）</strong>（<code>v1.5.2</code>），两端同仓共享零依赖的纯 ESM 核心。</p>
 <p>在重做 Antigravity 版时，我做了一次减法：砍掉了侧栏上的 20 种任务状态、验收关口和 4 秒自动发消息，把侧边栏收敛成一个<strong>零维护成本的三层只读认知目录</strong>。不需要在侧栏里手动勾选审批，它只替你守住两件事——一眼看清整场长会话的推演层级，以及切走再回来时在 3 秒内接回思路：</p>
 <ul>
 <li><strong>严格单会话隔离与零延迟自动同步</strong>：运行在官方 Sidecar（<code>sidecars/outline_pane</code>），绑定 <code>conversationId</code> 绝不串台；打开即从本地 <code>transcript.jsonl</code> 自动同步目录，首轮回复自动弹出侧栏。</li>
@@ -171,7 +171,7 @@
 </ul>
 <img src="/images/posts/outline-sidebar-antigravity.png" alt="Google Antigravity 版 Outline Sidebar（v1.2.1）" width="380">
 <p><em>Google Antigravity 版侧栏（v1.2.1，暖纸浅色主题）：顶部 3 秒回魂卡、三透镜筛选、三层话题树与 Swarm 分支、文件过期「待复验」提示，以及底部加高注意力刻度尺。</em></p>
-<p>Antigravity 版可以直接从 <a target="_blank" rel="noopener" href="https://github.com/MatsuriMW/outline-sidebar/releases/tag/v1.2.1">GitHub Releases</a> 下载独立压缩包 <a target="_blank" rel="noopener" href="https://github.com/MatsuriMW/outline-sidebar/releases/latest/download/outline-sidebar-antigravity-v1.2.1.zip"><code>outline-sidebar-antigravity-v1.2.1.zip</code></a>，解压后运行 <code>agy plugin install ./outline-sidebar</code> 即可使用；三端差异与更新记录见<a href="/portfolio/outline-sidebar/">项目页</a>。</p>
+<p>Antigravity 版可以直接从 <a target="_blank" rel="noopener" href="https://github.com/MatsuriMW/outline-sidebar/releases/tag/v1.2.1">GitHub Releases</a> 下载独立压缩包 <code>outline-sidebar-antigravity-v1.2.1.zip</code>，解压后运行 <code>agy plugin install ./outline-sidebar</code> 即可使用；三端差异与更新记录见<a href="/portfolio/outline-sidebar/">项目页</a>。</p>
 <hr>
 <h2 id="信源"><a class="header-anchor" href="#信源">¶</a>信源</h2>
 <ul>
