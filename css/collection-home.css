@@ -1454,13 +1454,13 @@ body.is-collection-home.is-zh .collection-sub {
   top: 39.2%;
   left: 24.8%;
   width: 50.8%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
 }
 
 .l10-year {
   position: absolute;
-  top: 73.2%;
+  top: 75.2%;
   left: 24.8%;
   font-family: var(--cl-font-sans);
   font-size: 1.9cqw;
@@ -1471,7 +1471,7 @@ body.is-collection-home.is-zh .collection-sub {
 
 .l10-tail {
   position: absolute;
-  top: 73.2%;
+  top: 75.2%;
   right: 24.4%;
   text-align: right;
   font-family: var(--cl-font-sans);

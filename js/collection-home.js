@@ -260,8 +260,8 @@
       zh: "认知增量循环 · 白板手绘方法论",
       tag: "Delta Loop",
       tagZh: "方法论闭环",
-      medium: "Dry-Erase Marker · Studio Whiteboard",
-      mediumZh: "白板马克笔 · 工作室手稿",
+      medium: "35mm Studio Whiteboard · NB3",
+      mediumZh: "35mm 实拍白板 · NB3",
       edition: "cognitive-map · Delta Loop",
       editionZh: "Cognitive Map · 认知增量循环",
       repoUrl: "https://github.com/MatsuriMW/cognitive-map",
@@ -342,29 +342,29 @@
       defaultLayout: 10,
       date: "2026.12.21",
       src: "/images/collection-2026/plate_10.jpg",
-      title: "Bionic Prose",
-      titleLines: ["Bionic", "Prose"],
-      titleZh: "仿生阅读",
-      titleLinesZh: ["仿生", "阅读"],
-      subEnForZh: "Comprehensible Input · i+1 阅读器",
-      zh: "可理解输入 · i+1 仿生阅读版式",
-      tag: "Reading",
-      tagZh: "阅读工程",
-      medium: "Editorial Reader · Warm Parchment",
-      mediumZh: "交互式 HTML 阅读器 · 暖羊皮纸面",
+      title: "Comprehensible Input",
+      titleLines: ["Comprehensible", "Input"],
+      titleZh: "可理解输入",
+      titleLinesZh: ["可理解", "输入"],
+      subEnForZh: "comprehensible-input · 可理解输入 + 仿生阅读 Skill",
+      zh: "可理解输入 Skill · i+1 校准与仿生阅读",
+      tag: "Reading Skill",
+      tagZh: "阅读技能",
+      medium: "35mm Photographed Reader · NB3",
+      mediumZh: "35mm 实拍阅读屏 · NB3",
       edition: "comprehensible-input · v1.2",
       editionZh: "Comprehensible Input · v1.2",
       repoUrl: "https://github.com/MatsuriMW/comprehensible-input-skill",
-      line: "71k-word frequency gate calibrates dense articles to 95%–98.4% coverage with adjustable bionic reading.",
-      lineLead: "71k-word gate calibrates articles to 95%–98.4%",
-      lineTail: "for frictionless bionic reading.",
-      triplets: ["71k-word", "coverage gate for", "i+1 flow"],
-      lineZh: "71k 词频双门控将外刊校准到 95%–98.4% 覆盖率，结合仿生加粗实现无痛阅读。",
-      lineLeadZh: "71k 词频门控校准 95%–98.4% 覆盖率",
-      lineTailZh: "仿生加粗实现无痛阅读。",
-      tripletsZh: ["71k 词频表", "校准 i+1 甜点区", "仿生阅读"],
-      descZh: "无痛英文阅读套件（Comprehensible Input）产出的暖纸交互式 HTML 阅读器。先用离线 71,000+ 词频表做词汇覆盖率与句法双门控体检，把超纲外刊校准到 95%–98.4% 的 i+1 甜点区，再配合可调仿生加粗与点词英英释义，让成年人无需全篇机翻即可顺畅读完英文长文。",
-      descEn: "Interactive warm-paper HTML reader from the Comprehensible Input suite. Uses an offline 71k+ word-frequency gate to calibrate dense articles to 95%–98.4% known-word coverage with adjustable bionic bolding and click-to-define glosses.",
+      line: "An Agent Skill combining Krashen i+1 comprehensible input calibration with adjustable bionic reading.",
+      lineLead: "Combines i+1 comprehensible input calibration",
+      lineTail: "with adjustable bionic reading.",
+      triplets: ["i+1 calibration", "plus adjustable", "bionic reading"],
+      lineZh: "一套把可理解输入（i+1 校准）与仿生阅读合二为一的英文阅读 Skill。",
+      lineLeadZh: "把可理解输入（i+1 校准）与仿生阅读",
+      lineTailZh: "合二为一的英文阅读 Skill。",
+      tripletsZh: ["可理解输入", "仿生阅读", "阅读 Skill"],
+      descZh: "开源英文阅读 Skill（comprehensible-input），把「可理解输入」与「仿生阅读」两种能力打包成一套闭环工作流。先用离线 71,000+ 词频表做词汇覆盖率与句法双门控体检，把超纲外刊保留深度降维校准到 95%–98.4% 的 i+1 甜点区；再通过自带的仿生阅读（可调词首加粗、点词英英释义与离线朗读）渲染成暖纸 HTML 阅读器与 A4 阅读单，让人摆脱全篇机翻无痛读完英文长文。",
+      descEn: "Open-source English reading skill (comprehensible-input) pairing Krashen's i+1 comprehensible input with built-in bionic reading in one loop. An offline 71k+ word-frequency and syntax gate calibrates dense articles to 95%–98.4% coverage without dumbing down ideas, then renders them with adjustable bionic bolding, click-to-define English glosses, and offline TTS.",
     },
     {
       id: 12,
@@ -506,12 +506,6 @@
     <svg class="l07-flourish" viewBox="0 0 130 290" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M44 6 C 43 44, 40 78, 48 112 C 56 146, 22 140, 26 116 C 30 92, 68 96, 62 146 C 56 196, 114 236, 98 272 C 84 300, 42 252, 48 214 C 52 186, 66 176, 82 178"
         stroke="#6D6C65" stroke-width="1.25" stroke-linecap="round" opacity="0.86"/>
-    </svg>
-  `;
-
-  const SVG_STAR = `
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2.4l2.92 6.08 6.68.93-4.86 4.68 1.18 6.64L12 17.56l-5.92 3.17 1.18-6.64-4.86-4.68 6.68-.93L12 2.4z"/>
     </svg>
   `;
 
@@ -685,8 +679,7 @@
       case 10:
       default:
         inner = `
-          ${plate.isOpening ? "" : `<h2 class="l10-title">${stackedTitle}</h2>
-          <div class="l10-stars" aria-hidden="true">${SVG_STAR}${SVG_STAR}${SVG_STAR}</div>`}
+          ${plate.isOpening ? "" : `<h2 class="l10-title">${stackedTitle}</h2>`}
           <p class="l10-lead">${esc(copy.lineLead)}</p>
           <div class="l10-photo">${img}</div>
           <span class="l10-year">${esc(plate.date)}</span>
