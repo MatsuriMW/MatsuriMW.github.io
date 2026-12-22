@@ -1,0 +1,2005 @@
+/* ==========================================================================
+   MATSURI BLOG — 2026 COLLECTION HOMEPAGE (Scoped to avoid blog.css collisions)
+   ========================================================================== */
+
+body.is-collection-home,
+.cl-header,
+.cl-shell,
+#cl-lightbox {
+  --cl-paper: #FAF9F6;
+  --cl-tabletop: #F2F0EA;
+  --cl-sheet: #FFFFFF;
+  --cl-ink: #272720;
+  --cl-ink-soft: #6F6E66;
+  --cl-ink-faint: #9E9C93;
+  --cl-rule: rgba(39, 39, 32, 0.14);
+  --cl-rule-strong: rgba(39, 39, 32, 0.36);
+  --cl-darkroom: #141413;
+  --cl-accent-yellow: #EFE529;
+  --cl-collage-swatch: rgba(186, 206, 228, 0.44);
+
+  --cl-font-masthead: "Bodoni Moda", "Didot", "Bodoni 72", "Georgia", serif;
+  --cl-font-serif: "Cormorant Garamond", "Georgia", "Times New Roman", "Songti SC", serif;
+  --cl-font-serif-zh: "Noto Serif SC", "Songti SC", "STSong", "Cormorant Garamond", serif;
+  --cl-font-sans: "Inter", "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --cl-font-display: "Oswald", "DIN Condensed", "Helvetica Neue", Arial, sans-serif;
+  --cl-font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+
+  --cl-header-h: 64px;
+}
+
+body.is-collection-home {
+  margin: 0;
+  padding-top: var(--cl-header-h, 64px);
+  background: var(--cl-paper);
+  color: var(--cl-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+.cl-main {
+  overflow-x: clip;
+}
+
+.cl-header *,
+.cl-shell *,
+#cl-lightbox * {
+  box-sizing: border-box;
+}
+
+.cl-shell [hidden],
+.cl-header [hidden],
+#cl-lightbox[hidden] {
+  display: none !important;
+}
+
+.cl-shell section {
+  margin-top: 0;
+}
+
+.cl-shell img,
+#cl-lightbox img {
+  display: block;
+  max-width: 100%;
+}
+
+.cl-header a,
+.cl-shell a,
+#cl-lightbox a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cl-header button,
+.cl-shell button,
+#cl-lightbox button {
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   MATSURI EDITORIAL HEADER (.cl-header)
+   ========================================================================== */
+
+.cl-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 60;
+  background: var(--cl-paper);
+  border-bottom: 1px solid var(--cl-rule);
+}
+
+.cl-header-inner {
+  height: var(--cl-header-h);
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 40px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.cl-header-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.35vw, 22px);
+  min-width: 0;
+}
+
+.cl-nav-link {
+  position: relative;
+  font-family: var(--cl-font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--cl-ink-soft);
+  padding: 4px 0;
+  transition: color 180ms ease;
+  white-space: nowrap;
+}
+
+.cl-nav-link:hover,
+.cl-nav-link.is-active {
+  color: var(--cl-ink);
+}
+
+.cl-nav-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--cl-ink);
+}
+
+.cl-masthead {
+  font-family: var(--cl-font-masthead);
+  font-size: clamp(22px, 2.2vw, 29px);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  line-height: 1;
+  color: var(--cl-ink);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cl-header-utility {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(12px, 1.4vw, 20px);
+  font-family: var(--cl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cl-ink-soft);
+  white-space: nowrap;
+}
+
+.cl-utility-meta {
+  color: var(--cl-ink-faint);
+}
+
+.cl-utility-link {
+  color: var(--cl-ink);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: border-color 180ms ease;
+  white-space: nowrap;
+}
+
+.cl-utility-link:hover,
+.cl-utility-link.is-active {
+  border-bottom-color: var(--cl-ink);
+}
+
+.cl-mobile-menu-btn {
+  display: none;
+  justify-self: end;
+  font-family: var(--cl-font-serif);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--cl-ink);
+  padding: 6px 0;
+}
+
+.cl-mobile-nav-drawer {
+  border-top: 1px solid var(--cl-rule);
+  background: var(--cl-paper);
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cl-mobile-nav-link {
+  text-align: left;
+  font-family: var(--cl-font-sans);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--cl-ink-soft);
+  padding: 4px 0;
+}
+
+.cl-mobile-nav-link.is-active {
+  color: var(--cl-ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.cl-mobile-sep {
+  height: 1px;
+  background: var(--cl-rule);
+  margin: 2px 0;
+}
+
+/* ==========================================================================
+   COMMON EDITORIAL TYPOGRAPHY (Scoped)
+   ========================================================================== */
+
+.cl-shell .eyebrow {
+  margin: 0;
+  font-family: var(--cl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cl-ink-soft);
+}
+
+.cl-shell .text-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--cl-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cl-ink);
+  border-bottom: 1px solid var(--cl-rule-strong);
+  padding-bottom: 4px;
+  transition: border-color 180ms ease, opacity 180ms ease;
+}
+
+.cl-shell .text-action:hover {
+  border-bottom-color: var(--cl-ink);
+  opacity: 0.72;
+}
+
+.cl-shell .hairline-btn {
+  border: 1px solid var(--cl-rule-strong);
+  padding: 8px 12px;
+  font-family: var(--cl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cl-ink);
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.cl-shell .hairline-btn:hover,
+.cl-shell .hairline-btn.is-active {
+  border-color: var(--cl-ink);
+  background: var(--cl-ink);
+  color: var(--cl-paper);
+}
+
+.cl-lab-back-row {
+  margin-bottom: 4px;
+}
+
+@media (max-width: 1120px) {
+  .cl-utility-meta {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .cl-header-inner {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .cl-header-nav,
+  .cl-header-utility {
+    display: none;
+  }
+
+  .cl-masthead {
+    grid-column: 2;
+  }
+
+  .cl-mobile-menu-btn {
+    display: block;
+    grid-column: 3;
+  }
+}
+
+/* ==========================================================================
+   HOME ARTICLES BELOW 2026 COLLECTION
+   ========================================================================== */
+
+.home-articles-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 72px 24px 88px;
+  scroll-margin-top: 64px;
+}
+
+.home-articles-wrap > section {
+  margin-top: 0;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 520px) {
+  .home-articles-wrap {
+    padding: 48px 16px 64px;
+  }
+
+  .home-articles-wrap > section {
+    padding-top: 28px;
+  }
+}
+
+/* ==========================================================================
+   VIEW 1: 2026 COLLECTION — BAR, SPREADS, LOOKBOOK GRID
+   ========================================================================== */
+
+.collection-bar {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: clamp(22px, 3vw, 36px) clamp(16px, 3vw, 40px) clamp(18px, 2.4vw, 28px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  border-bottom: 1px solid var(--cl-rule);
+}
+
+.collection-sub {
+  margin: 6px 0 0;
+  font-family: var(--cl-font-serif);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--cl-ink);
+}
+
+.collection-bar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 18px;
+  row-gap: 10px;
+  font-family: var(--cl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar-divider {
+  width: 1px;
+  height: 12px;
+  background: var(--cl-rule-strong);
+}
+
+.view-label {
+  color: var(--cl-ink-faint);
+  margin-right: 4px;
+}
+
+.mode-sep {
+  color: var(--cl-rule-strong);
+}
+
+.mode-btn {
+  color: var(--cl-ink-soft);
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.mode-btn:hover,
+.mode-btn.is-active {
+  color: var(--cl-ink);
+}
+
+.mode-btn.is-active {
+  border-bottom-color: var(--cl-ink);
+}
+
+/* Collection Opening Cover (Retro 21 full-bleed plate intro) */
+.collection-opener {
+  border-bottom: 1px solid var(--cl-rule);
+  background: var(--cl-paper);
+  padding: clamp(16px, 2.2vw, 24px) clamp(12px, 2vw, 24px) clamp(20px, 2.8vw, 32px);
+}
+
+.collection-opener-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 1512px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  max-height: min(78vh, 760px);
+  overflow: hidden;
+  background: #141413;
+  cursor: pointer;
+  text-align: left;
+}
+
+.collection-opener-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.collection-opener-frame:hover img {
+  transform: scale(1.015);
+}
+
+.collection-opener-frame::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  background: linear-gradient(to top, rgba(16, 16, 14, 0.72), rgba(16, 16, 14, 0.24) 55%, transparent);
+  pointer-events: none;
+}
+
+.collection-opener-overlay {
+  position: absolute;
+  inset: auto clamp(20px, 3.2vw, 48px) clamp(20px, 3.2vw, 40px);
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  color: #FAF9F6;
+}
+
+.collection-opener-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.collection-opener-eyebrow {
+  font-family: var(--cl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(250, 249, 246, 0.76);
+}
+
+.collection-opener-title {
+  margin: 0;
+  font-family: var(--cl-font-serif);
+  font-size: clamp(30px, 4.4vw, 56px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  color: #FAF9F6;
+}
+
+.collection-opener-sub {
+  margin: 0;
+  font-family: var(--cl-font-sans);
+  font-size: clamp(12.5px, 1.1vw, 14px);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: rgba(250, 249, 246, 0.84);
+}
+
+.collection-opener-cue {
+  font-family: var(--cl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FAF9F6;
+  border-bottom: 1px solid rgba(250, 249, 246, 0.56);
+  padding-bottom: 4px;
+  white-space: nowrap;
+}
+
+/* Zine Spreads */
+.spreads-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.spread-row {
+  border-bottom: 1px solid var(--cl-rule);
+  background: var(--cl-tabletop);
+  padding: clamp(32px, 6vh, 72px) clamp(16px, 4vw, 48px);
+  min-height: calc(100vh - var(--cl-header-h));
+  scroll-margin-top: var(--cl-header-h);
+  display: flex;
+  align-items: center;
+}
+
+.spread-row.is-dark-spread {
+  background: #ECEAE3;
+}
+
+.spread-inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 96px);
+}
+
+.folio-margin {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-right: 12px;
+}
+
+.folio-index {
+  font-family: var(--cl-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--cl-ink-soft);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--cl-rule);
+}
+
+.folio-grammar {
+  font-family: var(--cl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cl-ink-faint);
+  padding-top: 12px;
+  border-top: 1px solid var(--cl-rule);
+}
+
+.folio-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.folio-title {
+  margin: 0;
+  font-family: var(--cl-font-serif);
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--cl-ink);
+}
+
+.folio-zh {
+  margin: 0;
+  font-family: var(--cl-font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--cl-ink-soft);
+}
+
+.folio-statement {
+  margin: 0;
+  padding: 2px 0 2px 14px;
+  border-left: 1px solid var(--cl-ink);
+  font-family: var(--cl-font-serif-zh);
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--cl-ink);
+}
+
+.folio-desc {
+  margin: 0;
+  font-family: var(--cl-font-sans);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.76;
+  color: var(--cl-ink-soft);
+}
+
+.folio-desc-em {
+  font-weight: 600;
+  color: var(--cl-ink);
+}
+
+body.is-collection-home.is-zh .folio-title,
+body.is-collection-home.is-zh .collection-opener-title {
+  font-family: var(--cl-font-serif-zh);
+  letter-spacing: 0.04em;
+}
+
+body.is-collection-home.is-zh .collection-sub {
+  font-family: var(--cl-font-serif-zh);
+  letter-spacing: 0.06em;
+}
+
+.folio-colophon {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  row-gap: 7px;
+  padding: 14px 0;
+  border-top: 1px solid var(--cl-rule);
+  border-bottom: 1px solid var(--cl-rule);
+  font-family: var(--cl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.folio-colophon dt {
+  color: var(--cl-ink-faint);
+}
+
+.folio-colophon dd {
+  margin: 0;
+  color: var(--cl-ink);
+  text-align: right;
+}
+
+.folio-source-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--cl-ink);
+  border-bottom: 1px solid var(--cl-rule-strong);
+  padding-bottom: 1px;
+  transition: border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+.folio-source-arrow {
+  display: inline-block;
+  font-size: 9px;
+  color: var(--cl-ink-soft);
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.folio-source-link:hover,
+.folio-source-link:focus-visible {
+  border-bottom-color: var(--cl-ink);
+  opacity: 0.72;
+  outline: none;
+}
+
+.folio-source-link:hover .folio-source-arrow,
+.folio-source-link:focus-visible .folio-source-arrow {
+  color: var(--cl-ink);
+  transform: translate(1.5px, -1.5px);
+}
+
+.folio-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.spread-sheet-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Lookbook Grid (Retro 21 3-column tight-gutter numbered gallery) */
+.lookbook-grid {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 16px clamp(12px, 2vw, 24px) 64px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lookbook-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #23221F;
+  cursor: pointer;
+}
+
+.lookbook-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+}
+
+.lookbook-item:hover img {
+  transform: scale(1.022);
+}
+
+.lookbook-item::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 84px;
+  background: linear-gradient(to top, rgba(20, 20, 18, 0.56), transparent);
+  pointer-events: none;
+}
+
+.lookbook-num {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  font-family: var(--cl-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: #FAF9F6;
+}
+
+.lookbook-label {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 2;
+  font-family: var(--cl-font-serif);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(250, 249, 246, 0.9);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.lookbook-item:hover .lookbook-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   THE PHYSICAL 5:7 ZINE SHEET — ALL 10 DOUYIN COMPOSITIONS
+   Container queries (`cqw`) keep exact poster ratios at EVERY viewport!
+   ========================================================================== */
+
+.zine-sheet {
+  position: relative;
+  width: min(100%, 540px);
+  aspect-ratio: 5 / 7;
+  background: var(--cl-sheet);
+  color: #1F1F1D;
+  overflow: hidden;
+  container-type: inline-size;
+  box-shadow: 0 22px 60px rgba(32, 30, 24, 0.08), 0 0 0 1px rgba(39, 39, 32, 0.06);
+  user-select: none;
+}
+
+.zine-sheet-trigger {
+  cursor: pointer;
+}
+
+.zine-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Full-frame contain mode for wide vector/data plates so zero callout labels clip */
+.zine-sheet.is-contain .l03-photo,
+.zine-sheet.is-contain .l05-photo,
+.zine-sheet.is-contain .l04-photo,
+.zine-sheet.is-contain .l06-photo,
+.zine-sheet.is-contain .l08-photo {
+  background: var(--contain-bg, #F4F2EC);
+}
+
+.zine-sheet.is-contain .l03-photo .zine-photo,
+.zine-sheet.is-contain .l05-photo .zine-photo,
+.zine-sheet.is-contain .l06-photo .zine-photo,
+.zine-sheet.is-contain .l08-photo .zine-photo {
+  object-fit: contain;
+}
+
+.zine-sheet.layout-05.is-contain .l05-photo {
+  background: var(--contain-bg, #0D0E10);
+}
+
+.zine-sheet.layout-04.is-contain .l04-photo {
+  background: var(--contain-bg, #0D0E10);
+  display: flex;
+  align-items: center;
+}
+
+.zine-sheet.layout-04.is-contain .l04-photo .zine-photo {
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.zine-sheet p,
+.zine-sheet h2,
+.zine-sheet figure {
+  margin: 0;
+}
+
+/* ---------- LAYOUT 01 · Calligraphic Opener (Slide 01) ---------- */
+.zine-sheet.layout-01 {
+  padding: 0;
+}
+
+.l01-photo {
+  position: absolute;
+  top: 20.5%;
+  left: 24.5%;
+  width: 51%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.l01-flourish {
+  position: absolute;
+  top: 47%;
+  left: 7%;
+  width: 56%;
+  height: 19%;
+  overflow: visible;
+}
+
+.l01-year {
+  position: absolute;
+  top: 52.8%;
+  right: 7.4%;
+  font-family: var(--cl-font-sans);
+  font-size: 2.2cqw;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: #6B6A64;
+  text-shadow: 0 0 1px rgba(39, 39, 32, 0.25);
+  white-space: nowrap;
+}
+
+.l01-title {
+  position: absolute;
+  left: 7.4%;
+  bottom: 9.2%;
+  max-width: 34%;
+  font-family: var(--cl-font-sans);
+  font-size: 2.95cqw;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: #1F1F1D;
+}
+
+.l01-caption {
+  position: absolute;
+  left: 40%;
+  right: 14%;
+  bottom: 5.8%;
+  text-align: center;
+  font-family: var(--cl-font-sans);
+  font-size: 2.15cqw;
+  font-weight: 300;
+  line-height: 1.38;
+  color: #8E8C84;
+}
+
+/* ---------- LAYOUT 02 · Gallery Baseline (Slide 02) ---------- */
+.zine-sheet.layout-02 .l02-photo {
+  position: absolute;
+  top: 33.4%;
+  left: 31%;
+  width: 53.6%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.l02-title {
+  position: absolute;
+  top: 57.3%;
+  transform: translateY(-100%);
+  left: 4.8%;
+  max-width: 24.5%;
+  font-family: var(--cl-font-sans);
+  font-size: 2.85cqw;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #1F1F1D;
+}
+
+.l02-year {
+  position: absolute;
+  top: 57.3%;
+  transform: translateY(-100%);
+  right: 4.8%;
+  font-family: var(--cl-font-sans);
+  font-size: 1.95cqw;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  color: #272720;
+  white-space: nowrap;
+}
+
+.l02-caption {
+  position: absolute;
+  top: 59.6%;
+  left: 4.8%;
+  right: 4.2%;
+  font-family: var(--cl-font-sans);
+  font-size: 1.95cqw;
+  font-weight: 300;
+  line-height: 1.35;
+  color: #9A9891;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- LAYOUT 03 · Swiss Architectural Bleed (Slide 03) ---------- */
+.zine-sheet.layout-03 .l03-photo {
+  position: absolute;
+  inset: 0 0 26.2% 0;
+  overflow: hidden;
+}
+
+.l03-band {
+  position: absolute;
+  inset: 73.8% 0 0 0;
+  background: #FFFFFF;
+  padding: 4.4cqw 7.2cqw 4.6cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.l03-title {
+  font-family: var(--cl-font-display);
+  font-size: 8.6cqw;
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  color: #292926;
+  text-transform: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8cqw;
+}
+
+.l03-reg {
+  font-family: var(--cl-font-sans);
+  font-size: 2.4cqw;
+  font-weight: 400;
+  margin-top: 0.6cqw;
+  color: #42423E;
+}
+
+.l03-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 5cqw;
+}
+
+.l03-caption {
+  max-width: 56%;
+  font-family: var(--cl-font-sans);
+  font-size: 2.15cqw;
+  font-weight: 300;
+  line-height: 1.36;
+  color: #7D7B74;
+}
+
+.l03-year {
+  font-family: var(--cl-font-sans);
+  font-size: 4.4cqw;
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: #A09F98;
+  white-space: nowrap;
+}
+
+/* ---------- LAYOUT 04 · Noir Yellow Editorial (Slide 04) ---------- */
+.zine-sheet.layout-04 {
+  background: #0F1010;
+}
+
+.zine-sheet.layout-04 .l04-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.l04-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 11, 11, 0.34) 0%,
+    rgba(10, 11, 11, 0.14) 50%,
+    rgba(10, 11, 11, 0.42) 100%
+  );
+  pointer-events: none;
+}
+
+.l04-title {
+  position: absolute;
+  top: 5.2%;
+  left: 7.4%;
+  max-width: 58%;
+  font-family: var(--cl-font-sans);
+  font-size: 8.6cqw;
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  color: var(--cl-accent-yellow);
+}
+
+.l04-lead {
+  position: absolute;
+  top: 5.6%;
+  right: 6.4%;
+  max-width: 30%;
+  text-align: right;
+  font-family: var(--cl-font-sans);
+  font-size: 3.15cqw;
+  font-weight: 400;
+  line-height: 1.24;
+  color: var(--cl-accent-yellow);
+}
+
+.l04-year {
+  position: absolute;
+  top: 48.2%;
+  left: 7.6%;
+  font-family: var(--cl-font-sans);
+  font-size: 5.4cqw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--cl-accent-yellow);
+  white-space: nowrap;
+}
+
+.l04-tail {
+  position: absolute;
+  left: 7.6%;
+  bottom: 4.4%;
+  max-width: 48%;
+  font-family: var(--cl-font-sans);
+  font-size: 3.1cqw;
+  font-weight: 400;
+  line-height: 1.22;
+  color: var(--cl-accent-yellow);
+}
+
+.l04-dot {
+  position: absolute;
+  right: 5.8%;
+  bottom: 4.8%;
+  width: 3.8cqw;
+  height: 3.8cqw;
+  border-radius: 50%;
+  background: var(--cl-accent-yellow);
+}
+
+/* ---------- LAYOUT 05 · Darkroom Monograph (Slide 05) ---------- */
+.zine-sheet.layout-05 {
+  background: var(--cl-darkroom);
+  color: #FAF9F6;
+}
+
+.l05-title {
+  position: absolute;
+  top: 4.8%;
+  left: 6.8%;
+  right: 6.8%;
+  font-family: var(--cl-font-display);
+  font-size: 8.6cqw;
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.005em;
+  color: #FFFFFF;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8cqw;
+}
+
+.l05-reg {
+  font-family: var(--cl-font-sans);
+  font-size: 2.3cqw;
+  font-weight: 400;
+  margin-top: 0.8cqw;
+  color: #D2D0C8;
+}
+
+.l05-photo {
+  position: absolute;
+  top: 12.2%;
+  left: 0;
+  right: 0;
+  height: 47.4%;
+  overflow: hidden;
+}
+
+.l05-year {
+  position: absolute;
+  top: 72.2%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--cl-font-sans);
+  font-size: 6.0cqw;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  color: #B4B3AC;
+}
+
+.l05-caption {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  bottom: 3.2%;
+  text-align: center;
+  font-family: var(--cl-font-sans);
+  font-size: 2.15cqw;
+  font-weight: 300;
+  line-height: 1.38;
+  color: #CAC8C0;
+}
+
+/* ---------- LAYOUT 06 · Japanese Art Book Split (Slide 06) ---------- */
+.l06-top-strip {
+  position: absolute;
+  top: 5.2%;
+  left: 7.4%;
+  right: 7.4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--cl-font-sans);
+  font-size: 1.95cqw;
+  font-weight: 300;
+  color: #6B6962;
+  letter-spacing: 0.01em;
+}
+
+.l06-title {
+  position: absolute;
+  top: 26.8%;
+  left: 8%;
+  right: 8%;
+  text-align: center;
+  font-family: var(--cl-font-sans);
+  font-size: 7.1cqw;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #262622;
+}
+
+.l06-caption {
+  position: absolute;
+  top: 34.4%;
+  left: 20%;
+  right: 20%;
+  text-align: center;
+  font-family: var(--cl-font-sans);
+  font-size: 2.3cqw;
+  font-weight: 300;
+  line-height: 1.35;
+  color: #63625B;
+}
+
+.l06-photo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 39.4%;
+  overflow: hidden;
+}
+
+.l06-notch {
+  position: absolute;
+  top: 60.6%;
+  left: 50%;
+  width: 5cqw;
+  height: 5cqw;
+  border-radius: 50%;
+  background: #FFFFFF;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.l06-notch::after {
+  content: "";
+  width: 1.15cqw;
+  height: 1.15cqw;
+  border-radius: 50%;
+  background: rgba(39, 39, 32, 0.22);
+}
+
+/* ---------- LAYOUT 07 · Indie Zine Collage (Slide 07) ---------- */
+.l07-year {
+  position: absolute;
+  top: 5.5%;
+  right: 6.4%;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--cl-font-sans);
+  font-size: 2.15cqw;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: #363631;
+}
+
+.l07-title {
+  position: absolute;
+  top: 32.8%;
+  left: 24.5%;
+  max-width: 34%;
+  font-family: var(--cl-font-sans);
+  font-size: 2.85cqw;
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: #262622;
+}
+
+.l07-swatch {
+  position: absolute;
+  top: 47.2%;
+  left: 17.8%;
+  width: 17.2%;
+  height: 16.6%;
+  background: var(--cl-collage-swatch);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.l07-photo {
+  position: absolute;
+  top: 40%;
+  left: 24.5%;
+  width: 50.8%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.l07-caption {
+  position: absolute;
+  top: 65.2%;
+  left: 41.8%;
+  right: 12%;
+  font-family: var(--cl-font-sans);
+  font-size: 2.15cqw;
+  font-weight: 300;
+  line-height: 1.38;
+  color: #88867E;
+}
+
+.l07-flourish {
+  position: absolute;
+  left: 4%;
+  bottom: 5.8%;
+  width: 18%;
+  height: 28%;
+  overflow: visible;
+}
+
+/* ---------- LAYOUT 08 · Exhibition Horizon (Slide 08) ---------- */
+.l08-stanza {
+  position: absolute;
+  top: 34.4%;
+  left: 7.4%;
+  max-width: 58%;
+  font-family: var(--cl-font-sans);
+  font-size: 2.9cqw;
+  font-weight: 300;
+  line-height: 1.28;
+  color: #272720;
+}
+
+.l08-year {
+  position: absolute;
+  top: 41.6%;
+  right: 7.4%;
+  font-family: var(--cl-font-sans);
+  font-size: 2.15cqw;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  color: #2F2F2A;
+  white-space: nowrap;
+}
+
+.l08-photo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 45.4%;
+  overflow: hidden;
+}
+
+/* ---------- LAYOUT 09 · Right-Bleed Swiss Grid (Slide 09) ---------- */
+.l09-year {
+  position: absolute;
+  top: 5.5%;
+  left: 7.6%;
+  font-family: var(--cl-font-sans);
+  font-size: 2.1cqw;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: #46453F;
+  white-space: nowrap;
+}
+
+.l09-dot-tr,
+.l09-dot-bl {
+  position: absolute;
+  width: 2.2cqw;
+  height: 2.2cqw;
+  border-radius: 50%;
+  background: #A8A7A1;
+}
+
+.l09-dot-tr {
+  top: 5.6%;
+  right: 7.2%;
+}
+
+.l09-dot-bl {
+  left: 7.4%;
+  bottom: 4.1%;
+}
+
+.l09-title {
+  position: absolute;
+  top: 41.2%;
+  left: 7.4%;
+  max-width: 30%;
+  font-family: var(--cl-font-sans);
+  font-size: 3cqw;
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  color: #262622;
+}
+
+.l09-photo {
+  position: absolute;
+  top: 22.4%;
+  right: 0;
+  width: 58.2%;
+  aspect-ratio: 16 / 10.6;
+  overflow: hidden;
+}
+
+.l09-lead {
+  position: absolute;
+  top: 55.4%;
+  left: 41.8%;
+  right: 12%;
+  font-family: var(--cl-font-sans);
+  font-size: 2.25cqw;
+  font-weight: 300;
+  line-height: 1.32;
+  color: #2F2F2A;
+}
+
+.l09-tail {
+  position: absolute;
+  right: 7.2%;
+  bottom: 4.2%;
+  text-align: right;
+  font-family: var(--cl-font-sans);
+  font-size: 2.25cqw;
+  font-weight: 300;
+  line-height: 1.24;
+  color: #2F2F2A;
+}
+
+/* ---------- LAYOUT 10 · Quiet Indie Photobook (Slide 10) ---------- */
+.l10-title {
+  position: absolute;
+  top: 25%;
+  left: 24.8%;
+  max-width: 34%;
+  font-family: var(--cl-font-sans);
+  font-size: 2.9cqw;
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  color: #262622;
+}
+
+.l10-stars {
+  position: absolute;
+  top: 25.3%;
+  right: 24.4%;
+  display: flex;
+  gap: 0.9cqw;
+  color: #DCDCD8;
+}
+
+.l10-stars svg {
+  width: 3.1cqw;
+  height: 3.1cqw;
+  display: block;
+}
+
+.l10-lead {
+  position: absolute;
+  top: 32.4%;
+  right: 24.4%;
+  max-width: 48%;
+  text-align: right;
+  font-family: var(--cl-font-sans);
+  font-size: 2.1cqw;
+  font-weight: 300;
+  line-height: 1.32;
+  color: #363631;
+}
+
+.l10-photo {
+  position: absolute;
+  top: 39.2%;
+  left: 24.8%;
+  width: 50.8%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.l10-year {
+  position: absolute;
+  top: 73.2%;
+  left: 24.8%;
+  font-family: var(--cl-font-sans);
+  font-size: 1.9cqw;
+  font-weight: 300;
+  color: #5C5B55;
+  white-space: nowrap;
+}
+
+.l10-tail {
+  position: absolute;
+  top: 73.2%;
+  right: 24.4%;
+  text-align: right;
+  font-family: var(--cl-font-sans);
+  font-size: 2.25cqw;
+  font-weight: 300;
+  color: #363631;
+}
+
+/* Refined CJK typography inside the 5:7 Zine sheets */
+.zine-sheet.is-zh .l01-title,
+.zine-sheet.is-zh .l02-title,
+.zine-sheet.is-zh .l07-title,
+.zine-sheet.is-zh .l09-title,
+.zine-sheet.is-zh .l10-title {
+  font-family: var(--cl-font-serif-zh);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.24;
+}
+
+.zine-sheet.is-zh .l03-title,
+.zine-sheet.is-zh .l05-title {
+  font-family: var(--cl-font-sans);
+  font-size: 7.4cqw;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.06;
+}
+
+.zine-sheet.is-zh .l04-title {
+  font-size: 7.4cqw;
+  line-height: 1.14;
+  letter-spacing: 0.02em;
+}
+
+.zine-sheet.is-zh .l06-title {
+  font-family: var(--cl-font-serif-zh);
+  font-size: 6.4cqw;
+  letter-spacing: 0.06em;
+}
+
+.zine-sheet.is-zh .l08-stanza {
+  font-family: var(--cl-font-serif-zh);
+  font-size: 2.7cqw;
+  line-height: 1.56;
+}
+
+.zine-sheet.is-zh .l10-lead,
+.zine-sheet.is-zh .l10-tail {
+  font-size: 2.05cqw;
+  letter-spacing: 0.02em;
+}
+
+.zine-sheet.is-zh .l10-tail {
+  max-width: 38%;
+}
+
+.zine-sheet.is-zh .l02-caption {
+  font-size: 2.05cqw;
+  letter-spacing: 0.01em;
+}
+
+/* Subtle transition when swapping inside 10-Layout Lab — fits cleanly above desktop fold */
+.lab-sheet-mount .zine-sheet {
+  width: min(100%, 520px, calc((100vh - 190px) * 5 / 7));
+  animation: sheetReveal 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sheetReveal {
+  from {
+    opacity: 0.65;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   VIEW 2: 10-LAYOUT LAB
+   ========================================================================== */
+
+.lab-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 56px) clamp(16px, 3.5vw, 48px) clamp(48px, 7vw, 88px);
+  display: grid;
+  grid-template-columns: minmax(280px, 390px) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.lab-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.lab-title {
+  margin: 8px 0 10px;
+  font-family: var(--cl-font-serif);
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 400;
+  line-height: 1.06;
+}
+
+.lab-desc {
+  margin: 0;
+  font-family: var(--cl-font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--cl-ink-soft);
+}
+
+.lab-block {
+  border-top: 1px solid var(--cl-rule);
+  padding-top: 16px;
+}
+
+.lab-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-family: var(--cl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--cl-ink-faint);
+}
+
+.lab-specimen-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--cl-rule);
+}
+
+.specimen-item {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--cl-rule);
+  text-align: left;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.specimen-item:hover {
+  background: rgba(39, 39, 32, 0.035);
+}
+
+.specimen-item.is-active {
+  background: var(--cl-ink);
+  color: var(--cl-paper);
+}
+
+.specimen-num {
+  font-family: var(--cl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--cl-ink-faint);
+}
+
+.specimen-item.is-active .specimen-num,
+.specimen-item.is-active .specimen-tag {
+  color: rgba(250, 249, 246, 0.72);
+}
+
+.specimen-name {
+  font-family: var(--cl-font-serif);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.specimen-tag {
+  font-family: var(--cl-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--cl-ink-faint);
+  text-transform: uppercase;
+}
+
+.lab-layout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.layout-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--cl-rule);
+  text-align: left;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.layout-chip:hover {
+  border-color: var(--cl-ink);
+}
+
+.layout-chip.is-active {
+  background: var(--cl-ink);
+  border-color: var(--cl-ink);
+  color: var(--cl-paper);
+}
+
+.layout-chip-num {
+  font-family: var(--cl-font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--cl-ink-faint);
+}
+
+.layout-chip.is-active .layout-chip-num {
+  color: rgba(250, 249, 246, 0.72);
+}
+
+.layout-chip-name {
+  font-family: var(--cl-font-sans);
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lab-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.lab-inspect-row {
+  padding-top: 2px;
+}
+
+.lab-stage {
+  position: sticky;
+  top: calc(var(--cl-header-h) + 28px);
+  background: var(--cl-tabletop);
+  padding: clamp(20px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid var(--cl-rule);
+}
+
+.lab-stage-meta {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--cl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cl-ink-soft);
+}
+
+.lab-sheet-mount {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+
+/* ==========================================================================
+   FULL-BLEED LIGHTBOX
+   ========================================================================== */
+
+.cl-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 120;
+  background: #121210;
+  color: #FAF9F6;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(14px, 2.5vw, 28px);
+  gap: 16px;
+}
+
+.cl-lightbox-top,
+.cl-lightbox-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.cl-lightbox-meta {
+  font-family: var(--cl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(250, 249, 246, 0.65);
+}
+
+.cl-lightbox-title-text {
+  font-family: var(--cl-font-serif);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+
+.cl-lightbox-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cl-lightbox-btn {
+  font-family: var(--cl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FAF9F6;
+  border-bottom: 1px solid rgba(250, 249, 246, 0.35);
+  padding-bottom: 3px;
+}
+
+.cl-lightbox-btn:hover {
+  border-bottom-color: #FAF9F6;
+}
+
+.cl-lightbox-repo-link {
+  color: #FAF9F6;
+  border-bottom: 1px solid rgba(250, 249, 246, 0.35);
+  padding-bottom: 2px;
+  transition: border-color 180ms ease, opacity 180ms ease;
+}
+
+.cl-lightbox-repo-link:hover,
+.cl-lightbox-repo-link:focus-visible {
+  border-bottom-color: #FAF9F6;
+  opacity: 0.85;
+  outline: none;
+}
+
+.cl-lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 clamp(24px, 6vw, 72px);
+}
+
+.cl-lightbox-figure {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cl-lightbox-figure img {
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.cl-lightbox-figure.is-zoomed {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 76vh;
+  overflow: auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.cl-lightbox-figure.is-zoomed img {
+  max-width: none;
+  max-height: none;
+  width: min(2400px, 185vw);
+  height: auto;
+  cursor: zoom-out;
+}
+
+.cl-lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  color: rgba(250, 249, 246, 0.8);
+  font-family: var(--cl-font-mono);
+  font-size: 18px;
+  border: 1px solid rgba(250, 249, 246, 0.24);
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.cl-lightbox-arrow:hover {
+  background: #FAF9F6;
+  color: #141413;
+}
+
+.cl-lightbox-arrow-left { left: 0; }
+.cl-lightbox-arrow-right { right: 0; }
+
+.cl-lightbox-caption {
+  font-family: var(--cl-font-serif);
+  font-size: 14px;
+  font-style: italic;
+  color: rgba(250, 249, 246, 0.78);
+  text-align: right;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .spread-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 580px;
+  }
+
+  .spread-row {
+    min-height: auto;
+    padding: 36px 20px 44px;
+  }
+
+  .folio-margin {
+    order: 2;
+    padding-right: 0;
+    gap: 14px;
+  }
+
+  .spread-sheet-wrap {
+    order: 1;
+  }
+
+  .folio-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .lab-shell {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .lab-stage {
+    position: static;
+    order: -1;
+  }
+
+  .lookbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+
+
+}
+
+@media (max-width: 780px) {
+
+
+  .collection-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .collection-opener-frame {
+    aspect-ratio: 4 / 3;
+    max-height: 62vh;
+  }
+
+  .collection-opener-frame::after {
+    height: 70%;
+    background: linear-gradient(to top, rgba(14, 14, 12, 0.86), rgba(14, 14, 12, 0.45) 56%, transparent);
+  }
+
+  .collection-opener-overlay {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .bar-divider {
+    display: none;
+  }
+
+  .lookbook-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+
+
+
+  .cl-lightbox-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cl-lightbox-caption {
+    text-align: left;
+  }
+
+  .cl-lightbox-stage {
+    padding: 0;
+  }
+
+  .cl-lightbox-arrow {
+    top: auto;
+    bottom: 8px;
+    transform: none;
+    background: rgba(20, 20, 18, 0.72);
+  }
+}
