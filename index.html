@@ -51,10 +51,6 @@
 
     <div class="cl-header-utility">
       <span class="cl-utility-meta">ISSUE 01 · 2026</span>
-      
-      <button class="cl-utility-link" data-cl-nav="lab" type="button">10-LAYOUT LAB</button>
-      
-      <a class="cl-utility-link" href="#home-articles">文章 ↓</a>
     </div>
 
     <button class="cl-mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false">MENU</button>
@@ -75,18 +71,12 @@
     
     <a class="cl-mobile-nav-link" href="/about/">关于</a>
     
-    <div class="cl-mobile-sep" aria-hidden="true"></div>
-    
-    <button class="cl-mobile-nav-link" data-cl-nav="lab" type="button">10-LAYOUT LAB</button>
-    
-    <a class="cl-mobile-nav-link" href="#home-articles">文章 ↓</a>
   </div>
 </header>
 
 <main class="cl-main">
-
 <div class="cl-shell" id="cl-shell">
-  <!-- VIEW 1: 2026 COLLECTION (Default) -->
+  <!-- 2026 COLLECTION -->
   <section id="cl-collection" class="view is-active" aria-label="2026 Collection">
     <div class="collection-bar">
       <div class="collection-bar-left">
@@ -113,55 +103,6 @@
     <div id="lookbook-container" class="lookbook-grid" hidden></div>
   </section>
 
-  <!-- VIEW 2: 10-LAYOUT LAB -->
-  <section id="cl-lab" class="view" aria-label="10-Layout Lab" hidden>
-    <div class="lab-shell">
-      <aside class="lab-controls">
-        <div class="cl-lab-back-row">
-          <button id="cl-lab-back-btn" class="text-action" type="button">← 返回 2026 年度合集</button>
-        </div>
-        <div class="lab-head">
-          <p class="eyebrow" id="lab-eyebrow">版式实验</p>
-          <h1 class="lab-title" id="lab-title">同一标本，十种文法</h1>
-          <p class="lab-desc" id="lab-desc">任选一张图板，在十套编辑排版语法之间实时重排。</p>
-        </div>
-
-        <div class="lab-block">
-          <div class="lab-block-head">
-            <span id="lab-specimen-head">选择标本 (01–15)</span>
-            <span class="lab-hint">↑ / ↓</span>
-          </div>
-          <div id="lab-specimen-list" class="lab-specimen-list" role="listbox" aria-label="Select Specimen"></div>
-        </div>
-
-        <div class="lab-block">
-          <div class="lab-block-head">
-            <span id="lab-grammar-head">版式语法 (01–10)</span>
-            <span class="lab-hint">← / →</span>
-          </div>
-          <div id="lab-layout-grid" class="lab-layout-grid" role="group" aria-label="Select Layout"></div>
-        </div>
-
-        <div class="lab-actions">
-          <button id="lab-prev-btn" class="hairline-btn" type="button">← PREV</button>
-          <button id="lab-auto-btn" class="hairline-btn" type="button" aria-pressed="false">AUTO FLIP</button>
-          <button id="lab-next-btn" class="hairline-btn" type="button">NEXT →</button>
-        </div>
-        <div class="lab-inspect-row">
-          <button id="lab-inspect-btn" class="text-action" type="button">查看原图 +</button>
-        </div>
-      </aside>
-
-      <div class="lab-stage">
-        <div class="lab-stage-meta">
-          <span id="lab-stage-left">图板 01 / 15</span>
-          <span id="lab-stage-right">版式 01 · 笔势开篇</span>
-        </div>
-        <div id="lab-sheet-mount" class="lab-sheet-mount"></div>
-      </div>
-    </div>
-  </section>
-
   <!-- Full-Bleed Inspection Lightbox -->
   <div id="cl-lightbox" class="cl-lightbox" role="dialog" aria-modal="true" aria-label="Plate Inspection" hidden>
     <div class="cl-lightbox-top">
@@ -170,7 +111,6 @@
       <div class="cl-lightbox-top-actions">
         <button id="cl-lightbox-finish-btn" class="cl-lightbox-btn" type="button" hidden>查看原图</button>
         <button id="cl-lightbox-zoom-btn" class="cl-lightbox-btn" type="button" aria-pressed="false">ZOOM 2×</button>
-        <button id="cl-lightbox-lab-btn" class="cl-lightbox-btn" type="button">10-LAYOUT LAB →</button>
         <button id="cl-lightbox-close-btn" class="cl-lightbox-btn" type="button" aria-label="Close">CLOSE ×</button>
       </div>
     </div>
@@ -186,160 +126,6 @@
       <span id="cl-lightbox-line" class="cl-lightbox-caption"></span>
     </div>
   </div>
-</div>
-
-
-<div class="wrap home-articles-wrap" id="home-articles">
-  <section>
-    <div class="sec-head"><h2><svg class="ph" aria-hidden="true"><use href="#ph-book-open"/></svg>文章</h2><p>一共 25 篇，写得比较杂；按主题挑着看可以去「<a href="/categories/">分类</a>」。</p></div>
-    <div class="grid g2">
-      
-<a class="card post-card beam" href="/2026/11/27/context-layer-trilemma/">
-  <div class="eyebrow">
-    <span class="kind">技术写作</span>
-    <time datetime="2026-11-27T08:40:00.000Z">2026-11-27</time>
-    <span>· 1 分钟</span>
-  </div>
-  <h3>context layer 的不可能三角</h3>
-  <p>撰写中……
-</p>
-  <span class="more">阅读全文<svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg></span>
-</a>
-
-<a class="card post-card beam" href="/2026/11/02/outline-sidebar/">
-  <div class="eyebrow">
-    <span class="kind">技术写作</span>
-    <time datetime="2026-11-02T14:30:00.000Z">2026-11-02</time>
-    <span>· 14 分钟</span>
-  </div>
-  <h3>AI 干得越快，人 review 得越累：我给 Claude Code 做了个侧栏</h3>
-  <p>
-
-2026-12-21 更新：Outline Sidebar 现已推出 Google Antigravity 原生插件版（v1.2.1）（同仓也维护 DeepSeek Harness dsh 版 v1.5.2，原...</p>
-  <span class="more">阅读全文<svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg></span>
-</a>
-
-<a class="card post-card beam" href="/2026/10/15/claude-code-token/">
-  <div class="eyebrow">
-    <span class="kind">技术写作</span>
-    <time datetime="2026-10-15T01:00:00.000Z">2026-10-15</time>
-    <span>· 2 分钟</span>
-  </div>
-  <h3>Claude Code 的使用实践之如何节省 token</h3>
-  <p>
-简单版结论：要多开新窗口，不要吝啬，应开尽开。
-
-
-写记忆库 ➕ 换窗能有效节省 token。
-
-为什么呢？因为模型有个缓存过期时间（TTL）的概念，类似于商品的保质期。保质期内消息新鲜，发消息便宜，此时缓存被命...</p>
-  <span class="more">阅读全文<svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg></span>
-</a>
-
-<a class="card post-card beam" href="/2026/09/17/outfit-subjectivity/">
-  <div class="eyebrow">
-    <span class="kind">杂谈</span>
-    <time datetime="2026-09-17T04:00:00.000Z">2026-09-17</time>
-    <span>· 5 分钟</span>
-  </div>
-  <h3>穿搭与非均质的主体性</h3>
-  <p>
-入门穿搭的最无脑的方式就是把每个牌子的经典单品 / 定番都试一遍。工装看卡哈特 / 李维斯 / 红翼，国内绅装看 carmurat、full monty、mayor。国潮看 cd，oclin，kkrs，美式复古看...</p>
-  <span class="more">阅读全文<svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg></span>
-</a>
-
-<a class="card post-card beam" href="/2026/09/16/price-signal/">
-  <div class="eyebrow">
-    <span class="kind">杂谈</span>
-    <time datetime="2026-09-16T04:00:00.000Z">2026-09-16</time>
-    <span>· 2 分钟</span>
-  </div>
-  <h3>让思想获得价格信号</h3>
-  <p>
-一个人把自己的思考和想法发到社媒上，就是把它们放到了交易市场上。
-社交媒体和股市一样，有多、空、量、价，流动性。这是一个开放的注意力市场，点赞、收藏、转发、评论，拉黑，都可以看作不同类型的市场反馈。
-
-多头是点赞...</p>
-  <span class="more">阅读全文<svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg></span>
-</a>
-
-<a class="card post-card beam" href="/2025/12/22/english1/">
-  <div class="eyebrow">
-    <span class="kind">英语</span>
-    <time datetime="2025-12-22T11:49:43.000Z">2025-12-22</time>
-    <span>· 10 分钟</span>
-  </div>
-  <h3>学英语的三种方式</h3>
-  <p>学英语这件事在中国要面对的评分体系太多，你想走评价体系，想在哪个评价体系里获得最高分，那么就要针对这个体系进行特训。这些常见的评价体系包括: 应试教育英语、欧标[1]、GRE/托福/雅思、CATTI[2]等等，而他...</p>
-  <span class="more">阅读全文<svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg></span>
-</a>
-
-<a class="card post-card beam" href="/2025/10/31/levis517/">
-  <div class="eyebrow">
-    <span class="kind">穿搭</span>
-    <time datetime="2025-10-30T16:00:00.000Z">2025-10-31</time>
-    <span>· 2 分钟</span>
-  </div>
-  <h3>聊聊微喇牛仔裤（以 levis 517 为例）</h3>
-  <p>
-
-
-
-
-
-
-
-⭐优点:
-提高腰线拉伸下半身比例，拉长小腿显腿长，对 o 型腿的修饰作用尤其好
-⭐量感:
-517 是一个中偏大一点的量感，能给匀称/偏瘦的人的下半身增加一定的力量感，类似于给西裤加上翻边之后起到的视...</p>
-  <span class="more">阅读全文<svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg></span>
-</a>
-
-<a class="card post-card beam" href="/2024/08/07/english2/">
-  <div class="eyebrow">
-    <span class="kind">英语</span>
-    <time datetime="2024-08-06T16:00:00.000Z">2024-08-07</time>
-    <span>· 6 分钟</span>
-  </div>
-  <h3>从中学英语的角度聊语义和语用</h3>
-  <p>对于一个中学生，为什么迟迟无法在英语考试中获得高分？
-这个问题可以从很多个角度来解释，不过据我观察，其中一个很直接的原因是: 学生不知道。比如学生不知道原本学过的课内单词原来还可以这样用，比如不知道一句英文表达在实...</p>
-  <span class="more">阅读全文<svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg></span>
-</a>
-
-<a class="card post-card beam" href="/2023/10/17/english3/">
-  <div class="eyebrow">
-    <span class="kind">英语</span>
-    <time datetime="2023-10-16T16:00:00.000Z">2023-10-17</time>
-    <span>· 11 分钟</span>
-  </div>
-  <h3>你为什么记不住长单词</h3>
-  <p>太长不看:
-
-人类大脑在进行高级认知活动时受限于工作记忆(working memory) 的容量，而工作记忆的平均大小为 4 个组块(chunk)[1]。因此，当尝试一次性记忆超过 5 个字母的单词时，学生普遍感到...</p>
-  <span class="more">阅读全文<svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg></span>
-</a>
-
-<a class="card post-card beam" href="/2022/11/20/Markdown/">
-  <div class="eyebrow">
-    <span class="kind">数字工具箱</span>
-    <time datetime="2022-11-19T16:00:00.000Z">2022-11-20</time>
-    <span>· 3 分钟</span>
-  </div>
-  <h3>Markdown 输入的一些小技巧</h3>
-  <p>Markdown 作为一种由 HTML 语言演变而来的一种轻量级标记语言，大量的 Markdown 编辑器也支持嵌入一些原生的 HTML 标记。 如果你需要实现一些正常情况下 Markdown 不支持的功能，可以转...</p>
-  <span class="more">阅读全文<svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg></span>
-</a>
-
-    </div>
-    
-<nav class="pager">
-  <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><a class="extend next" rel="next" href="/page/2/">下一页</a>
-</nav>
-
-
-  </section>
 </div>
 
 </main>

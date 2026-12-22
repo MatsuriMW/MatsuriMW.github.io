@@ -6,19 +6,6 @@
 (() => {
   "use strict";
 
-  const LAYOUTS = [
-    { id: 1, key: "01", name: "Calligraphic Opener", short: "Calligraphic", nameZh: "笔势开篇", shortZh: "笔势" },
-    { id: 2, key: "02", name: "Gallery Baseline", short: "Baseline", nameZh: "展墙基线", shortZh: "基线" },
-    { id: 3, key: "03", name: "Swiss Architectural Bleed", short: "Swiss Bleed", nameZh: "瑞士出血", shortZh: "出血" },
-    { id: 4, key: "04", name: "Noir Yellow Editorial", short: "Noir Yellow", nameZh: "暗夜黄字", shortZh: "暗夜黄" },
-    { id: 5, key: "05", name: "Darkroom Monograph", short: "Darkroom", nameZh: "暗房专论", shortZh: "暗房" },
-    { id: 6, key: "06", name: "Japanese Art Book Split", short: "Horizon Notch", nameZh: "日系留白", shortZh: "留白" },
-    { id: 7, key: "07", name: "Indie Zine Collage", short: "Zine Collage", nameZh: "独立拼贴", shortZh: "拼贴" },
-    { id: 8, key: "08", name: "Exhibition Horizon", short: "Quiet Stanza", nameZh: "静谧诗行", shortZh: "诗行" },
-    { id: 9, key: "09", name: "Right-Bleed Swiss Grid", short: "Right Bleed", nameZh: "右翼网格", shortZh: "右翼" },
-    { id: 10, key: "10", name: "Quiet Indie Photobook", short: "Photobook", nameZh: "摄影画册", shortZh: "画册" },
-  ];
-
   const PLATES = [
     {
       id: 1,
@@ -310,31 +297,33 @@
       id: 10,
       num: "10",
       defaultLayout: 9,
-      date: "2026.12.14",
+      contain: true,
+      containBg: "#F8F6F2",
+      date: "2026.12.02",
       src: "/images/collection-2026/plate_09.jpg",
-      title: "Signals & Strata",
-      titleLines: ["Signals", "& Strata"],
-      titleZh: "信号与地层",
-      titleLinesZh: ["信号与", "地层"],
-      subEnForZh: "Agent Deck · 刻度尺与墨迹流图",
-      zh: "Agent Deck · 刻度尺与手绘流图",
-      tag: "Workbench",
-      tagZh: "协作看板",
-      medium: "Composite Tape · Archival Stone",
-      mediumZh: "复合纸带 · 档案石材底板",
-      edition: "agent-deck · v1.26.0+",
-      editionZh: "Agent Deck · v1.26.0+",
+      title: "Memory Graph",
+      titleLines: ["Memory", "Graph"],
+      titleZh: "记忆知识图谱",
+      titleLinesZh: ["记忆知识", "图谱"],
+      subEnForZh: "Agent Deck · 记忆 MCP 知识图谱",
+      zh: "Agent Deck · 编辑室纸墨记忆网络",
+      tag: "Memory MCP",
+      tagZh: "记忆图谱",
+      medium: "Canvas 2D · Morandi Paper & Ink",
+      mediumZh: "Canvas 2D · 莫兰迪纸墨聚类",
+      edition: "agent-deck · Memory MCP",
+      editionZh: "Agent Deck · 记忆 MCP",
       repoUrl: "https://github.com/MatsuriMW/obsidian-agent-deck",
-      line: "Unifies 22 local AI clients: top status bars jump straight to board cards above a 30-day ink effort stream.",
-      lineLead: "Unifies 22 local AI clients with jumpable board bars,",
-      lineTail: "paired with a 30-day ink stream.",
-      triplets: ["22 clients", "on one calm", "workbench"],
-      lineZh: "聚合 22 种本地 AI 客户端，上方色块直达看板列，下方墨迹流带回溯三十日工时。",
-      lineLeadZh: "聚合 22 种本地 AI 客户端，上方色块直达看板列，",
-      lineTailZh: "墨迹流带回溯三十日工时。",
-      tripletsZh: ["22 种代理", "色块直达看板", "墨迹流带"],
-      descZh: "Agent Deck 跨笔记项目任务看板的顶部注意力刻度尺与螺旋日程墨迹流图组合。Agent Deck 聚合本地 22 种 AI 客户端会话，上方语义色块与看板列 1:1 对应、支持置顶与一键跳转，下方墨迹流带回溯三十日项目工时。",
-      descEn: "Composite plate pairing Agent Deck's cross-note task-board Attention Ruler with Nautilus Spiral's Ink streamgraph. Unifies 22 local AI clients into 1:1 Kanban status bars above a 30-day effort stream.",
+      line: "Projects verified Dream memories into a Morandi paper-and-ink graph linking preferences, project rules, concepts, and superseding chains.",
+      lineLead: "Projects verified Dream memories into a paper-and-ink graph,",
+      lineTail: "linking projects, concepts, and superseding chains.",
+      triplets: ["Memory MCP", "Morandi paper", "cluster graph"],
+      lineZh: "把跨客户端沉淀的 AI 记忆映射为莫兰迪纸墨图谱，项目聚类、概念关联与替代链路一目了然。",
+      lineLeadZh: "把跨客户端沉淀的 AI 记忆映射为莫兰迪纸墨图谱，",
+      lineTailZh: "聚类、概念与替代链路一目了然。",
+      tripletsZh: ["记忆 MCP", "莫兰迪纸墨", "项目聚类图谱"],
+      descZh: "Agent Deck 记忆 MCP 内置的「记忆知识图谱」独立视图（编辑室莫兰迪纸墨皮肤 · 项目聚类布局），实拍自主库实时网络。自动读取跨客户端沉淀的一文一条记忆笔记，按偏好、项目经验、事实与待验证规律分簇，并用实线标出来源笔记、虚线箭头标出记忆替代演化，帮人一眼看清 AI 长期记忆的结构与冲突。",
+      descEn: "Standalone Memory Knowledge Graph inside Agent Deck's Memory MCP (Editorial Morandi paper-and-ink skin, Project Cluster layout) captured live from the vault. Clusters verified memories by preference, project experience, facts, and pending rules while tracing source notes and superseding chains.",
     },
     {
       id: 11,
@@ -555,14 +544,6 @@
     return `<p class="folio-desc">${esc(before)}<strong class="folio-desc-em">${esc(emphasis)}</strong>${esc(after)}</p>`;
   }
 
-  function getLayoutLabel(layout) {
-    const isZh = state.lang === "zh";
-    return {
-      name: isZh && layout.nameZh ? layout.nameZh : layout.name,
-      short: isZh && layout.shortZh ? layout.shortZh : layout.short,
-    };
-  }
-
   function getPlateContainBg(plate) {
     if (state.plateFinish === "editorial" && plate.srcEnhanced && plate.containBgEnhanced) {
       return plate.containBgEnhanced;
@@ -572,12 +553,11 @@
 
   /**
    * Single source-of-truth renderer for all 10 Douyin Zine compositions.
-   * Used identically in both ZINE SPREADS and 10-LAYOUT LAB.
    */
   function renderZineSheetHTML(plate, layoutId, opts = {}) {
     const isZh = state.lang === "zh";
     const copy = getPlateCopy(plate);
-    const useContain = plate.contain && [3, 4, 5, 6, 8].includes(layoutId);
+    const useContain = plate.contain && [3, 4, 5, 6, 8, 9].includes(layoutId);
     const containBg = useContain ? getPlateContainBg(plate) : "";
     const cls = `zine-sheet layout-${String(layoutId).padStart(2, "0")}${isZh ? " is-zh" : ""}${useContain ? " is-contain" : ""}${opts.clickable ? " zine-sheet-trigger" : ""}`;
     const styleAttr = containBg ? `style="--contain-bg:${esc(containBg)}"` : "";
@@ -695,13 +675,9 @@
      APP STATE
      ======================================================================== */
   const state = {
-    view: "collection",
     collectionMode: "spreads",
     plateFinish: "editorial",
     lang: "zh",
-    labPlateId: 1,
-    labLayoutId: 1,
-    autoFlipTimer: null,
     lightboxIdx: -1,
     lightboxZoom: false,
   };
@@ -728,21 +704,10 @@
   if (!shellEl) return;
 
   /* DOM refs */
-  const views = {
-    collection: document.getElementById("cl-collection"),
-    lab: document.getElementById("cl-lab"),
-  };
-
   const collectionOpenerEl = document.getElementById("collection-opener");
   const collectionOpenerBtn = document.getElementById("collection-opener-btn");
   const spreadsEl = document.getElementById("spreads-container");
   const lookbookEl = document.getElementById("lookbook-container");
-  const labSpecimenListEl = document.getElementById("lab-specimen-list");
-  const labLayoutGridEl = document.getElementById("lab-layout-grid");
-  const labSheetMountEl = document.getElementById("lab-sheet-mount");
-  const labStageLeftEl = document.getElementById("lab-stage-left");
-  const labStageRightEl = document.getElementById("lab-stage-right");
-  const labAutoBtn = document.getElementById("lab-auto-btn");
 
   const lightboxEl = document.getElementById("cl-lightbox");
   const lightboxFigure = lightboxEl.querySelector(".cl-lightbox-figure");
@@ -778,13 +743,6 @@
     setText("opener-title", isZh ? "2026 年度合集" : "2026 Collection");
     setText("opener-sub", isZh ? "十五幅关于注意力、记忆与时间的微观研究。" : "Fifteen macro studies in attention, memory, and time.");
     setText("opener-cue", isZh ? "进入图板 ↓" : "ENTER PLATES ↓");
-    setText("lab-eyebrow", isZh ? "版式实验" : "TYPOGRAPHIC EXPERIMENT");
-    setText("lab-title", isZh ? "同一标本，十种文法" : "One Specimen, Ten Grammars");
-    setText("lab-desc", isZh ? "任选一张图板，在十套编辑排版语法之间实时重排。" : "Select any plate and re-typeset it live across all ten editorial compositions.");
-    setText("lab-specimen-head", isZh ? "选择标本 (01–15)" : "SELECT SPECIMEN (01–15)");
-    setText("lab-grammar-head", isZh ? "版式语法 (01–10)" : "COMPOSITION GRAMMAR (01–10)");
-    setText("lab-inspect-btn", isZh ? "查看原图 +" : "INSPECT RAW PLATE +");
-    setText("cl-lab-back-btn", isZh ? "← 返回 2026 年度合集" : "← BACK TO 2026 COLLECTION");
     document.querySelectorAll("[data-lang]").forEach((btn) => {
       const active = btn.dataset.lang === state.lang;
       btn.classList.toggle("is-active", active);
@@ -825,7 +783,6 @@
                 <dt>${isZh ? "创建日期" : "CREATED"}</dt><dd>${esc(plate.date)}</dd>
               </dl>
               <div class="folio-actions">
-                <button class="text-action" data-open-lab="${plate.id}" data-layout="${plate.defaultLayout}" type="button">${isZh ? "试套全部 10 种版式 →" : "TRY ALL 10 LAYOUTS →"}</button>
                 <button class="text-action" data-inspect="${plate.id}" type="button">${isZh ? "放大审阅原图 +" : "INSPECT PLATE +"}</button>
               </div>
             </aside>
@@ -851,99 +808,9 @@
     }).join("");
   }
 
-  function renderLabControls() {
-    labSpecimenListEl.innerHTML = PLATES.map((p) => {
-      const copy = getPlateCopy(p);
-      return `
-      <button class="specimen-item${p.id === state.labPlateId ? " is-active" : ""}" data-lab-plate="${p.id}" role="option" aria-selected="${p.id === state.labPlateId}" type="button">
-        <span class="specimen-num">${p.num}</span>
-        <span class="specimen-name">${esc(copy.title)}</span>
-        <span class="specimen-tag">${esc(copy.tag)}</span>
-      </button>
-    `;
-    }).join("");
-
-    labLayoutGridEl.innerHTML = LAYOUTS.map((l) => {
-      const ll = getLayoutLabel(l);
-      return `
-      <button class="layout-chip${l.id === state.labLayoutId ? " is-active" : ""}" data-lab-layout="${l.id}" type="button">
-        <span class="layout-chip-num">${l.key}</span>
-        <span class="layout-chip-name">${esc(ll.short)}</span>
-      </button>
-    `;
-    }).join("");
-  }
-
-  function renderLabStage() {
-    const isZh = state.lang === "zh";
-    const plate = PLATES.find((p) => p.id === state.labPlateId) || PLATES[0];
-    const layout = LAYOUTS.find((l) => l.id === state.labLayoutId) || LAYOUTS[0];
-    const ll = getLayoutLabel(layout);
-    labStageLeftEl.textContent = isZh ? `图板 ${plate.num} / ${PLATES.length}` : `PLATE ${plate.num} / ${PLATES.length}`;
-    labStageRightEl.textContent = isZh ? `版式 ${layout.key} · ${ll.name}` : `LAYOUT ${layout.key} · ${ll.name.toUpperCase()}`;
-    labSheetMountEl.innerHTML = renderZineSheetHTML(plate, layout.id, { clickable: true, eager: true });
-    renderLabControls();
-  }
-
   /* ========================================================================
      NAVIGATION & INTERACTION
      ======================================================================== */
-  function stopAutoFlip() {
-    if (state.autoFlipTimer) {
-      clearInterval(state.autoFlipTimer);
-      state.autoFlipTimer = null;
-      labAutoBtn.classList.remove("is-active");
-      labAutoBtn.setAttribute("aria-pressed", "false");
-      labAutoBtn.textContent = "AUTO FLIP";
-    }
-  }
-
-  function toggleAutoFlip() {
-    if (state.autoFlipTimer) {
-      stopAutoFlip();
-      return;
-    }
-    labAutoBtn.classList.add("is-active");
-    labAutoBtn.setAttribute("aria-pressed", "true");
-    labAutoBtn.textContent = "PAUSE";
-    state.autoFlipTimer = setInterval(() => {
-      state.labLayoutId = (state.labLayoutId % 10) + 1;
-      renderLabStage();
-    }, 2800);
-  }
-
-  function navigate(viewName, skipHash = false) {
-    if (!views[viewName]) viewName = "collection";
-    if (viewName !== "lab") stopAutoFlip();
-    state.view = viewName;
-
-    Object.entries(views).forEach(([key, el]) => {
-      const active = key === viewName;
-      el.hidden = !active;
-      el.classList.toggle("is-active", active);
-    });
-
-    document.querySelectorAll("[data-cl-nav]").forEach((btn) => {
-      if (btn.classList.contains("masthead")) return;
-      btn.classList.toggle("is-active", btn.dataset.clNav === viewName);
-    });
-
-    // Close mobile drawer if open
-    if (mobileNavDrawer) mobileNavDrawer.hidden = true;
-    if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
-
-    if (viewName === "lab") {
-      renderLabStage();
-    }
-
-    if (!skipHash) {
-      const hash = viewName === "lab" ? "#lab" : (state.collectionMode === "lookbook" ? "#collection/lookbook" : "");
-      history.replaceState(null, "", hash || location.pathname);
-    }
-
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
-
   function setCollectionMode(mode, skipHash = false) {
     state.collectionMode = mode === "lookbook" ? "lookbook" : "spreads";
     if (collectionOpenerEl) collectionOpenerEl.hidden = state.collectionMode !== "spreads";
@@ -954,8 +821,8 @@
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", String(active));
     });
-    if (!skipHash && state.view === "collection") {
-      history.replaceState(null, "", `#collection/${state.collectionMode}`);
+    if (!skipHash) {
+      history.replaceState(null, "", state.collectionMode === "lookbook" ? "#collection/lookbook" : location.pathname);
     }
   }
 
@@ -968,7 +835,6 @@
     });
     renderSpreads();
     renderLookbook();
-    if (state.view === "lab") renderLabStage();
     if (!lightboxEl.hidden && state.lightboxIdx >= 0) updateLightbox();
   }
 
@@ -977,15 +843,7 @@
     applyChromeLang();
     renderSpreads();
     renderLookbook();
-    renderLabControls();
-    if (state.view === "lab") renderLabStage();
     if (!lightboxEl.hidden && state.lightboxIdx >= 0) updateLightbox();
-  }
-
-  function openLab(plateId, layoutId) {
-    state.labPlateId = Number(plateId) || 1;
-    state.labLayoutId = Number(layoutId) || state.labPlateId;
-    navigate("lab");
   }
 
   function setLightboxZoom(zoomed) {
@@ -1050,12 +908,6 @@
 
   /* Delegated click handler */
   document.addEventListener("click", (e) => {
-    const navBtn = e.target.closest("[data-cl-nav]");
-    if (navBtn) {
-      navigate(navBtn.dataset.clNav);
-      return;
-    }
-
     const modeBtn = e.target.closest("[data-mode]");
     if (modeBtn) {
       setCollectionMode(modeBtn.dataset.mode);
@@ -1074,28 +926,6 @@
       return;
     }
 
-    const labTrigger = e.target.closest("[data-open-lab]");
-    if (labTrigger) {
-      openLab(labTrigger.dataset.openLab, labTrigger.dataset.layout);
-      return;
-    }
-
-    const plateBtn = e.target.closest("[data-lab-plate]");
-    if (plateBtn) {
-      stopAutoFlip();
-      state.labPlateId = Number(plateBtn.dataset.labPlate);
-      renderLabStage();
-      return;
-    }
-
-    const layoutBtn = e.target.closest("[data-lab-layout]");
-    if (layoutBtn) {
-      stopAutoFlip();
-      state.labLayoutId = Number(layoutBtn.dataset.labLayout);
-      renderLabStage();
-      return;
-    }
-
     const inspectEl = e.target.closest("[data-inspect]");
     if (inspectEl) {
       openLightbox(inspectEl.dataset.inspect);
@@ -1108,26 +938,6 @@
     });
   }
 
-  document.getElementById("lab-prev-btn").addEventListener("click", () => {
-    stopAutoFlip();
-    state.labLayoutId = ((state.labLayoutId - 2 + 10) % 10) + 1;
-    renderLabStage();
-  });
-
-  document.getElementById("lab-next-btn").addEventListener("click", () => {
-    stopAutoFlip();
-    state.labLayoutId = (state.labLayoutId % 10) + 1;
-    renderLabStage();
-  });
-
-  labAutoBtn.addEventListener("click", toggleAutoFlip);
-
-  document.getElementById("cl-lab-back-btn")?.addEventListener("click", () => navigate("collection"));
-
-  document.getElementById("lab-inspect-btn").addEventListener("click", () => {
-    openLightbox(state.labPlateId);
-  });
-
   document.getElementById("cl-lightbox-close-btn").addEventListener("click", closeLightbox);
   document.getElementById("cl-lightbox-prev").addEventListener("click", () => stepLightbox(-1));
   document.getElementById("cl-lightbox-next").addEventListener("click", () => stepLightbox(1));
@@ -1136,12 +946,6 @@
   });
   lightboxZoomBtn.addEventListener("click", () => setLightboxZoom(!state.lightboxZoom));
   lightboxImg.addEventListener("click", () => setLightboxZoom(!state.lightboxZoom));
-  document.getElementById("cl-lightbox-lab-btn").addEventListener("click", () => {
-    const plate = PLATES[state.lightboxIdx];
-    closeLightbox();
-    if (plate) openLab(plate.id, plate.defaultLayout);
-  });
-
   lightboxEl.addEventListener("click", (e) => {
     if (e.target === lightboxEl || e.target.classList.contains("cl-lightbox-stage")) {
       closeLightbox();
@@ -1162,60 +966,11 @@
       return;
     }
 
-    if (state.view === "lab") {
-      if (e.key === "ArrowRight") {
-        stopAutoFlip();
-        state.labLayoutId = (state.labLayoutId % 10) + 1;
-        renderLabStage();
-      } else if (e.key === "ArrowLeft") {
-        stopAutoFlip();
-        state.labLayoutId = ((state.labLayoutId - 2 + 10) % 10) + 1;
-        renderLabStage();
-      } else if (e.key === "ArrowDown") {
-        e.preventDefault();
-        stopAutoFlip();
-        state.labPlateId = (state.labPlateId % PLATES.length) + 1;
-        renderLabStage();
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        stopAutoFlip();
-        state.labPlateId = ((state.labPlateId - 2 + PLATES.length) % PLATES.length) + 1;
-        renderLabStage();
-      }
-    }
   });
 
-  /* Boot from hash (supports direct linking while staying file:// safe) */
-  function initFromHash() {
-    const raw = (location.hash || "").replace(/^#/, "");
-    if (raw === "lab") {
-      navigate("lab", true);
-    } else if (raw === "collection/lookbook" || raw === "lookbook") {
-      setCollectionMode("lookbook", true);
-      navigate("collection", true);
-    } else if (raw === "home-articles") {
-      setCollectionMode("spreads", true);
-      views.collection.hidden = false;
-      views.collection.classList.add("is-active");
-      views.lab.hidden = true;
-      views.lab.classList.remove("is-active");
-      state.view = "collection";
-      requestAnimationFrame(() => document.getElementById("home-articles")?.scrollIntoView({ behavior: "instant" }));
-    } else {
-      setCollectionMode("spreads", true);
-      views.collection.hidden = false;
-      views.collection.classList.add("is-active");
-      views.lab.hidden = true;
-      views.lab.classList.remove("is-active");
-      state.view = "collection";
-    }
-  }
-
-  window.addEventListener("hashchange", initFromHash);
-
+  /* Boot */
   applyChromeLang();
   renderSpreads();
   renderLookbook();
-  renderLabControls();
-  initFromHash();
+  setCollectionMode(location.hash === "#collection/lookbook" || location.hash === "#lookbook" ? "lookbook" : "spreads", true);
 })();
