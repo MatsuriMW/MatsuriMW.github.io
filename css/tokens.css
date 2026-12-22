@@ -1,0 +1,121 @@
+/* ==========================================================================
+   MATSURI DESIGN TOKENS & BASE RESET
+   全站唯一设计变量源；与首页 2026 合集保持同一套暖纸、墨色与字族
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --paper: #FAF9F6;
+  --table: #F2F0EA;
+  --table-alt: #ECEAE3;
+  --sheet: #FFFFFF;
+  --ink: #272720;
+  --ink2: #6F6E66;
+  --ink3: #9E9C93;
+  --rule: rgba(39, 39, 32, 0.14);
+  --rule2: rgba(39, 39, 32, 0.36);
+  --dark: #141413;
+  --yellow: #EFE529;
+
+  --f-mast: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --f-serif: "Cormorant Garamond", Georgia, serif;
+  --f-zh: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --f-sans: "Inter", -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --f-body: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --f-mono: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+
+  --hh: 64px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+html:has(body.is-standalone) {
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  padding-top: var(--hh);
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.7 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body.is-standalone {
+  padding-top: 0;
+}
+
+main {
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* 跨页切换：支持的浏览器里新旧页面淡入淡出 */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: 0.18s ease both vt-fadeout;
+}
+
+::view-transition-new(root) {
+  animation: 0.32s var(--ease) both vt-rise;
+}
+
+@keyframes vt-fadeout {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

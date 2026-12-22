@@ -114,8 +114,8 @@
 .gf-root[data-place="bottom-left"] .gf-label { left: 28px; bottom: 32px; }
 .gf-root[data-place="top-left"] .gf-label { left: 28px; top: 34px; }
 .gf-root[data-place="top-right"] .gf-label { right: 32px; top: 52px; align-items: flex-start; }
-.gf-title { font-size: 20px; font-weight: 600; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gf-meta { font: 12px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .03em; color: var(--gf-ink-soft); white-space: nowrap; }
+.gf-title { font-family: var(--f-zh, "Noto Serif SC", "Songti SC", serif); font-size: 20px; font-weight: 500; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gf-meta { font: 11px/1.3 var(--f-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace); letter-spacing: .06em; color: var(--gf-ink-soft); white-space: nowrap; }
 
 /* ---- 右下角的键：去分类页 / 作者页 ---- */
 .gf-key {

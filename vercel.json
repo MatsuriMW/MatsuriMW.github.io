@@ -12,7 +12,9 @@
     { "source": "/aigc", "destination": "/skills/", "permanent": true },
     { "source": "/aigc/", "destination": "/skills/", "permanent": true },
     { "source": "/portfolio/skills", "destination": "/skills/", "permanent": true },
-    { "source": "/portfolio/skills/", "destination": "/skills/", "permanent": true }
+    { "source": "/portfolio/skills/", "destination": "/skills/", "permanent": true },
+    { "source": "/portfolio/telegram-companion", "destination": "/portfolio/", "permanent": true },
+    { "source": "/portfolio/telegram-companion/", "destination": "/portfolio/", "permanent": true }
   ],
   "rewrites": [
     { "source": "/api/policy/:path*", "destination": "/api/policy?route=:path*" }
