@@ -1,0 +1,224 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 S/S · 马自立的blog</title>
+<meta name="description" content="MATSURI ISSUE 02 · 2027 S/S — 一日三器：螺旋日程 App、Fitdex（穿搭图鉴）与 Outline Journal 三款本地优先独立应用的春夏画册。">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&amp;family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/chrome.css">
+
+<link rel="stylesheet" href="/css/collection-home.css">
+
+
+<!-- 有 JS 才隐藏待增强的金属按钮；site.js 没跑起来就撤掉，避免一直不可见 -->
+<script>document.documentElement.classList.add("js");addEventListener("load",function(){if(!window.SITE)document.documentElement.classList.remove("js")})</script>
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body class="is-collection-home is-zh">
+
+
+<header class="mh" id="mh" role="banner">
+  <div class="mh-inner">
+    <nav class="mh-nav" aria-label="主导航">
+      
+        
+        <a class="mh-link on" href="/">首页</a>
+        
+      
+        
+        <div class="mh-drop" id="drop">
+          <a class="mh-link" href="/portfolio/">作品集</a>
+          <button class="mh-caret" type="button" aria-label="展开作品集里的项目" aria-haspopup="true" aria-expanded="false">▼</button>
+          <div class="mh-panel">
+            
+            <a href="/portfolio/outline-sidebar/"><i>01</i><b>Outline Sidebar</b><span>Antigravity / dsh 会话认知目录</span></a>
+            
+            <a href="/portfolio/journal-workflow/"><i>02</i><b>重新设计 Harness</b><span>Agent Deck + 螺旋日程 + Outline Journal</span></a>
+            
+            <a href="/portfolio/second-brain/"><i>03</i><b>第二大脑</b><span>对我的笔记库提问的 RAG</span></a>
+            
+            <a href="/portfolio/english-prep/"><i>04</i><b>英语备课 Agent</b><span>教培 Personal Agent</span></a>
+            
+            <a href="/portfolio/employee-policy/"><i>05</i><b>企业知识库问答（生产级）</b><span>规则 + RAG + 转人工</span></a>
+            
+          </div>
+        </div>
+        
+      
+        
+        <a class="mh-link" href="/skills/">Skills</a>
+        
+      
+        
+        <a class="mh-link" href="/archives/">归档</a>
+        
+      
+        
+        <a class="mh-link" href="/categories/">分类</a>
+        
+      
+        
+        <a class="mh-link" href="/about/">关于</a>
+        
+      
+    </nav>
+    <a class="mh-mast" id="mast" href="/" aria-label="MATSURI Home">MATSURI</a>
+    <div class="mh-util">
+      <span class="orb-wrap" id="orbSlot" aria-hidden="true"></span>
+      <span id="utilText">ISSUE 02 · 2027 S/S</span>
+    </div>
+    <button class="mh-menu" id="menuBtn" type="button" aria-label="展开菜单" aria-expanded="false">MENU</button>
+  </div>
+  <div class="mh-drawer">
+    
+    <a href="/" class="on">首页</a>
+    
+    <a href="/portfolio/">作品集</a>
+    
+    <a href="/skills/">Skills</a>
+    
+    <a href="/archives/">归档</a>
+    
+    <a href="/categories/">分类</a>
+    
+    <a href="/about/">关于</a>
+    
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main class="cl-main">
+
+<div class="cl-shell is-season-ss" id="cl-shell">
+  <section id="cl-collection" class="view is-active" aria-label="ISSUE 02 · 2027 S/S">
+    <div class="collection-bar">
+      <div class="collection-bar-left">
+        <p class="eyebrow" id="collection-eyebrow">ISSUE 02 · 2027 S/S</p>
+        <p class="collection-sub" id="collection-sub">一日三器：身、时、思的三款独立客户端</p>
+      </div>
+      <div class="collection-bar-right">
+        
+        <div class="bar-group" role="navigation" aria-label="刊期切换">
+          <span class="view-label" id="label-issue">刊期:</span>
+          
+            
+            <a class="mode-btn" href="/">2026 AW</a>
+          
+            <span class="mode-sep" aria-hidden="true">/</span>
+            <a class="mode-btn is-active" href="/collections/2027-ss/" aria-current="page">2027 S/S</a>
+          
+        </div>
+        <span class="bar-divider" aria-hidden="true"></span>
+        
+        <div class="bar-group" role="tablist" aria-label="视图切换">
+          <span class="view-label" id="label-view">视图:</span>
+          <button class="mode-btn is-active" id="btn-view-spreads" data-mode="spreads" type="button" role="tab" aria-selected="true">画册跨页</button>
+          <span class="mode-sep" aria-hidden="true">/</span>
+          <button class="mode-btn" id="btn-view-lookbook" data-mode="lookbook" type="button" role="tab" aria-selected="false">索引网格</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="collection-opener" class="collection-opener" aria-label="2027 S/S">
+      <button class="collection-opener-frame" id="collection-opener-btn" type="button" aria-label="Enter 2027 S/S Plates">
+        <img src="/images/collection-2027-ss/cover.jpg" alt="MATSURI 2027 S/S cover" loading="eager" decoding="async" />
+        <div class="collection-opener-overlay">
+          <div class="collection-opener-copy">
+            <span class="collection-opener-eyebrow" id="opener-eyebrow">第二期 · 2027 春夏号</span>
+            <h1 class="collection-opener-title" id="opener-title">2027 S/S</h1>
+            <p class="collection-opener-sub" id="opener-sub">身 · 时 · 思 — 三款本地优先独立应用的春夏画册。</p>
+          </div>
+          <span class="collection-opener-cue" id="opener-cue">进入本季胶囊 ↓</span>
+        </div>
+      </button>
+    </section>
+
+    
+    <nav class="capsule-strip" id="capsule-strip" aria-label="本季胶囊章节">
+      
+      <a class="capsule-chip" href="#capsule-spiral" data-capsule-jump="spiral">
+        <span class="capsule-chip-top">
+          <b>01</b>
+          <span>时 · TIME</span>
+        </span>
+        <strong class="capsule-chip-name">螺旋日程 App</strong>
+        <small class="capsule-chip-meta">iOS 26 · SwiftUI + Metal · TESTFLIGHT · 内测中</small>
+      </a>
+      
+      <a class="capsule-chip" href="#capsule-fitdex" data-capsule-jump="fitdex">
+        <span class="capsule-chip-top">
+          <b>02</b>
+          <span>身 · BODY</span>
+        </span>
+        <strong class="capsule-chip-name">Fitdex · 穿搭图鉴</strong>
+        <small class="capsule-chip-meta">iOS 17+ · SwiftUI + Vision · PREVIEW · 2027 春季上架</small>
+      </a>
+      
+      <a class="capsule-chip" href="#capsule-journal" data-capsule-jump="journal">
+        <span class="capsule-chip-top">
+          <b>03</b>
+          <span>思 · MIND</span>
+        </span>
+        <strong class="capsule-chip-name">Outline Journal</strong>
+        <small class="capsule-chip-meta">macOS · Windows · PUBLIC BETA · 公测可下载</small>
+      </a>
+      
+    </nav>
+    
+
+    <div id="spreads-container" class="spreads-list"></div>
+    <div id="lookbook-container" class="lookbook-grid" hidden></div>
+  </section>
+
+  <!-- Full-Bleed Inspection Lightbox -->
+  <div id="cl-lightbox" class="cl-lightbox" role="dialog" aria-modal="true" aria-label="Plate Inspection" hidden>
+    <div class="cl-lightbox-top">
+      <span id="cl-lightbox-counter" class="cl-lightbox-meta">01 / 13</span>
+      <span id="cl-lightbox-title" class="cl-lightbox-title-text"></span>
+      <div class="cl-lightbox-top-actions">
+        <button id="cl-lightbox-finish-btn" class="cl-lightbox-btn" type="button" hidden>查看原图</button>
+        <button id="cl-lightbox-zoom-btn" class="cl-lightbox-btn" type="button" aria-pressed="false">ZOOM 2×</button>
+        <button id="cl-lightbox-close-btn" class="cl-lightbox-btn" type="button" aria-label="Close">CLOSE ×</button>
+      </div>
+    </div>
+    <div class="cl-lightbox-stage">
+      <button id="cl-lightbox-prev" class="cl-lightbox-arrow cl-lightbox-arrow-left" type="button" aria-label="Previous plate">←</button>
+      <figure class="cl-lightbox-figure">
+        <img id="cl-lightbox-img" src="" alt="" />
+      </figure>
+      <button id="cl-lightbox-next" class="cl-lightbox-arrow cl-lightbox-arrow-right" type="button" aria-label="Next plate">→</button>
+    </div>
+    <div class="cl-lightbox-bottom">
+      <span id="cl-lightbox-colophon" class="cl-lightbox-meta"></span>
+      <span id="cl-lightbox-line" class="cl-lightbox-caption"></span>
+    </div>
+  </div>
+</div>
+<script id="cl-data" type="application/json">{"meta":{"id":"2027-ss","seasonClass":"is-season-ss","colophonMode":"app","eyebrowZh":"ISSUE 02 · 2027 S/S","eyebrowEn":"ISSUE 02 · 2027 S/S","subZh":"一日三器：身、时、思的三款独立客户端","subEn":"OBJECTS FOR A DAY · THREE STANDALONE APPS","openerEyebrowZh":"第二期 · 2027 春夏号","openerEyebrowEn":"ISSUE 02 · SPRING / SUMMER 2027","openerTitleZh":"2027 S/S","openerTitleEn":"2027 S/S","openerSubZh":"身 · 时 · 思 — 三款本地优先独立应用的春夏画册。","openerSubEn":"Body, Time, Mind — three local-first standalone apps for a single day.","openerCueZh":"进入本季胶囊 ↓","openerCueEn":"ENTER CAPSULES ↓"},"capsules":[{"id":"spiral","no":"01","axisZh":"时 · TIME","axisEn":"TIME","nameZh":"螺旋日程 App","nameEn":"Nautilus Spiral","taglineZh":"把一天的时间、待办与并行 AI 协作，装进 iOS 原生 Metal 2.5D 时间螺旋。","taglineEn":"Daily schedule, tasks, and parallel AI work inside a native iOS Metal 2.5D time spiral.","platformZh":"iOS 26 · SwiftUI + Metal","platformEn":"iOS 26 · SwiftUI + Metal","statusZh":"TESTFLIGHT · 内测中","statusEn":"TESTFLIGHT · BETA","actionLabelZh":"查看工作流项目页","actionLabelEn":"PROJECT PAGE","actionUrl":"/portfolio/journal-workflow/"},{"id":"fitdex","no":"02","axisZh":"身 · BODY","axisEn":"BODY","nameZh":"Fitdex · 穿搭图鉴","nameEn":"Fitdex","taglineZh":"买前尺码 OCR 排雷、3D 藏品衣架与叠穿试衣台——LLM 绝不做算术的男装垂类 App。","taglineEn":"Pre-purchase size OCR check, 3D wardrobe rack, and layering studio with deterministic FitEngine.","platformZh":"iOS 17+ · SwiftUI + Vision","platformEn":"iOS 17+ · SwiftUI + Vision","statusZh":"PREVIEW · 2027 春季上架","statusEn":"PREVIEW · SPRING 2027","actionUrl":""},{"id":"journal","no":"03","axisZh":"思 · MIND","axisEn":"MIND","nameZh":"Outline Journal","nameEn":"Outline Journal","taglineZh":"以本地 Markdown 日记重构人机协作工作台：大纲、螺旋排程、多 Agent 甲板与 Dream 百科合一。","taglineEn":"A local-first Markdown workspace uniting outlining, spiral scheduling, Agent Deck, and Dream wiki.","platformZh":"macOS · Windows","platformEn":"macOS · Windows","statusZh":"PUBLIC BETA · 公测可下载","statusEn":"PUBLIC BETA · DOWNLOAD","actionLabelZh":"下载双端安装包","actionLabelEn":"DOWNLOAD APP","actionUrl":"/portfolio/journal-workflow/#download"}],"plates":[{"id":1,"num":"01","formZh":"序言","formEn":"Opening","defaultLayout":10,"isOpening":true,"date":"2027 S/S","src":"/images/collection-2027-ss/plate_01_opening.jpg","title":"Objects for a Day","titleLines":["Objects","for a Day"],"titleZh":"一日三器","titleLinesZh":["一日","三器"],"subEnForZh":"ISSUE 02 · 身、时、思的独立客户端季","zh":"序言 · 一日三器（身 / 时 / 思）","platformZh":"iOS · macOS · Windows","platformEn":"iOS · macOS · Windows","statusZh":"ISSUE 02 · 2027 S/S","statusEn":"ISSUE 02 · 2027 S/S","mediumZh":"35mm 静物三联 · 春夏序言","mediumEn":"35mm Still-Life Triptych · Opening","medium":"35mm Still-Life Triptych · Opening","editionZh":"MATSURI · 2027 S/S","edition":"MATSURI · 2027 S/S","line":"From seasonal studies to standalone tools: three local-first apps shaped around Body, Time, and Mind.","lineLead":"Three local-first apps shaped around","lineTail":"Body, Time, and Mind.","triplets":["Body","Time","Mind"],"lineZh":"从插件与 Skill 的切片研究，走向三件真正可随身使用的本地优先独立器具：身、时、思。","lineLeadZh":"从切片研究走向独立器具：","lineTailZh":"身、时、思。","tripletsZh":["身 · Fitdex","时 · 螺旋日程","思 · Outline Journal"],"descZh":"2026 AW 收录的是十五幅插件、Skill 与方法论的切片研究；2027 S/S 进入独立客户端季。三款应用看似横跨男装、日程与多 Agent 写作，底层却共享同一套工程美学：本地优先的数据主权、确定性引擎兜底，以及对 AI 干预边界的克制。","descEn":"While 2026 AW archived fifteen studies across plugins, skills, and methodology, 2027 S/S introduces standalone apps. Spanning menswear, time, and multi-agent writing, all three share local-first data sovereignty, deterministic engines, and restrained AI."},{"id":2,"num":"02","capsule":"spiral","formZh":"01 · 螺旋日程 App","formEn":"01 · Nautilus Spiral","defaultLayout":3,"contain":true,"phone":true,"containBg":"#FAF8F4","date":"2027 S/S","src":"/images/collection-2027-ss/spiral_01_paper.jpg","title":"Metal 2.5D Spiral","titleLines":["Metal 2.5D","Spiral"],"titleZh":"纸墨螺旋","titleLinesZh":["纸墨","螺旋"],"subEnForZh":"Nautilus Spiral iOS · 今日主视图","zh":"螺旋日程 App · Metal 2.5D 纸墨螺旋","platformZh":"iOS 26 · 原生客户端","platformEn":"iOS 26 · Native App","statusZh":"TESTFLIGHT · 内测中","statusEn":"TESTFLIGHT · BETA","mediumZh":"SwiftUI + Metal 4× MSAA · 纸墨主题","medium":"SwiftUI + Metal 4× MSAA · Paper Theme","editionZh":"项目详情页","edition":"Project Page","repoUrl":"/portfolio/journal-workflow/","line":"Hardware-accelerated 2.5D time spiral rendered in native Metal with true depth buffering and four paper themes.","lineLead":"Hardware-accelerated 2.5D time spiral","lineTail":"in native Metal with true depth buffering.","triplets":["Metal 2.5D","4× MSAA","Paper Theme"],"lineZh":"原生 Metal 驱动的 2.5D 立体时间螺旋，真深度缓冲配合四套全页纸墨主题与双向同步。","lineLeadZh":"原生 Metal 驱动 2.5D 立体螺旋，","lineTailZh":"配合纸墨主题与双向同步。","tripletsZh":["Metal 2.5D","真深度缓冲","纸墨主题"],"descZh":"以 Swift 6 五层包边界构建的 iOS 原生螺旋日程客户端，支持独立本地/iCloud 库或与 Obsidian 日记双向同步。硬件 4× MSAA 与 .depth32Float 深度缓冲让全天固定事件、顺流待办与并行 AI 协作在同一圈时间地形上清晰可读。","descEn":"Built on a five-layer Swift 6 package architecture, the native iOS Nautilus Spiral app runs standalone on local/iCloud vaults or syncs two-way with Obsidian daily notes. Hardware 4× MSAA and true depth buffering render fixed events, flowing tasks, and concurrent AI effort cleanly."},{"id":3,"num":"03","capsule":"spiral","formZh":"01 · 螺旋日程 App","formEn":"01 · Nautilus Spiral","defaultLayout":6,"contain":true,"phone":true,"containBg":"#F7F5F0","date":"2027 S/S","src":"/images/collection-2027-ss/spiral_02_focus.jpg","title":"Focus Now · 1h","titleLines":["Focus Now","1h"],"titleZh":"聚焦此刻 · 1h","titleLinesZh":["聚焦此刻","1h"],"subEnForZh":"Nautilus Spiral iOS · 语义缩放卷轴","zh":"螺旋日程 App · 聚焦此刻一小时","platformZh":"iOS 26 · 原生客户端","platformEn":"iOS 26 · Native App","statusZh":"TESTFLIGHT · 内测中","statusEn":"TESTFLIGHT · BETA","mediumZh":"语义缩放 · -15m 至 +45m 水平卷轴","medium":"Semantic Zoom · -15m to +45m Scroll","editionZh":"项目详情页","edition":"Project Page","repoUrl":"/portfolio/journal-workflow/","line":"Pinch to unroll the full-day spiral into a calm one-hour scroll showing only what overlaps right now.","lineLead":"Pinch to unroll into a calm","lineTail":"one-hour focus scroll.","triplets":["此刻一小时","语义缩放","倒计时锚点"],"lineZh":"双指语义缩放或一键切换，把全天螺旋展开为此刻前后一小时的 2.5D 卷轴与当前任务倒计时。","lineLeadZh":"双指语义缩放或一键切换，","lineTailZh":"只留眼前一小时。","tripletsZh":["此刻一小时","语义缩放","倒计时锚点"],"descZh":"避免被全天待办清单分散注意力，Focus 视图只保留与当前前后一小时窗口重叠的任务卡片与时间条，顶部实时标明进行中主线与剩余时长，并联动番茄钟、灵动岛与小组件。","descEn":"To keep the full-day backlog from fragmenting attention, Focus view retains only tasks overlapping the next hour (-15m to +45m), anchored by a live countdown bar linked to the Pomodoro timer, Dynamic Island, and widgets."},{"id":4,"num":"04","capsule":"spiral","formZh":"01 · 螺旋日程 App","formEn":"01 · Nautilus Spiral","defaultLayout":5,"contain":true,"phone":true,"containBg":"#12151C","date":"2027 S/S","src":"/images/collection-2027-ss/spiral_03_dark.jpg","title":"Ink Dark Night","titleLines":["Ink Dark","Night"],"titleZh":"暗墨夜航","titleLinesZh":["暗墨","夜航"],"subEnForZh":"Nautilus Spiral iOS · 跨昼夜业务日","zh":"螺旋日程 App · 暗墨夜航主题","platformZh":"iOS 26 · 原生客户端","platformEn":"iOS 26 · Native App","statusZh":"TESTFLIGHT · 内测中","statusEn":"TESTFLIGHT · BETA","mediumZh":"Ink Dark 主题 · 跨昼夜业务日","medium":"Ink Dark Theme · Late-Night Day Boundary","editionZh":"项目详情页","edition":"Project Page","repoUrl":"/portfolio/journal-workflow/","line":"Low-glare Ink Dark mode paired with a customizable late-night day boundary for night owls and deep sessions.","lineLead":"Low-glare Ink Dark mode with","lineTail":"a customizable late-night day boundary.","triplets":["暗墨配色","跨昼夜","夜间专注"],"lineZh":"暗墨夜间纸感主题下的 Metal 2.5D 立体时间环，支持自定义跨昼夜业务日切分点。","lineLeadZh":"暗墨夜间纸感主题下的立体螺旋，","lineTailZh":"支持自定义跨昼夜业务日。","tripletsZh":["暗墨配色","跨昼夜","夜间专注"],"descZh":"并非简单的纯黑反转，Ink Dark 保留柔和的石板墨色对比与克制的任务色块；针对熬夜工作习惯内置跨昼夜业务日逻辑（如凌晨 08:00 切日），让深夜复盘与次日规划自然衔接。","descEn":"Rather than harsh pure-black inversion, Ink Dark preserves muted slate contrast and restrained block colors. A configurable late-night day cutoff (such as 08:00) keeps midnight sessions cleanly anchored to the working day."},{"id":5,"num":"05","capsule":"spiral","formZh":"01 · 螺旋日程 App","formEn":"01 · Nautilus Spiral","defaultLayout":9,"contain":true,"phone":true,"containBg":"#F5F3EE","date":"2027 S/S","src":"/images/collection-2027-ss/spiral_04_overview.jpg","title":"30-Day Stream","titleLines":["30-Day","Stream"],"titleZh":"三十日星流纵览","titleLinesZh":["三十日","星流纵览"],"subEnForZh":"Nautilus Spiral iOS · 长程节律统计","zh":"螺旋日程 App · 三十日星流纵览","platformZh":"iOS 26 · 原生客户端","platformEn":"iOS 26 · Native App","statusZh":"TESTFLIGHT · 内测中","statusEn":"TESTFLIGHT · BETA","mediumZh":"Stream / Dial / Cycle 多维纵览","medium":"Stream / Dial / Cycle Multi-View","editionZh":"项目详情页","edition":"Project Page","repoUrl":"/portfolio/journal-workflow/","line":"Unified Stream, Dial, and Cycle overviews combining Mac and iPhone focus logs with parallel AI output.","lineLead":"Unified Stream, Dial, and Cycle","lineTail":"combining focus and AI output.","triplets":["星流纵览","跨端合并","长程复盘"],"lineZh":"Stream / Dial / Cycle 多维长程纵览，汇总 Mac 与 iPhone 专注时长及并行 AI 协作工时。","lineLeadZh":"多维长程纵览，","lineTailZh":"联动 Mac 与 iPhone 工时。","tripletsZh":["星流纵览","跨端合并","长程复盘"],"descZh":"纵览页提供 7d / 30d / 90d / 400d 等时间尺度，在同一界面里把个人专注记录与并行 AI 仓库投入并排呈现，帮助识别精力分布迁移与项目节奏。","descEn":"Overview spans 7d, 30d, 90d, and 400d windows, pairing personal focus records with parallel AI repository activity so attention shifts remain legible over time."},{"id":6,"num":"06","capsule":"fitdex","formZh":"02 · Fitdex","formEn":"02 · Fitdex","defaultLayout":1,"date":"2027 S/S","src":"/images/collection-2027-ss/fitdex_01_hanger.jpg","title":"Measure & Hang","titleLines":["Measure","& Hang"],"titleZh":"衣架与刻度","titleLinesZh":["衣架","与刻度"],"subEnForZh":"Fitdex · 男装尺码与资产图鉴","zh":"Fitdex · 胡桃木衣架与黄铜刻度","platformZh":"iOS 17+ · SwiftUI","platformEn":"iOS 17+ · SwiftUI","statusZh":"PREVIEW · 2027 春季上架","statusEn":"PREVIEW · SPRING 2027","mediumZh":"器物概念主视觉 · NB3","medium":"Object Concept Study · NB3","editionZh":"Fitdex · iOS 预告","edition":"Fitdex · iOS Preview","line":"Turning subjective menswear taste into measured centimeters, wardrobe archives, and cost-per-wear ledgers.","lineLead":"Turning subjective menswear taste","lineTail":"into measured centimeters and ledgers.","triplets":["衣架与刻度","数据主权","男装垂类"],"lineZh":"胡桃木衣架与黄铜裁缝刻度钩——把感性穿搭拆解成可度量的厘米数与个人资产台账。","lineLeadZh":"胡桃木衣架与黄铜裁缝刻度钩，","lineTailZh":"把穿搭拆成厘米数与台账。","tripletsZh":["衣架与刻度","数据主权","男装垂类"],"descZh":"Fitdex（穿搭图鉴）是面向男装场景的垂类 iOS App，串联买前尺码表 OCR 排雷、导图拆解选品、3D 透明抠图衣架、7 槽位叠穿试衣台，以及改衣 / 旧化 / 出闲置工具箱，并支持 JSON 与 Obsidian Markdown 本地导出。","descEn":"Fitdex is a vertical menswear iOS app uniting pre-purchase size-chart OCR checks, photo decomposition, a 3D cutout wardrobe rack, a 7-slot layering studio, and alteration/patina/resale utilities with JSON and Markdown export."},{"id":7,"num":"07","capsule":"fitdex","formZh":"02 · Fitdex","formEn":"02 · Fitdex","defaultLayout":3,"contain":true,"phone":true,"containBg":"#ECECE9","date":"2027 S/S","src":"/images/collection-2027-ss/fitdex_02_rack.jpg","title":"3D Wardrobe Rack","titleLines":["3D Wardrobe","Rack"],"titleZh":"3D 藏品衣架","titleLinesZh":["3D 藏品","衣架"],"subEnForZh":"Fitdex · RackView 交互陈列","zh":"Fitdex · 3D 藏品衣架视图","platformZh":"iOS 17+ · SwiftUI","platformEn":"iOS 17+ · SwiftUI","statusZh":"PREVIEW · 2027 春季上架","statusEn":"PREVIEW · SPRING 2027","mediumZh":"89 件经典素材 · 端侧前景抠图","medium":"89 Classic Assets · On-Device Cutout","editionZh":"Fitdex · iOS 预告","edition":"Fitdex · iOS Preview","line":"Garments hang edge-on along the rail, turn front-facing at center, and part aside with cost-per-wear tracking.","lineLead":"Garments hang edge-on along the rail","lineTail":"and turn front-facing at center.","triplets":["89 件图库","端侧抠图","CPW 成本"],"lineZh":"单品侧身悬于横杆、滑至正中转正并左右让开，结合 89 件经典素材与端侧抠图记录 CPW。","lineLeadZh":"单品侧身悬于横杆，","lineTailZh":"滑至正中转正并左右让开。","tripletsZh":["89 件图库","端侧抠图","CPW 成本"],"descZh":"内置 89 件经典男装透明素材与端侧 VNGenerateForegroundInstanceMaskRequest 前景抠图，支持领标 / 洗水标 1 秒建档、视觉向量去重，以及「已拥有 / 很想试 / 尝尝鲜」三档衣柜陈列与暖白画纸 / 深胡桃木双展柜皮肤。","descEn":"Ships with 89 classic menswear cutouts plus on-device Vision foreground segmentation, 1-second care-tag entry, visual deduplication, three wardrobe states, and paper/walnut cabinet skins."},{"id":8,"num":"08","capsule":"fitdex","formZh":"02 · Fitdex","formEn":"02 · Fitdex","defaultLayout":8,"date":"2027 S/S","src":"/images/collection-2027-ss/fitdex_03_tailoring.jpg","title":"Golden Size Engine","titleLines":["Golden Size","Engine"],"titleZh":"黄金尺码引擎","titleLinesZh":["黄金尺码","引擎"],"subEnForZh":"Fitdex · 纯 Swift FitEngine 排雷","zh":"Fitdex · 买前尺码 OCR 排雷","platformZh":"iOS 17+ · SwiftUI","platformEn":"iOS 17+ · SwiftUI","statusZh":"PREVIEW · 2027 春季上架","statusEn":"PREVIEW · SPRING 2027","mediumZh":"OCR 提取 + 纯 Swift FitEngine","medium":"OCR Extraction + Pure Swift FitEngine","editionZh":"Fitdex · iOS 预告","edition":"Fitdex · iOS Preview","line":"The LLM never does arithmetic: Gemini reads raw size numbers while pure Swift FitEngine enforces tailoring rules.","lineLead":"The LLM never does arithmetic;","lineTail":"pure Swift enforces tailoring rules.","triplets":["零 LLM 算术","10 类细版型","15 维量纲"],"lineZh":"LLM 绝不做算术：模型只读取原始数字，单位换算、半围翻倍与版型判定全部交由纯 Swift 引擎。","lineLeadZh":"LLM 绝不做算术：","lineTailZh":"纯 Swift 引擎执行裁缝规则。","tripletsZh":["零 LLM 算术","10 类细版型","15 维量纲"],"descZh":"覆盖 10 类细版型与 15 维量纲，内置插肩袖免检肩宽、未脱浆原牛缩水警告、二手手测 ±1.5 cm 灰区，以及「可改衣 vs 不可逆硬伤」区分，并联动现有衣橱提示重复单品。","descEn":"Covers 10 sub-fits across 15 dimensions, including raglan-sleeve shoulder exemptions, unsanforized raw-denim shrinkage warnings, ±1.5 cm secondhand measurement tolerance, and alterable vs irreversible flaws."},{"id":9,"num":"09","capsule":"fitdex","formZh":"02 · Fitdex","formEn":"02 · Fitdex","defaultLayout":7,"date":"2027 S/S","src":"/images/collection-2027-ss/fitdex_04_patina.jpg","title":"Patina & Layering","titleLines":["Patina","& Layering"],"titleZh":"旧化与器物","titleLinesZh":["旧化","与器物"],"subEnForZh":"Fitdex · 叠穿试衣台与旧化养成","zh":"Fitdex · 7 槽位叠穿与旧化时间线","platformZh":"iOS 17+ · SwiftUI","platformEn":"iOS 17+ · SwiftUI","statusZh":"PREVIEW · 2027 春季上架","statusEn":"PREVIEW · SPRING 2027","mediumZh":"7 槽位试衣 · Patina 时间线","medium":"7-Slot Layering · Patina Timeline","editionZh":"Fitdex · iOS 预告","edition":"Fitdex · iOS Preview","line":"Seven-slot layering studio, raw-denim fade timelines, and one-tap resale spec cards for Xianyu and Grailed.","lineLead":"Seven-slot layering studio","lineTail":"and raw-denim patina timelines.","triplets":["七槽位叠穿","旧化时间线","规格卡导出"],"lineZh":"7 槽位叠穿试衣台与原牛落色、皮具包浆时间线，支持一键导出闲鱼 / Grailed 规格参数卡。","lineLeadZh":"7 槽位叠穿与旧化时间线，","lineTailZh":"一键导出闲鱼 / Grailed 参数卡。","tripletsZh":["七槽位叠穿","旧化时间线","规格卡导出"],"descZh":"结合室外气温与天气建议今日穿搭（雨天避开麂皮/翻毛），记录改衣待办与原牛落色、皮靴包浆前后对比；所有数据支持完整 JSON 备份与 Obsidian 兼容 Markdown 导出。","descEn":"Weather-aware daily outfit prompts (avoiding suede in rain), alteration checklists, patina before/after timelines, and one-tap resale cards, all backed by full JSON and Obsidian-ready Markdown exports."},{"id":10,"num":"10","capsule":"journal","formZh":"03 · Outline Journal","formEn":"03 · Outline Journal","defaultLayout":3,"contain":true,"containBg":"#FAF9F6","date":"2027 S/S","src":"/images/collection-2027-ss/journal_01_workspace.jpg","title":"Daily-Note Studio","titleLines":["Daily-Note","Studio"],"titleZh":"三栏日记工作台","titleLinesZh":["三栏","日记工作台"],"subEnForZh":"Outline Journal · 螺旋 × 大纲 × 甲板","zh":"Outline Journal · 三栏日记工作台","platformZh":"macOS · Windows","platformEn":"macOS · Windows","statusZh":"PUBLIC BETA · 可下载","statusEn":"PUBLIC BETA · DOWNLOAD","mediumZh":"Electron + Rust 原生引擎","medium":"Electron + Rust Native Engine","editionZh":"下载双端安装包","edition":"Download App","repoUrl":"/portfolio/journal-workflow/#download","line":"Time spiral on the left, Markdown daily note in the center, and Agent Deck on the right—one plain-text source of truth.","lineLead":"Spiral, daily note, and Agent Deck","lineTail":"sharing one plain-text source of truth.","triplets":["左螺旋","中日记","右甲板"],"lineZh":"左螺旋日程、中大纲日记、右 Agent Deck 甲板三栏同屏，所有计划与记录落回纯 Markdown。","lineLeadZh":"左螺旋、中日记、右甲板，","lineTailZh":"纯 Markdown 单一正本。","tripletsZh":["左螺旋","中日记","右甲板"],"descZh":"开箱即用的 macOS（Apple Silicon）与 Windows（x64）独立桌面客户端，零重型前端框架，默认开箱集成螺旋日程、Agent Deck 与双链编辑体验，不依赖任何私有云数据库。","descEn":"Ready-to-run desktop client for Apple Silicon macOS and Windows x64, bundling Nautilus Spiral, Agent Deck, and wiki-link outlining with zero heavy frontend frameworks and no proprietary cloud database."},{"id":11,"num":"11","capsule":"journal","formZh":"03 · Outline Journal","formEn":"03 · Outline Journal","defaultLayout":5,"contain":true,"containBg":"#0A0A0A","date":"2027 S/S","src":"/images/collection-2027-ss/journal_02_macro.jpg","title":"Dispatch Inline","titleLines":["Dispatch","Inline"],"titleZh":"大纲即派发","titleLinesZh":["大纲","即派发"],"subEnForZh":"Outline Journal · 行内任务委派","zh":"Outline Journal · 行内纸飞机派发","platformZh":"macOS · Windows","platformEn":"macOS · Windows","statusZh":"PUBLIC BETA · 可下载","statusEn":"PUBLIC BETA · DOWNLOAD","mediumZh":"CodeMirror 6 · 活会话胶囊","medium":"CodeMirror 6 · Live Session Pills","editionZh":"下载双端安装包","edition":"Download App","repoUrl":"/portfolio/journal-workflow/#download","line":"Click the paper plane on any TODO line to dispatch local agents with parent-outline context attached automatically.","lineLead":"Dispatch local agents straight from","lineTail":"any Markdown TODO line.","triplets":["行内派发","上级上下文","结果回写"],"lineZh":"在一行 TODO 末尾点按纸飞机即可委派本地 Agent，自动附带上级大纲上下文并原地回写活会话胶囊。","lineLeadZh":"在一行 TODO 末尾点按派发，","lineTailZh":"自动带上上级大纲上下文。","tripletsZh":["行内派发","上级上下文","结果回写"],"descZh":"围绕「不切走人这一侧注意力」设计的三层派发状态机与行内活会话胶囊，兼容中文输入法组合保护与跨平台 LF/CRLF 无损写回。","descEn":"Built around a three-layer dispatch state machine and inline live session pills that keep focus inside the daily note, with IME composition guards and lossless LF/CRLF Markdown writes."},{"id":12,"num":"12","capsule":"journal","formZh":"03 · Outline Journal","formEn":"03 · Outline Journal","defaultLayout":6,"contain":true,"containBg":"#F7F6F2","date":"2027 S/S","src":"/images/collection-2027-ss/journal_03_fractal.jpg","title":"Fractal Board","titleLines":["Fractal","Board"],"titleZh":"原地分形看板","titleLinesZh":["原地","分形看板"],"subEnForZh":"Outline Journal · 大纲与看板同源","zh":"Outline Journal · Markdown 大纲态与分形看板态","platformZh":"macOS · Windows","platformEn":"macOS · Windows","statusZh":"PUBLIC BETA · 可下载","statusEn":"PUBLIC BETA · DOWNLOAD","mediumZh":"同源双向投影 · 零数据库锁定","medium":"Two-Way Projection · Zero DB Lock-In","editionZh":"下载双端安装包","edition":"Download App","repoUrl":"/portfolio/journal-workflow/#download","line":"Toggle any nested Markdown outline into a live Kanban board and back without migrating away from plain text.","lineLead":"Toggle any Markdown outline","lineTail":"into a Kanban board and back.","triplets":["大纲态","看板态","同一份文件"],"lineZh":"同一份 Markdown 大纲树一键在列表态与分形看板态之间无损切换，不锁定私有数据库。","lineLeadZh":"同一份 Markdown 大纲树，","lineTailZh":"列表态与看板态无损互转。","tripletsZh":["大纲态","看板态","同一份文件"],"descZh":"看板只是大纲的另一种投影：按状态分列、拆解子任务与拖拽改态都直接写回原 Markdown 块，随时可以用任意文本编辑器打开和版本管理。","descEn":"The board is simply an alternate projection of the outline: column moves, subtask breakdowns, and status updates write straight back to the same Markdown file."},{"id":13,"num":"13","capsule":"journal","formZh":"03 · Outline Journal","formEn":"03 · Outline Journal","defaultLayout":9,"contain":true,"containBg":"#F7F6F2","date":"2027 S/S","src":"/images/collection-2027-ss/journal_04_board.jpg","title":"Agent Deck","titleLines":["Agent","Deck"],"titleZh":"多 Agent 任务甲板","titleLinesZh":["多 Agent","任务甲板"],"subEnForZh":"Outline Journal · 监督海拔与追踪","zh":"Outline Journal · 多 Agent 看板与监督海拔","platformZh":"macOS · Windows","platformEn":"macOS · Windows","statusZh":"PUBLIC BETA · 可下载","statusEn":"PUBLIC BETA · DOWNLOAD","mediumZh":"多客户端统一追踪 · 三档密度浮窗","medium":"Multi-Client Deck · 3-Tier Density","editionZh":"下载双端安装包","edition":"Download App","repoUrl":"/portfolio/journal-workflow/#download","line":"Track multiple local coding agents in one board with 1/2/3 Supervision Altitude density switching and privacy controls.","lineLead":"Track multiple local coding agents","lineTail":"with 1/2/3 density switching.","triplets":["多端汇总","监督海拔","本机隐私闸"],"lineZh":"统一编排多客户端本地 Agent 与三档「监督海拔」信息密度浮窗，并配备本机追踪隐私开关。","lineLeadZh":"统一编排多客户端本地 Agent，","lineTailZh":"配三档密度浮窗与隐私开关。","tripletsZh":["多端汇总","监督海拔","本机隐私闸"],"descZh":"内置 Context Layer 索引、记忆图谱、Dream 百科与系统托盘「今日迷你悬浮窗」，把多条并行 Agent 线程收进同一张可控、可溯源的桌面控制台。","descEn":"Bundles a local Context Layer index, memory graph, Dream wiki, and an always-on-top mini window so parallel agent threads stay accountable in one desktop deck."}]}</script>
+
+
+</main>
+<footer class="colophon">
+  <div class="page-wrap">
+    <div class="colophon-mast">MATSURI<small>© 2016–2026 马自立 · ISSUE 01 · 2026 AW</small></div>
+    <nav class="colophon-social" aria-label="社交链接">
+      <a href="https://github.com/MatsuriMW" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/Matsurimywaifu" target="_blank" rel="noopener">X</a><a href="https://www.xiaohongshu.com/user/profile/622da76b00000000100083ac" target="_blank" rel="noopener">小红书</a><a href="https://space.bilibili.com/10509882" target="_blank" rel="noopener">B 站</a><a href="https://steamcommunity.com/id/2530121681/" target="_blank" rel="noopener">Steam</a><a href="mailto:klauschen2799@gmail.com">邮箱</a>
+    </nav>
+    <div class="colophon-r">Hexo · Vercel<br><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="回到顶部">↑</button>
+
+<script src="/demo/second-brain/fx.js" defer></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/collection-home.js" defer></script>
+
+</body>
+</html>

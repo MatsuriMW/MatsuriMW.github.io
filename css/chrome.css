@@ -655,7 +655,8 @@
   background: var(--paper);
 }
 
-body.is-home .colophon {
+body.is-home .colophon,
+body.is-collection-home .colophon {
   margin-top: 0;
 }
 
