@@ -257,13 +257,13 @@ html:not(.js) .feat-grid > .contents {
   opacity: 1;
 }
 
-.prose a:not(.header-anchor):not(.footnote-backref):not(.text-action) {
+.prose :where(a:not(.header-anchor):not(.footnote-backref):not(.text-action)) {
   color: var(--ink);
   border-bottom: 1px solid var(--rule2);
   transition: border-color 0.18s, opacity 0.18s;
 }
 
-.prose a:not(.header-anchor):not(.footnote-backref):not(.text-action):hover {
+.prose :where(a:not(.header-anchor):not(.footnote-backref):not(.text-action)):hover {
   border-bottom-color: var(--ink);
   opacity: 0.72;
 }
@@ -1197,6 +1197,14 @@ html:not(.js) .feat-grid > .contents {
   color: #BDBAB0;
 }
 
+.ab-end .prose strong {
+  color: #fff;
+}
+
+.ab-end .eyebrow {
+  color: #9E9C93;
+}
+
 .ab-end .prose a,
 .ab-end .text-action {
   color: #fff;
@@ -1309,24 +1317,6 @@ body.has-dark-end .colophon {
   left: -0.62em;
   top: -0.02em;
   font: 400 2.6em/1 var(--f-mast);
-  color: var(--ink3);
-}
-
-.ed-note cite {
-  grid-column: 2;
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
-  font-style: normal;
-}
-
-.ed-note cite i {
-  font: italic 400 20px/1 var(--f-mast);
-}
-
-.ed-note cite span {
-  font: 400 10px/1 var(--f-mono);
-  letter-spacing: 0.12em;
   color: var(--ink3);
 }
 
@@ -1648,10 +1638,6 @@ body.has-dark-end .colophon {
   .brief-grid,
   .sk-soon-grid {
     grid-template-columns: 1fr;
-  }
-
-  .ed-note cite {
-    grid-column: 1;
   }
 
   .cp-list a {

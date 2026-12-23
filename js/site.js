@@ -80,12 +80,14 @@
   function initFx() {
     // 委派按钮跳转（无论 FX 是否加载成功都工作）
     document.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-href], .project-detail .cta');
+      const btn = e.target.closest('.btn-metal, button[data-href], .project-detail .cta');
       if (!btn || btn.tagName === 'A') return;
       if (btn.id === 'sgo') return;
-      const href = btn.dataset.href || btn.closest('[data-href]')?.dataset.href;
+      const holder = btn.dataset.href ? btn : btn.closest('[data-href]');
+      const href = holder?.dataset.href;
       if (!href) return;
-      if (btn.dataset.external === 'true') window.open(href, '_blank', 'noopener');
+      const external = btn.dataset.external === 'true' || holder?.dataset.external === 'true';
+      if (external) window.open(href, '_blank', 'noopener');
       else location.href = href;
     });
 
@@ -128,7 +130,12 @@
     }
 
     for (const btn of $$('.btn-metal, .project-detail .cta')) {
-      FX.metal(btn, { variant: 'button', preset: 'chromatic' });
+      const { href, external } = btn.dataset;
+      const mounted = FX.metal(btn, { variant: 'button', preset: 'chromatic' });
+      if (mounted?.el) {
+        if (href) mounted.el.dataset.href = href;
+        if (external) mounted.el.dataset.external = external;
+      }
     }
   }
 

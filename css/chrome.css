@@ -77,7 +77,7 @@
   visibility: hidden;
 }
 
-.metal-fx-root :is(.btn-metal, .project-detail .cta) {
+:is(.metal-fx-root, .metal-fx-fallback) :is(.btn-metal, .project-detail .cta) {
   visibility: visible;
 }
 
