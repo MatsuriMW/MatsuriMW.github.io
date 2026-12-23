@@ -118,8 +118,8 @@
           <dt>发布</dt><dd>2022.11.20</dd>
           <dt>更新</dt><dd>2026.03.29</dd>
           <dt>栏目</dt><dd>数字工具箱</dd>
-          <dt>字数</dt><dd>1,366</dd>
-          <dt>阅读</dt><dd>约 3 分钟</dd>
+          <dt>字数</dt><dd>1,404</dd>
+          <dt>阅读</dt><dd>约 4 分钟</dd>
           
         </dl>
       </aside>
@@ -130,11 +130,13 @@
 
   <div class="page-wrap">
     <div class="feat-grid">
-      <aside class="contents" id="contentsAside" hidden>
+      
+      <aside class="contents" id="contentsAside">
         <span class="eyebrow">CONTENTS · 目录</span>
         <ol class="toc" id="toc"><i class="toc-ind" id="tocInd"></i></ol>
       </aside>
-      <div class="prose" id="prose"><p class="lead">Markdown 作为一种由 HTML 语言演变而来的一种轻量级标记语言，大量的 Markdown 编辑器也支持嵌入一些原生的 HTML 标记。 如果你需要实现一些正常情况下 Markdown 不支持的功能，可以转而用一些简单的 HTML 标记来实现。</p>
+      
+      <div class="prose" id="prose"><p>Markdown 作为一种由 HTML 语言演变而来的一种轻量级标记语言，大量的 Markdown 编辑器也支持嵌入一些原生的 HTML 标记。 如果你需要实现一些正常情况下 Markdown 不支持的功能，可以转而用一些简单的 HTML 标记来实现。</p>
 <h2 id="居中"><small>§ 01</small><a class="header-anchor" href="#居中">¶</a>居中</h2>
 <p>默认情况下 Markdown 的所有的文字内容都是左对齐的，如果你需要输入一些居中的内容时可以输入：</p>
 <center>我是居中的标题</center>
@@ -182,11 +184,7 @@
 </li>
 <li>
 <p>安装 Templater 插件，新建一个新的 templater 模板并输入以下内容（代码以 kbd 标签为例，可以自行修改内容）</p>
-<p>&lt;%*<br>
-const selection = tp.file.selection()<br>
-if(!(selection &amp;&amp; selection.length)) return<br>
-tR += selection.replace(/([a-z0-9]+)/gi, ‘<kbd>$1</kbd>’)<br>
-%&gt;</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;%*</span><br><span class="line">  <span class="keyword">const</span> selection = tp.<span class="property">file</span>.<span class="title function_">selection</span>()</span><br><span class="line">  <span class="keyword">if</span>(!(selection &amp;&amp; selection.<span class="property">length</span>)) <span class="keyword">return</span></span><br><span class="line">  tR += selection.<span class="title function_">replace</span>(<span class="regexp">/([a-z0-9]+)/gi</span>, <span class="string">&#x27;&lt;kbd&gt;$1&lt;/kbd&gt;&#x27;</span>)</span><br><span class="line">%&gt;</span><br></pre></td></tr></table></figure>
 </li>
 </ul>
 <p>再将此模板与一个趁手的热键绑定即可。</p>

@@ -134,13 +134,17 @@
 
   function initToc() {
     const prose = $('#prose');
+    if (!prose) return;
+    const grid = prose.closest('.feat-grid');
     const aside = $('#contentsAside');
     const toc = $('#toc');
     const ind = $('#tocInd');
-    if (!prose || !aside || !toc || !ind) return;
-
     const heads = $$(':scope > h2', prose);
-    if (heads.length < 2) return;
+    if (!aside || !toc || !ind || heads.length < 2) {
+      if (aside) aside.hidden = true;
+      grid?.classList.add('no-toc');
+      return;
+    }
 
     const links = heads.map((h, i) => {
       if (!h.id) h.id = `s-${i + 1}`;
@@ -160,6 +164,7 @@
       return a;
     });
 
+    grid?.classList.remove('no-toc');
     aside.hidden = false;
     let cur = -1;
     const mark = () => {

@@ -131,15 +131,17 @@
 
   <div class="page-wrap">
     <div class="feat-grid">
-      <aside class="contents" id="contentsAside" hidden>
+      
+      <aside class="contents" id="contentsAside">
         <span class="eyebrow">CONTENTS · 目录</span>
         <ol class="toc" id="toc"><i class="toc-ind" id="tocInd"></i></ol>
       </aside>
+      
       <div class="prose" id="prose">
 <blockquote>
-<p class="lead"><strong>2026-12-21 更新</strong>：Outline Sidebar 现已推出 <strong>Google Antigravity 原生插件版（v1.2.1）</strong>（同仓也维护 DeepSeek Harness <code>dsh</code> 版 <code>v1.5.2</code>，原 Claude Code 版止于 <code>v0.15.0</code> 归档）。设计上收敛成了零维护成本的三层只读认知目录，详见文末<a href="#update-2026-12">后续更新</a>，或直接下载 <a target="_blank" rel="noopener" href="https://github.com/MatsuriMW/outline-sidebar/releases/latest/download/outline-sidebar-antigravity-v1.2.1.zip">Antigravity 版独立压缩包</a>。</p>
+<p><strong>2026-12-21 更新</strong>：Outline Sidebar 现已推出 <strong>Google Antigravity 原生插件版（v1.2.1）</strong>（同仓也维护 DeepSeek Harness <code>dsh</code> 版 <code>v1.5.2</code>，原 Claude Code 版止于 <code>v0.15.0</code> 归档）。设计上收敛成了零维护成本的三层只读认知目录，详见文末<a href="#update-2026-12">后续更新</a>，或直接下载 <a target="_blank" rel="noopener" href="https://github.com/MatsuriMW/outline-sidebar/releases/latest/download/outline-sidebar-antigravity-v1.2.1.zip">Antigravity 版独立压缩包</a>。</p>
 </blockquote>
-<p>一场会话聊到第 40 轮，你接了个电话，3 分钟后回来。刚才定了什么？还有哪件事在等你拍板？你只能往上翻。</p>
+<p class="lead">一场会话聊到第 40 轮，你接了个电话，3 分钟后回来。刚才定了什么？还有哪件事在等你拍板？你只能往上翻。</p>
 <p>Claude Code 一轮能改十几个文件，跑几十条命令。写代码的速度已经不是瓶颈。瓶颈落到了人身上：它做完了，你要判断做得对不对，再决定下一步往哪走。</p>
 <p>为什么 AI 干得越快，人 review 得越累呢？</p>
 <p><a target="_blank" rel="noopener" href="https://github.com/MatsuriMW/outline-sidebar">Outline Sidebar</a> 是我为这个问题做的一个 Claude Code mod。它把一场会话整理成一串可折叠大纲：一轮对话是一块，同一话题接着做的几轮并列挂在话题下面，换了话题就开新的顶层块。</p>
@@ -211,7 +213,7 @@
 <p><strong>大纲只管看清已经发生的事；下一步怎么排，交给管整个项目的那一层。</strong> 6 号视图里的 token 和用时、第三节的验证结果，都是以后安排任务时能直接用的数据。</p>
 <p>下次被打断回来，看侧边栏。</p>
 <hr>
-<a id="update-2026-12">
+<p><a id="update-2026-12"></a></p>
 <h2 id="后续更新（2026-12-21）：推出-Google-Antigravity-版"><small>§ 06</small><a class="header-anchor" href="#后续更新（2026-12-21）：推出-Google-Antigravity-版">¶</a>后续更新（2026-12-21）：推出 Google Antigravity 版</h2>
 <p>这篇文章写的是最初的 Claude Code 版（后来迭代到 <code>v0.15.0</code>，现已停止维护并留在仓库归档）。之后我把这套思路带到了 <strong>Google Antigravity</strong>（<code>v1.2.1</code>）和 <strong>DeepSeek Harness（</strong><code>dsh</code><strong>）</strong>（<code>v1.5.2</code>），两端同仓共享零依赖的纯 ESM 核心。</p>
 <p>在重做 Antigravity 版时，我做了一次减法：砍掉了侧栏上的 20 种任务状态、验收关口和 4 秒自动发消息，把侧边栏收敛成一个<strong>零维护成本的三层只读认知目录</strong>。不需要在侧栏里手动勾选审批，它只替你守住两件事——一眼看清整场长会话的推演层级，以及切走再回来时在 3 秒内接回思路：</p>

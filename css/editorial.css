@@ -108,8 +108,13 @@
   justify-content: center;
 }
 
-.feat-grid.no-toc {
+.feat-grid.no-toc,
+:where(.feat-grid:has(> .contents[hidden]), html:not(.js) .feat-grid) {
   grid-template-columns: minmax(0, 680px);
+}
+
+html:not(.js) .feat-grid > .contents {
+  display: none;
 }
 
 .doc-body {
@@ -496,10 +501,23 @@
   color: var(--ink2);
 }
 
-.prose > p > img {
+.prose img {
+  height: auto;
   border: 1px solid var(--rule);
   background: var(--sheet);
   cursor: zoom-in;
+}
+
+.prose > img {
+  margin: 24px 0 12px;
+}
+
+.prose li img {
+  margin: 12px 0;
+}
+
+.prose > p > img {
+  margin: 10px 0 4px;
 }
 
 .prose sup.footnote-ref {
@@ -1617,6 +1635,7 @@ body.has-dark-end .colophon {
   .idx-head,
   .ab-hero,
   .feat-grid,
+  .feat-grid.no-toc,
   .idx-year,
   .ab-sec,
   .spread-in,
