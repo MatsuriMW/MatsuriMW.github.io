@@ -80,7 +80,7 @@
   function initFx() {
     // 委派按钮跳转（无论 FX 是否加载成功都工作）
     document.addEventListener('click', (e) => {
-      const btn = e.target.closest('.btn-metal, button[data-href], .project-detail .cta');
+      const btn = e.target.closest('button[data-href], .project-detail .cta');
       if (!btn || btn.tagName === 'A') return;
       if (btn.id === 'sgo') return;
       const holder = btn.dataset.href ? btn : btn.closest('[data-href]');
@@ -129,7 +129,7 @@
       }
     }
 
-    for (const btn of $$('.btn-metal, .project-detail .cta')) {
+    for (const btn of $$('.project-detail .cta')) {
       const { href, external } = btn.dataset;
       const mounted = FX.metal(btn, { variant: 'button', preset: 'chromatic' });
       if (mounted?.el) {

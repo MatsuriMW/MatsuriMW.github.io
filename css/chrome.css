@@ -54,30 +54,33 @@
   border-color: var(--ink);
 }
 
-.btn-metal {
+.btn-plain {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 48px;
+  height: 46px;
   padding: 0 22px;
-  border-radius: 10px;
+  border: 1px solid var(--ink);
   background: var(--ink);
-  color: #fff;
-  font: 600 15px/1 var(--f-body);
+  color: var(--paper);
+  font: 400 11px/1 var(--f-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   white-space: nowrap;
+  transition: background 0.18s, color 0.18s;
 }
 
-.metal-fx-root .btn-metal {
+.btn-plain:hover {
   background: transparent;
   color: var(--ink);
 }
 
 /* 液态金属按钮套上之前先藏起来占位，防首屏闪黑；fx.js 未加载时 site.js 加 .no-fx 恢复 */
-:where(.js:not(.no-fx) :is(.btn-metal, .project-detail .cta)) {
+:where(.js:not(.no-fx) .project-detail .cta) {
   visibility: hidden;
 }
 
-:is(.metal-fx-root, .metal-fx-fallback) :is(.btn-metal, .project-detail .cta) {
+.project-detail :is(.metal-fx-root, .metal-fx-fallback) .cta {
   visibility: visible;
 }
 
