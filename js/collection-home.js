@@ -231,6 +231,7 @@
       case 8:
         inner = `
           <p class="l08-stanza">${esc(copy.lineLead)}<br/>${esc(copy.lineTail)}</p>
+          ${plate.qrSrc ? `<a class="l08-qr" href="${esc(plate.repoUrl || "#")}"${renderLinkAttr(plate.repoUrl)} aria-label="${esc(plate.qrAlt || copy.title)}"><img src="${esc(plate.qrSrc)}" alt="${esc(plate.qrAlt || "QR Code")}" loading="lazy" decoding="async" /></a>` : ""}
           <span class="l08-year">${esc(plate.date)}</span>
           <div class="l08-photo">${img}</div>
         `;
@@ -528,6 +529,7 @@
       return;
     }
 
+    if (e.target.closest("a")) return;
     const inspectEl = e.target.closest("[data-inspect]");
     if (inspectEl) {
       openLightbox(inspectEl.dataset.inspect);

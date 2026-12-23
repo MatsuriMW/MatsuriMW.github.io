@@ -1331,6 +1331,29 @@ body.is-collection-home.is-zh .collection-sub {
   white-space: nowrap;
 }
 
+.l08-qr {
+  position: absolute;
+  right: 7.4%;
+  bottom: 60.6%;
+  width: 15cqw;
+  aspect-ratio: 1 / 1;
+  padding: 1.1cqw;
+  background: #FFFFFF;
+  border: 1px solid rgba(39, 39, 32, 0.16);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.l08-qr:hover {
+  border-color: var(--cl-ink);
+  transform: translateY(-1px);
+}
+
+.l08-qr img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .l08-photo {
   position: absolute;
   left: 0;
