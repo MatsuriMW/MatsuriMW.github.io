@@ -304,9 +304,9 @@
     if (META.colophonMode === "app") {
       return `
         <dl class="folio-colophon">
+          <dt>${isZh ? "类别" : "STUDY"}</dt><dd>${esc(copy.tag)}</dd>
           <dt>${isZh ? "平台" : "PLATFORM"}</dt><dd>${esc(copy.platform)}</dd>
-          <dt>${isZh ? "状态" : "STATUS"}</dt><dd>${esc(copy.status)}</dd>
-          <dt>${isZh ? "工艺" : "ENGINE"}</dt><dd>${esc(getPlateMedium(plate))}</dd>
+          <dt>${isZh ? "发售" : "RELEASE"}</dt><dd>${esc(copy.status)}</dd>
           <dt>${isZh ? "入口" : "LINK"}</dt><dd>${editionHTML}</dd>
         </dl>
       `;

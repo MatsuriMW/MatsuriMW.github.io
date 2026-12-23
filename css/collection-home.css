@@ -403,16 +403,6 @@ body.is-collection-home.is-zh .folio-title {
   letter-spacing: 0.04em;
 }
 
-/* 2027 S/S 春夏季轻量色板微调（保持同一套暖纸/墨色杂志家族） */
-.cl-shell.is-season-ss {
-  --cl-tabletop: #F5F4EF;
-  --cl-collage-swatch: rgba(164, 198, 190, 0.44);
-}
-
-.cl-shell.is-season-ss .spread-row.is-dark-spread {
-  background: #EEECE6;
-}
-
 /* 胶囊章节快捷索引条（2027 S/S 等分章合集专用） */
 .capsule-strip {
   max-width: 1560px;
