@@ -1320,6 +1320,133 @@ body.has-dark-end .colophon {
   color: var(--ink3);
 }
 
+.nt-suite {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding: 56px 0 60px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.nt-suite .cp-head h2 {
+  font-size: clamp(26px, 2vw, 29px);
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.nt-intro {
+  margin: 14px 0 0;
+  font: 400 13.5px/1.75 var(--f-body);
+  color: var(--ink2);
+  text-wrap: pretty;
+}
+
+.nt-table {
+  min-width: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.nt-head {
+  display: grid;
+  grid-template-columns: minmax(170px, 1.15fr) minmax(200px, 1.35fr) minmax(0, 1.5fr);
+  gap: 16px 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ink);
+  font: 500 10px/1.4 var(--f-mono);
+  letter-spacing: 0.12em;
+  color: var(--ink2);
+}
+
+.nt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nt-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 1.15fr) minmax(200px, 1.35fr) minmax(0, 1.5fr);
+  gap: 12px 24px;
+  align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.nt-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.nt-name {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  transition: opacity 0.18s;
+}
+
+.nt-name:hover {
+  opacity: 0.72;
+}
+
+.nt-no {
+  font: italic 400 18px/1 var(--f-mast);
+  color: var(--ink2);
+}
+
+.nt-name b {
+  display: block;
+  font: 500 17px/1.3 var(--f-zh);
+  color: var(--ink);
+}
+
+.nt-name small {
+  display: block;
+  margin-top: 2px;
+  font: 400 12px/1.4 var(--f-body);
+  color: var(--ink2);
+}
+
+.nt-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding-left: 36px;
+}
+
+.nt-links .text-action {
+  font-size: 10px;
+  padding-bottom: 2px;
+}
+
+.nt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nt-dim {
+  font: 500 13px/1.55 var(--f-body);
+  color: var(--ink);
+}
+
+.nt-form {
+  font: 400 13px/1.68 var(--f-body);
+  color: var(--ink2);
+  text-wrap: pretty;
+}
+
+.nt-desc {
+  margin: 0;
+  font: 400 14.5px/1.75 var(--f-body);
+  color: var(--ink);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
 .cp {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -1633,6 +1760,7 @@ body.has-dark-end .colophon {
   .sec-latest,
   .pf-cover,
   .ed-note,
+  .nt-suite,
   .cp,
   .briefs,
   .brief-grid,
@@ -1642,6 +1770,22 @@ body.has-dark-end .colophon {
 
   .cp-list a {
     grid-template-columns: 40px 1fr auto;
+  }
+
+  .nt-head {
+    display: none;
+  }
+
+  .nt-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 18px 0;
+  }
+
+  .nt-links,
+  .nt-meta,
+  .nt-desc {
+    padding-left: 36px;
   }
 
   .cp-list .ds,
