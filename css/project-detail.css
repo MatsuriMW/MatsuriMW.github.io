@@ -786,7 +786,7 @@ body.is-standalone .project-wrap {
   background: var(--surface); border: 1px solid var(--rule);
   font-size: 13.5px; color: var(--ink-2);
 }
-.jw-dl-foot a { font-weight: 600; }
+.jw-dl-foot a { font-weight: 600; color: color-mix(in srgb, var(--blue) 85%, var(--ink)); }
 
 /* ===== 螺旋日程 iOS 预览画廊 ===== */
 .jw-ios-status {
