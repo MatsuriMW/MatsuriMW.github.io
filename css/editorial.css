@@ -1654,6 +1654,11 @@ body.has-dark-end .colophon {
   color: var(--ink2);
 }
 
+.fin.fin-alone {
+  grid-column: auto;
+  margin: 56px 0 0;
+}
+
 /* ===================== Skills 页（杂志化） ===================== */
 .sk-head-side {
   display: flex;

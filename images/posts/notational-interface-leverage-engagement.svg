@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">杠杆与参与深度二维坐标系</title>
+  <desc id="desc">展示手工直操界面、交易型委派界面与高杠杆高理解的 notational interface（记号型界面）象限关系</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#18222F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#3A648C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <style>
+    .bg { fill: #FAF9F6; }
+    .frame { fill: none; stroke: #E5E0D5; stroke-width: 1; }
+    .axis { stroke: #18222F; stroke-width: 1.5; fill: none; }
+    .grid { stroke: #DDD7CB; stroke-width: 1; stroke-dasharray: 4 4; }
+    .q-delegation { fill: #C4533C; fill-opacity: 0.055; }
+    .q-notation { fill: #3A648C; fill-opacity: 0.085; stroke: #3A648C; stroke-width: 1.25; stroke-dasharray: 6 4; }
+    .t-title { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 16px; font-weight: 600; fill: #18222F; }
+    .t-sub { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 12px; fill: #5C6773; }
+    .t-axis { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 13px; font-weight: 600; fill: #18222F; }
+    .t-q-red { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 13px; font-weight: 600; fill: #A63F2B; }
+    .t-q-blue { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 13px; font-weight: 600; fill: #2B4F70; }
+    .t-node { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 12.5px; font-weight: 500; fill: #18222F; }
+    .t-node-muted { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 11.5px; fill: #5C6773; }
+    .t-path { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 11.5px; font-weight: 500; fill: #3A648C; }
+    .path-curve { fill: none; stroke: #3A648C; stroke-width: 1.4; stroke-dasharray: 4 3; }
+  </style>
+
+  <!-- Warm paper ground -->
+  <rect class="bg" x="0" y="0" width="800" height="480" rx="8"/>
+  <rect class="frame" x="12" y="12" width="776" height="456" rx="6"/>
+
+  <!-- Header -->
+  <text class="t-title" x="44" y="46">杠杆与参与深度：界面设计的两个维度</text>
+  <text class="t-sub" x="44" y="66">常规表单与聊天框把人推向左上角；notational interface（记号型界面）试图守住右上角</text>
+
+  <!-- Plot bounds: x 92..744 (mid 418), y 92..404 (mid 248) -->
+  <!-- Top-left quadrant tint: delegation -->
+  <rect class="q-delegation" x="92" y="92" width="326" height="156" rx="2"/>
+  <!-- Top-right quadrant highlight: notational interface -->
+  <rect class="q-notation" x="422" y="92" width="322" height="156" rx="4"/>
+
+  <!-- Mid crosshair guides -->
+  <line class="grid" x1="418" y1="92" x2="418" y2="404"/>
+  <line class="grid" x1="92" y1="248" x2="744" y2="248"/>
+
+  <!-- Primary axes -->
+  <line class="axis" x1="92" y1="404" x2="748" y2="404" marker-end="url(#arrow-ink)"/>
+  <line class="axis" x1="92" y1="404" x2="92" y2="86" marker-end="url(#arrow-ink)"/>
+
+  <!-- Axis labels -->
+  <text class="t-axis" x="744" y="432" text-anchor="end">参与深度（对工作本身的理解与心智模型）</text>
+  <text class="t-axis" x="80" y="102" text-anchor="end">杠杆</text>
+  <text class="t-sub" x="80" y="120" text-anchor="end">机器产出</text>
+  <text class="t-sub" x="92" y="424">低</text>
+  <text class="t-sub" x="418" y="424" text-anchor="middle">中</text>
+  <text class="t-sub" x="80" y="404" text-anchor="end">低</text>
+
+  <!-- Quadrant 1: Top-Left (High Leverage, Low Engagement) -->
+  <text class="t-q-red" x="112" y="118">交易型委派 · 拿理解换杠杆</text>
+  <circle cx="152" cy="146" r="4.5" fill="#C4533C"/>
+  <text class="t-node" x="164" y="150">黑箱全自动 Agent / 聊天框</text>
+  <text class="t-node-muted" x="164" y="167">给意图、收结果，因果折叠在后台</text>
+  <circle cx="152" cy="204" r="4" fill="#C4533C" fill-opacity="0.72"/>
+  <text class="t-node" x="164" y="208">审批表单 / 一键按钮</text>
+  <text class="t-node-muted" x="164" y="225">适合纯事务（报销、订票），不适合长期思考</text>
+
+  <!-- Quadrant 2: Top-Right (High Leverage, High Engagement) -->
+  <text class="t-q-blue" x="442" y="118">notational interface（记号型界面）</text>
+  <circle cx="458" cy="146" r="5" fill="#3A648C"/>
+  <text class="t-node" x="470" y="150">电子表格 / 乐谱 / 直方图</text>
+  <text class="t-node-muted" x="470" y="167">高密度图形编码，一眼看穿结构且可操纵</text>
+  <circle cx="458" cy="200" r="4.5" fill="#3A648C"/>
+  <text class="t-node" x="470" y="204">Loglines · 螺旋日程 · Agent Deck · 认知地图</text>
+  <text class="t-node-muted" x="470" y="221">时间周边视觉、注意力标尺与记忆地貌</text>
+
+  <!-- Quadrant 3: Bottom-Right (Low Leverage, High Engagement) -->
+  <text class="t-sub" x="442" y="274" font-weight="600">手工直操 · 理解深但杠杆有限</text>
+  <circle cx="458" cy="306" r="4" fill="#5C6773"/>
+  <text class="t-node" x="470" y="310">图层修图 / 时间线剪辑 / 纯文本手记</text>
+  <text class="t-node-muted" x="470" y="327">每一步可控、心智模型扎实，但难以并行放大</text>
+  <circle cx="458" cy="364" r="3.5" fill="#8B949E"/>
+  <text class="t-node-muted" x="470" y="368">纸笔大纲 / 静态笔记列表</text>
+
+  <!-- Quadrant 4: Bottom-Left (Low Leverage, Low Engagement) -->
+  <text class="t-sub" x="112" y="274">重复性机械列表 / 静态目录</text>
+  <text class="t-node-muted" x="112" y="296">既看不到全局形状，也借不到机器杠杆</text>
+
+  <!-- Two transition paths toward top-right -->
+  <path class="path-curve" d="M 326 156 Q 380 132 436 146" marker-end="url(#arrow-blue)"/>
+  <text class="t-path" x="380" y="130" text-anchor="middle">把委派变透明</text>
+
+  <path class="path-curve" d="M 624 292 Q 644 268 624 236" marker-end="url(#arrow-blue)"/>
+  <text class="t-path" x="646" y="268">给直操加杠杆</text>
+
+  <!-- Footer note -->
+  <text class="t-sub" x="44" y="454">概念坐标参照 Linus Lee (2026)《Loglines and the notational interface》改绘</text>
+</svg>
