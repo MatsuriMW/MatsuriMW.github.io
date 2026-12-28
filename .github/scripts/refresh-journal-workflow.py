@@ -118,14 +118,40 @@ def bundled_plugins(body):
     return f'<p data-i18n-en="Bundled plugins: {", ".join(en)}.">内置插件包括{"、".join(zh)}。</p>'
 
 
+def windows_package(latest, history):
+    def package(release):
+        match = re.fullmatch(r'v?(\d+)\.(\d+)\.(\d+)', release['tag_name'])
+        if not match or release.get('draft') or release.get('prerelease') or not release.get('published_at'):
+            return
+        assets = {a['name']: a for a in release.get('assets') or []}
+        label = f'0.{int(match[3]):02d}' if match.group(1, 2) == ('0', '0') else '.'.join(match.groups())
+        prefix = f'Outline-Journal-{label}-'
+        win = assets.get(prefix + 'Windows-x64.zip')
+        sha = assets.get(prefix + 'SHA256SUMS.txt')
+        if win and sha:
+            return label, win, sha['browser_download_url']
+
+    current = package(latest)
+    if current:
+        return current
+    for release in sorted(history() or [], key=lambda item: item.get('published_at') or '', reverse=True):
+        found = package(release)
+        if found:
+            return found
+    raise ValueError('No published Windows x64 ZIP with matching checksums')
+
+
 def refresh_download_section(page, app_release):
     app_version, release = app_release
     app_label = format_app_label(app_version)
     published = datetime.fromisoformat(release["published_at"]).astimezone(SHANGHAI).date()
     assets = release.get("assets") or []
 
-    mac_asset = next((a for a in assets if str(a.get("name", "")).endswith(".dmg")), None)
-    win_asset = next((a for a in assets if str(a.get("name", "")).endswith(".zip")), None)
+    mac_asset = next((a for a in assets if str(a.get("name", "")).endswith("-macOS-Apple-Silicon.dmg")), None)
+    win_label, win_asset, win_sha = windows_package(release, lambda: request(f"repos/MatsuriMW/{APP_REPO}/releases?per_page=100"))
+    win_link = "" if win_label == app_label else (
+        f'<a target="_blank" href="{escape(win_sha, quote=True)}" rel="noopener" data-i18n-en="Windows {win_label} SHA-256">Windows {win_label} 校验</a>'
+    )
     sha_asset = next((a for a in assets if "SHA256SUMS" in str(a.get("name", ""))), None)
     if not mac_asset or not win_asset or not sha_asset:
         raise ValueError(f"{APP_REPO} release {release.get('tag_name')} is missing required assets")
@@ -154,7 +180,7 @@ def refresh_download_section(page, app_release):
         '<div class="grid jw-dl-grid">'
         '<div class="pf-cell"><article class="card jw-dl-card" data-os="mac">'
         f'<div class="jw-dl-os"><span class="jw-dl-ico">{MAC_SVG}</span>'
-        '<div><h3 data-i18n-en="macOS">macOS</h3><span class="jw-dl-req" data-i18n-en="macOS 13 or later · Apple Silicon">macOS 13 或更新版本 · Apple Silicon</span></div>'
+        f'<div><h3 data-i18n-en="macOS {app_label}">macOS {app_label}</h3><span class="jw-dl-req" data-i18n-en="macOS 13 or later · Apple Silicon">macOS 13 或更新版本 · Apple Silicon</span></div>'
         '<span class="jw-dl-cur" hidden data-i18n-en="Your OS">当前系统</span></div>'
         '<p class="jw-dl-note" data-i18n-en="Open the disk image and drag Outline Journal into Applications. This beta is not notarized by Apple.">打开磁盘映像，将 Outline Journal 拖到「应用程序」。这个测试版未经过 Apple 公证。</p>'
         '<ul class="jw-dl-list"><li class="jw-dl-item">'
@@ -163,7 +189,7 @@ def refresh_download_section(page, app_release):
         '</li></ul></article></div>'
         '<div class="pf-cell"><article class="card jw-dl-card" data-os="win">'
         f'<div class="jw-dl-os"><span class="jw-dl-ico">{WIN_SVG}</span>'
-        '<div><h3 data-i18n-en="Windows">Windows</h3><span class="jw-dl-req" data-i18n-en="Windows 10 / 11 · 64-bit (x64)">Windows 10 / 11 · 64 位（x64）</span></div>'
+        f'<div><h3 data-i18n-en="Windows {win_label}">Windows {win_label}</h3><span class="jw-dl-req" data-i18n-en="Windows 10 / 11 · 64-bit (x64)">Windows 10 / 11 · 64 位（x64）</span></div>'
         '<span class="jw-dl-cur" hidden data-i18n-en="Your OS">当前系统</span></div>'
         '<p class="jw-dl-note" data-i18n-en="Extract the ZIP, then open Outline Journal.exe from the extracted folder. This beta is unsigned.">解压后，在解压目录里打开 Outline Journal.exe。这个测试版未做代码签名。</p>'
         '<ul class="jw-dl-list"><li class="jw-dl-item">'
@@ -175,7 +201,7 @@ def refresh_download_section(page, app_release):
         '<span data-i18n-en="Already using Obsidian? Install the plugins directly from Obsidian Community Plugins:">已有 Obsidian？也可直接从社区插件市场安装：</span>'
         '<a target="_blank" rel="noopener" href="https://community.obsidian.md/plugins/agent-deck">Agent Deck</a>'
         '<a target="_blank" rel="noopener" href="https://community.obsidian.md/plugins/nautilus-spiral" data-i18n-en="Nautilus Spiral">螺旋日程</a>'
-        f'<a target="_blank" href="{sha_url}" rel="noopener noopener" data-i18n-en="SHA-256 Checksums">SHA-256 校验</a>'
+        f'<a target="_blank" href="{sha_url}" rel="noopener noopener" data-i18n-en="{app_label} SHA-256">{app_label} 校验</a>{win_link}'
         f'<a target="_blank" href="{release_url}" rel="noopener noopener" data-i18n-en="Release files">全部发布文件</a>'
         '</div>'
         f'{OS_DETECT_SCRIPT}'
