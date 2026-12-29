@@ -75,15 +75,6 @@
   color: var(--ink);
 }
 
-/* 液态金属按钮套上之前先藏起来占位，防首屏闪黑；fx.js 未加载时 site.js 加 .no-fx 恢复 */
-:where(.js:not(.no-fx) .project-detail .cta) {
-  visibility: hidden;
-}
-
-.project-detail :is(.metal-fx-root, .metal-fx-fallback) .cta {
-  visibility: visible;
-}
-
 .statement {
   margin: 0;
   padding: 2px 0 2px 16px;

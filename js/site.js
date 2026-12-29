@@ -112,14 +112,13 @@
 
       if (hover) {
         for (const card of $$('.beam')) {
-          const inProject = Boolean(card.closest('.project-detail'));
           const b = fxLib.beam(
             card,
             {
               size: 'md',
               colorVariant: 'mono',
               active: false,
-              borderRadius: inProject ? 12 : 0,
+              borderRadius: 0,
               strength: 0.6,
               style: { height: '100%' },
             },
@@ -127,15 +126,6 @@
           );
           card.addEventListener('mouseenter', () => b.set({ active: true }));
           card.addEventListener('mouseleave', () => b.set({ active: false }));
-        }
-      }
-
-      for (const btn of $$('.project-detail .cta')) {
-        const { href, external } = btn.dataset;
-        const mounted = fxLib.metal(btn, { variant: 'button', preset: 'chromatic' });
-        if (mounted?.el) {
-          if (href) mounted.el.dataset.href = href;
-          if (external) mounted.el.dataset.external = external;
         }
       }
     };
