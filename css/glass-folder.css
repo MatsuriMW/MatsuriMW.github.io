@@ -58,10 +58,10 @@
 .gf-back-rim { width: 340px; height: 272px; }
 .gf-back-rim path { stroke: rgba(39, 39, 32, 0.22); stroke-width: 1; }
 
-.gf-root[data-tone="t-dark"] .gf-back { background: linear-gradient(180deg, #232320 0%, #141413 100%); }
-.gf-root[data-tone="t-dark"] .gf-back::before { color: rgba(237, 235, 228, 0.56); }
-.gf-root[data-tone="t-dark"] .gf-back::after { color: rgba(237, 235, 228, 0.09); }
-.gf-root[data-tone="t-dark"] .gf-back-rim path { stroke: rgba(255, 255, 255, 0.16); }
+/* 分类页采用全浅暖纸阶，t-dark 映射为稍深一档的暖石鼠尾草灰卡纸（保留 .tcover.t-dark 的炭墨封面） */
+.gf-root[data-tone="t-dark"] .gf-back { background: linear-gradient(180deg, #CCCFC7 0%, #BFC3B9 100%); }
+.gf-root[data-tone="t-dark"] .gf-back::before { color: rgba(39, 39, 32, 0.70); }
+.gf-root[data-tone="t-dark"] .gf-back::after { color: rgba(39, 39, 32, 0.08); }
 
 .gf-root[data-tone="t-table"] .gf-back {
   background:
@@ -154,9 +154,6 @@
 .gf-tint {
   position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(250, 249, 246, 0.70) 0%, rgba(250, 249, 246, 0.87) 40%, rgba(250, 249, 246, 0.96) 100%);
-}
-.gf-root[data-tone="t-dark"] .gf-tint {
-  background: linear-gradient(180deg, rgba(250, 249, 246, 0.78) 0%, rgba(250, 249, 246, 0.92) 40%, rgba(250, 249, 246, 0.97) 100%);
 }
 .gf-spec {
   position: absolute; inset: 0; pointer-events: none; opacity: .55;
