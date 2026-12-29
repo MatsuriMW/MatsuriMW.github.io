@@ -448,7 +448,7 @@
   height: 20px;
   display: grid;
   place-items: center;
-  color: var(--ink3);
+  color: #5C5B53;
   font-size: 8px;
   transition: transform 0.2s var(--ease), color 0.18s;
 }
