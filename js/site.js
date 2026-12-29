@@ -11,8 +11,6 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
-  if (!FX) document.documentElement.classList.add('no-fx');
-
   function popover(root, btn) {
     if (!root || !btn) return;
     const set = (open) => {
@@ -91,51 +89,103 @@
       else location.href = href;
     });
 
-    if (!FX) return;
+    let fxMounted = false;
+    const mountFx = (fxLib) => {
+      if (fxMounted || !fxLib) return;
+      fxMounted = true;
 
-    const orbSlot = $('#orbSlot');
-    const mast = $('#mast');
-    if (orbSlot) {
-      const o = FX.orb('breathing', 20);
-      orbSlot.append(o.el);
-      if (mast) {
-        mast.addEventListener('mouseenter', () => o.set({ state: 'working' }));
-        mast.addEventListener('mouseleave', () => o.set({ state: 'breathing' }));
+      const orbSlot = $('#orbSlot');
+      const mast = $('#mast');
+      if (orbSlot) {
+        const o = fxLib.orb('breathing', 20);
+        orbSlot.append(o.el);
+        if (mast) {
+          mast.addEventListener('mouseenter', () => o.set({ state: 'working' }));
+          mast.addEventListener('mouseleave', () => o.set({ state: 'breathing' }));
+        }
       }
+
+      const orb64 = $('#orb64');
+      if (orb64) {
+        orb64.append(fxLib.orb('breathing', 64, { speed: 0.7 }).el);
+      }
+
+      if (hover) {
+        for (const card of $$('.beam')) {
+          const inProject = Boolean(card.closest('.project-detail'));
+          const b = fxLib.beam(
+            card,
+            {
+              size: 'md',
+              colorVariant: 'mono',
+              active: false,
+              borderRadius: inProject ? 12 : 0,
+              strength: 0.6,
+              style: { height: '100%' },
+            },
+            { height: '100%' }
+          );
+          card.addEventListener('mouseenter', () => b.set({ active: true }));
+          card.addEventListener('mouseleave', () => b.set({ active: false }));
+        }
+      }
+
+      for (const btn of $$('.project-detail .cta')) {
+        const { href, external } = btn.dataset;
+        const mounted = fxLib.metal(btn, { variant: 'button', preset: 'chromatic' });
+        if (mounted?.el) {
+          if (href) mounted.el.dataset.href = href;
+          if (external) mounted.el.dataset.external = external;
+        }
+      }
+    };
+
+    if (FX) {
+      mountFx(FX);
+      return;
     }
 
-    const orb64 = $('#orb64');
-    if (orb64) {
-      orb64.append(FX.orb('breathing', 64, { speed: 0.7 }).el);
+    const fxSrc = document.body.dataset.fx;
+    if (!fxSrc) {
+      document.documentElement.classList.add('no-fx');
+      return;
     }
 
-    if (hover) {
-      for (const card of $$('.beam')) {
-        const inProject = Boolean(card.closest('.project-detail'));
-        const b = FX.beam(
-          card,
-          {
-            size: 'md',
-            colorVariant: 'mono',
-            active: false,
-            borderRadius: inProject ? 12 : 0,
-            strength: 0.6,
-            style: { height: '100%' },
-          },
-          { height: '100%' }
-        );
-        card.addEventListener('mouseenter', () => b.set({ active: true }));
-        card.addEventListener('mouseleave', () => b.set({ active: false }));
-      }
-    }
+    const isEager = document.body.dataset.fxEager === '1';
+    let fxRequested = false;
+    const loadFx = () => {
+      if (fxRequested) return;
+      fxRequested = true;
+      const s = document.createElement('script');
+      s.src = fxSrc;
+      s.async = true;
+      const fallbackTimer = isEager
+        ? setTimeout(() => {
+            if (!window.FX) document.documentElement.classList.add('no-fx');
+          }, 3500)
+        : 0;
+      s.onload = () => {
+        if (fallbackTimer) clearTimeout(fallbackTimer);
+        if (window.FX) {
+          document.documentElement.classList.remove('no-fx');
+          mountFx(window.FX);
+        } else {
+          document.documentElement.classList.add('no-fx');
+        }
+      };
+      s.onerror = () => {
+        if (fallbackTimer) clearTimeout(fallbackTimer);
+        document.documentElement.classList.add('no-fx');
+      };
+      document.head.append(s);
+    };
 
-    for (const btn of $$('.project-detail .cta')) {
-      const { href, external } = btn.dataset;
-      const mounted = FX.metal(btn, { variant: 'button', preset: 'chromatic' });
-      if (mounted?.el) {
-        if (href) mounted.el.dataset.href = href;
-        if (external) mounted.el.dataset.external = external;
-      }
+    if (isEager) {
+      loadFx();
+    } else if ('requestIdleCallback' in window) {
+      requestIdleCallback(loadFx, { timeout: 1000 });
+    } else {
+      setTimeout(loadFx, 120);
     }
   }
 
@@ -439,6 +489,35 @@
     });
   }
 
+  function initPrefetch() {
+    if (!hover || navigator.connection?.saveData) return;
+    if (typeof HTMLScriptElement !== 'undefined' && typeof HTMLScriptElement.supports === 'function' && HTMLScriptElement.supports('speculationrules')) {
+      return;
+    }
+    const seen = new Set();
+    document.addEventListener('pointerover', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || a.hasAttribute('download') || a.target === '_blank') return;
+      let u;
+      try {
+        u = new URL(a.getAttribute('href'), location.href);
+      } catch {
+        return;
+      }
+      if (u.origin !== location.origin) return;
+      if (u.pathname === location.pathname && u.search === location.search) return;
+      if (/^\/(?:api|demo|github)\//.test(u.pathname)) return;
+      const key = u.pathname + u.search;
+      if (seen.has(key)) return;
+      seen.add(key);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.as = 'document';
+      link.href = key;
+      document.head.append(link);
+    }, { passive: true });
+  }
+
   initHeader();
   initScroll();
   initFx();
@@ -449,4 +528,5 @@
   initCounters();
   initReveal();
   initJump();
+  initPrefetch();
 })();

@@ -10,14 +10,17 @@
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css">
-<link rel="stylesheet" href="/css/chrome.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"></noscript>
 
-<link rel="stylesheet" href="/css/editorial.css">
+<link rel="stylesheet" href="/css/tokens.css?v=a28d87f9">
+<link rel="stylesheet" href="/css/chrome.css?v=90a96f9e">
+
+<link rel="stylesheet" href="/css/editorial.css?v=419635b8">
 
 
-<link rel="stylesheet" href="/css/glass-folder.css">
+<link rel="stylesheet" href="/css/glass-folder.css?v=6665b8e8">
 
 <!-- 有 JS 才隐藏待增强的金属按钮；site.js 没跑起来就撤掉，避免一直不可见 -->
 <script>document.documentElement.classList.add("js");addEventListener("load",function(){if(!window.SITE)document.documentElement.classList.remove("js")})</script>
@@ -90,7 +93,7 @@
     </nav>
     <a class="mh-mast" id="mast" href="/" aria-label="MATSURI Home">MATSURI</a>
     <div class="mh-util">
-      <span class="orb-wrap" id="orbSlot" aria-hidden="true"></span>
+      
       <span id="utilText">SECTIONS · 07</span>
     </div>
     <button class="mh-menu" id="menuBtn" type="button" aria-label="展开菜单" aria-expanded="false">MENU</button>
@@ -125,55 +128,55 @@
           <span class="eyebrow">SECTIONS · 栏目</span>
           <h1>分类<i>Sections</i></h1>
         </div>
-        <div class="idx-meta">07 个栏目 · 点开文件夹看最近四篇</div>
+        <div class="idx-meta">07 个栏目 · 点开档案袋看最近四篇</div>
       </header>
       <div class="gf-desk bare">
         
         <div class="gf-cell">
-          <div class="gfolder" data-width="300" data-label="技术写作" data-meta="4 篇" data-art="aurora" data-seed="3" data-delay="0" data-href="/categories/%E6%8A%80%E6%9C%AF%E5%86%99%E4%BD%9C/" data-key="进「技术写作」看全部 4 篇">
-            <a href="/2026/12/22/shift-left-and-review-loop/" data-meta="2026.12">Shift Left 与 Review Loop</a><a href="/2026/11/27/context-layer-trilemma/" data-meta="2026.11">context layer 的不可能三角</a><a href="/2026/11/02/outline-sidebar/" data-meta="2026.11">AI 干得越快，人 review 得越累：我给 Claude Code 做了个侧栏</a><a href="/2026/10/15/claude-code-token/" data-meta="2026.10">Claude Code 的使用实践之如何节省 token</a>
+          <div class="gfolder" data-width="300" data-label="技术写作" data-meta="4 篇" data-tone="t-dark" data-no="01" data-href="/categories/%E6%8A%80%E6%9C%AF%E5%86%99%E4%BD%9C/" data-key="进「技术写作」看全部 4 篇">
+            <a href="/2026/12/22/shift-left-and-review-loop/" data-no="26" data-meta="2026.12" data-excerpt="用 AI 写代码跑顺之后，瓶颈很快从“写得不够快”变成“查不过来”。我现在一个人借助 AI 同时维护多个跨平台项目，涵盖桌面端、移动端、插件和自…">Shift Left 与 Review Loop</a><a href="/2026/11/27/context-layer-trilemma/" data-no="25" data-meta="2026.11" data-excerpt="">context layer 的不可能三角</a><a href="/2026/11/02/outline-sidebar/" data-no="24" data-meta="2026.11" data-excerpt="一场会话聊到第 40 轮，你接了个电话，3 分钟后回来。刚才定了什么？还有哪件事在等你拍板？你只能往上翻。">AI 干得越快，人 review 得越累：我给 Claude Code 做了个侧栏</a><a href="/2026/10/15/claude-code-token/" data-no="23" data-meta="2026.10" data-excerpt="简单版结论：要多开新窗口，不要吝啬，应开尽开。">Claude Code 的使用实践之如何节省 token</a>
           </div>
           <span class="gf-cap">SECTION 01</span>
         </div>
         
         <div class="gf-cell">
-          <div class="gfolder" data-width="300" data-label="杂谈" data-meta="8 篇" data-art="dusk" data-seed="7" data-delay="120" data-href="/categories/%E6%9D%82%E8%B0%88/" data-key="进「杂谈」看全部 8 篇" data-place="top-left" data-autoopen="1200">
-            <a href="/2026/09/17/outfit-subjectivity/" data-meta="2026.09">穿搭与非均质的主体性</a><a href="/2026/09/16/price-signal/" data-meta="2026.09">让思想获得价格信号</a><a href="/2022/07/24/cesspit/" data-meta="2022.07">不在粪坑里游泳</a><a href="/2022/07/09/author2/" data-meta="2022.07">作者与作品</a>
+          <div class="gfolder" data-width="300" data-label="杂谈" data-meta="8 篇" data-tone="t-paper" data-no="02" data-href="/categories/%E6%9D%82%E8%B0%88/" data-key="进「杂谈」看全部 8 篇" data-autoopen="240">
+            <a href="/2026/09/17/outfit-subjectivity/" data-no="22" data-meta="2026.09" data-excerpt="入门穿搭的最无脑的方式就是把每个牌子的经典单品 / 定番都试一遍。工装看卡哈特 / 李维斯 / 红翼，国内绅装看 carmurat、full m…">穿搭与非均质的主体性</a><a href="/2026/09/16/price-signal/" data-no="21" data-meta="2026.09" data-excerpt="一个人把自己的思考和想法发到社媒上，就是把它们放到了交易市场上。">让思想获得价格信号</a><a href="/2022/07/24/cesspit/" data-no="13" data-meta="2022.07" data-excerpt="昨天逛了趟微博，发现尚龙老师又在怒开抖音了，为什么说「又」？因为三天前他发过一篇博文 ，一条条列举了抖音官方对主播们过分敏感的语言审核——">不在粪坑里游泳</a><a href="/2022/07/09/author2/" data-no="12" data-meta="2022.07" data-excerpt="人们喜欢的，是遇见的那个作品，连带着喜欢上创作出作品的某个时期、某一部分的作者。然而作者会随着时间改变，作者不会永远重复自己的一个部分。如果持续…">作者与作品</a>
           </div>
           <span class="gf-cap">SECTION 02</span>
         </div>
         
         <div class="gf-cell">
-          <div class="gfolder" data-width="300" data-label="数字工具箱" data-meta="7 篇" data-art="glacier" data-seed="11" data-delay="240" data-href="/categories/%E6%95%B0%E5%AD%97%E5%B7%A5%E5%85%B7%E7%AE%B1/" data-key="进「数字工具箱」看全部 7 篇">
-            <a href="/2026/12/29/notational-interface/" data-meta="2026.12">当软件不再缺按钮：从 notational interface 说起</a><a href="/2022/11/20/Markdown/" data-meta="2022.11">Markdown 输入的一些小技巧</a><a href="/2022/11/08/Workona/" data-meta="2022.11">让我们一起来用 Workona！</a><a href="/2022/11/08/text%20editor/" data-meta="2022.11">文本删除与跳转：⌫、⌘、⌥、⌃</a>
+          <div class="gfolder" data-width="300" data-label="数字工具箱" data-meta="7 篇" data-tone="t-table" data-no="03" data-href="/categories/%E6%95%B0%E5%AD%97%E5%B7%A5%E5%85%B7%E7%AE%B1/" data-key="进「数字工具箱」看全部 7 篇">
+            <a href="/2026/12/29/notational-interface/" data-no="27" data-meta="2026.12" data-excerpt="当大模型和编程智能体把常规表单与聊天框的造价压到趋近于零，界面设计里真正稀缺的变成了同时给足杠杆与理解深度的 notational interface。">当软件不再缺按钮：从 notational interface 说起</a><a href="/2022/11/20/Markdown/" data-no="16" data-meta="2022.11" data-excerpt="Markdown 作为一种由 HTML 语言演变而来的一种轻量级标记语言，大量的 Markdown 编辑器也支持嵌入一些原生的 HTML 标记。…">Markdown 输入的一些小技巧</a><a href="/2022/11/08/Workona/" data-no="15" data-meta="2022.11" data-excerpt="注： 因为 Workona 五个工作区的限制和一些粗糙的细节体验，目前我已经转向了 Vivaldi+BrainTool 作为标签页管理的解决方案…">让我们一起来用 Workona！</a><a href="/2022/11/08/text%20editor/" data-no="14" data-meta="2022.11" data-excerpt="更新：: 如果你想获得更完整更细致的关于 cocoa text editing 的介绍，欢迎阅读Cocoa 文本组合键：macOS 中隐藏的 E…">文本删除与跳转：⌫、⌘、⌥、⌃</a>
           </div>
           <span class="gf-cap">SECTION 03</span>
         </div>
         
         <div class="gf-cell">
-          <div class="gfolder" data-width="300" data-label="游戏" data-meta="3 篇" data-art="verdant" data-seed="15" data-delay="360" data-href="/categories/%E6%B8%B8%E6%88%8F/" data-key="进「游戏」看全部 3 篇">
-            <a href="/2021/11/17/elden%20ring/" data-meta="2021.11">《艾尔登法环》：即将到来的狂潮</a><a href="/2020/06/01/soulsgame/" data-meta="2020.06">从黑魂、只狼到 Elden Ring</a><a href="/2020/03/29/souls3/" data-meta="2020.03">关于无限期停更《魂 PVP 学讲坛》这件事</a>
+          <div class="gfolder" data-width="300" data-label="游戏" data-meta="3 篇" data-tone="t-dark" data-no="04" data-href="/categories/%E6%B8%B8%E6%88%8F/" data-key="进「游戏」看全部 3 篇">
+            <a href="/2021/11/17/elden%20ring/" data-no="06" data-meta="2021.11" data-excerpt="最后一次进入魂系列游戏的世界，已经是 2019 年的事了，彼时《只狼》刚刚发售。">《艾尔登法环》：即将到来的狂潮</a><a href="/2020/06/01/soulsgame/" data-no="03" data-meta="2020.06" data-excerpt="蛛网，木窗，木窗里透出黯淡的阳光，螺旋状的剑摆在损口的王器之上。 推开厚重的木门，积灰抖落掉下，阳光刺入黑暗。 气势恢宏的城堡，跪地祈祷的活尸，…">从黑魂、只狼到 Elden Ring</a><a href="/2020/03/29/souls3/" data-no="02" data-meta="2020.03" data-excerpt="《黑暗之魂 3》是一款由宫崎英高制作的动作冒险游戏，含有多人联机对战的 PVP 内容。2020 年的 1 月至 3 月，我立志制作国内最好的《黑…">关于无限期停更《魂 PVP 学讲坛》这件事</a>
           </div>
           <span class="gf-cap">SECTION 04</span>
         </div>
         
         <div class="gf-cell">
-          <div class="gfolder" data-width="300" data-label="英语" data-meta="3 篇" data-art="ember" data-seed="19" data-delay="480" data-href="/categories/%E8%8B%B1%E8%AF%AD/" data-key="进「英语」看全部 3 篇" data-place="top-left">
-            <a href="/2025/12/22/english1/" data-meta="2025.12">学英语的三种方式</a><a href="/2024/08/07/english2/" data-meta="2024.08">从中学英语的角度聊语义和语用</a><a href="/2023/10/17/english3/" data-meta="2023.10">你为什么记不住长单词</a>
+          <div class="gfolder" data-width="300" data-label="英语" data-meta="3 篇" data-tone="t-yellow" data-no="05" data-href="/categories/%E8%8B%B1%E8%AF%AD/" data-key="进「英语」看全部 3 篇">
+            <a href="/2025/12/22/english1/" data-no="20" data-meta="2025.12" data-excerpt="学英语这件事在中国要面对的评分体系太多，你想走评价体系，想在哪个评价体系里获得最高分，那么就要针对这个体系进行特训。这些常见的评价体系包括: 应…">学英语的三种方式</a><a href="/2024/08/07/english2/" data-no="18" data-meta="2024.08" data-excerpt="对于一个中学生，为什么迟迟无法在英语考试中获得高分？">从中学英语的角度聊语义和语用</a><a href="/2023/10/17/english3/" data-no="17" data-meta="2023.10" data-excerpt="任何试图违反科学规律的努力都是一种傲慢，在学习之前我们首先需要「学习如何学习」，然而大多数学生对这方面的概念是一片空白。本文以中学阶段的英语学习…">你为什么记不住长单词</a>
           </div>
           <span class="gf-cap">SECTION 05</span>
         </div>
         
         <div class="gf-cell">
-          <div class="gfolder" data-width="300" data-label="二次元" data-meta="1 篇" data-art="aurora" data-seed="23" data-delay="600" data-href="/categories/%E4%BA%8C%E6%AC%A1%E5%85%83/" data-key="进「二次元」看全部 1 篇">
-            <a href="/2016/08/16/ORIGINAL%20SONG%20&%20SOUNDTRACK/" data-meta="2016.08">「四月是你的谎言」原声集乐评</a>
+          <div class="gfolder" data-width="300" data-label="二次元" data-meta="1 篇" data-tone="t-table" data-no="06" data-href="/categories/%E4%BA%8C%E6%AC%A1%E5%85%83/" data-key="进「二次元」看全部 1 篇">
+            <a href="/2016/08/16/ORIGINAL%20SONG%20&%20SOUNDTRACK/" data-no="01" data-meta="2016.08" data-excerpt="2014.11.8，第一次看《四月是你的谎言》。">「四月是你的谎言」原声集乐评</a>
           </div>
           <span class="gf-cap">SECTION 06</span>
         </div>
         
         <div class="gf-cell">
-          <div class="gfolder" data-width="300" data-label="穿搭" data-meta="1 篇" data-art="dusk" data-seed="27" data-delay="720" data-href="/categories/%E7%A9%BF%E6%90%AD/" data-key="进「穿搭」看全部 1 篇">
-            <a href="/2025/10/31/levis517/" data-meta="2025.10">聊聊微喇牛仔裤（以 levis 517 为例）</a>
+          <div class="gfolder" data-width="300" data-label="穿搭" data-meta="1 篇" data-tone="t-table" data-no="07" data-href="/categories/%E7%A9%BF%E6%90%AD/" data-key="进「穿搭」看全部 1 篇">
+            <a href="/2025/10/31/levis517/" data-no="19" data-meta="2025.10" data-excerpt="⭐优点: 提高腰线拉伸下半身比例，拉长小腿显腿长，对 o 型腿的修饰作用尤其好">聊聊微喇牛仔裤（以 levis 517 为例）</a>
           </div>
           <span class="gf-cap">SECTION 07</span>
         </div>
@@ -279,9 +282,9 @@
   <div class="lightbox-bot"><span>MATSURI · ISSUE 01 · 2026 AW</span><span>ESC 关闭</span></div>
 </div>
 
-<script src="/demo/second-brain/fx.js" defer></script>
-<script src="/js/site.js" defer></script>
 
-<script src="/js/glass-folder.js" defer></script>
+<script src="/js/site.js?v=906f8fb6" defer></script>
+<script src="/js/glass-folder.js?v=4a54a2e6" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/demo/*"}},{"not":{"href_matches":"/github/*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

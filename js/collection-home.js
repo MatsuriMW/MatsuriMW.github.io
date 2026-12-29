@@ -78,6 +78,7 @@
     lightboxIdx: -1,
     lightboxZoom: false,
   };
+  let lookbookRendered = false;
 
   /* DOM refs */
   const collectionOpenerEl = document.getElementById("collection-opener");
@@ -382,7 +383,7 @@
               </div>
             </aside>
             <div class="spread-sheet-wrap">
-              ${renderZineSheetHTML(plate, plate.defaultLayout, { clickable: true, eager: i < 2 })}
+              ${renderZineSheetHTML(plate, plate.defaultLayout, { clickable: true, eager: i === 0 })}
             </div>
           </div>
         </section>
@@ -391,6 +392,7 @@
   }
 
   function renderLookbook() {
+    lookbookRendered = true;
     lookbookEl.innerHTML = PLATES.map((plate) => {
       const copy = getPlateCopy(plate);
       const isPhone = Boolean(plate.phone);
@@ -407,6 +409,7 @@
 
   function setCollectionMode(mode, skipHash = false) {
     state.collectionMode = mode === "lookbook" ? "lookbook" : "spreads";
+    if (state.collectionMode === "lookbook" && !lookbookRendered) renderLookbook();
     if (collectionOpenerEl) collectionOpenerEl.hidden = state.collectionMode !== "spreads";
     if (capsuleStripEl) capsuleStripEl.hidden = state.collectionMode !== "spreads";
     spreadsEl.hidden = state.collectionMode !== "spreads";
@@ -429,7 +432,7 @@
       btn.setAttribute("aria-selected", String(active));
     });
     renderSpreads();
-    renderLookbook();
+    if (lookbookRendered) renderLookbook();
     if (!lightboxEl.hidden && state.lightboxIdx >= 0) updateLightbox();
   }
 
@@ -437,7 +440,7 @@
     state.lang = lang === "en" ? "en" : "zh";
     applyChromeLang();
     renderSpreads();
-    renderLookbook();
+    if (lookbookRendered) renderLookbook();
     if (!lightboxEl.hidden && state.lightboxIdx >= 0) updateLightbox();
   }
 
@@ -571,6 +574,5 @@
 
   applyChromeLang();
   renderSpreads();
-  renderLookbook();
   setCollectionMode(location.hash === "#collection/lookbook" || location.hash === "#lookbook" ? "lookbook" : "spreads", true);
 })();

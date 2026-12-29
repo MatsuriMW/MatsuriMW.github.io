@@ -17,15 +17,42 @@
   --dark: #141413;
   --yellow: #EFE529;
 
-  --f-mast: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --f-mast: "Bodoni Moda", "Bodoni Fallback", "Didot", "Bodoni 72", Georgia, serif;
   --f-serif: "Cormorant Garamond", Georgia, serif;
   --f-zh: "Noto Serif SC", "Songti SC", "STSong", serif;
-  --f-sans: "Inter", -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --f-sans: "Inter", "Inter Fallback", -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
   --f-body: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
-  --f-mono: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+  --f-mono: "JetBrains Mono", "JetBrains Fallback", "SFMono-Regular", Menlo, monospace;
 
   --hh: 64px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@font-face {
+  font-family: "Bodoni Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 95%;
+  ascent-override: 98%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Helvetica Neue"), local("Arial");
+  size-adjust: 100%;
+  ascent-override: 97%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Fallback";
+  src: local("SFMono-Regular"), local("Menlo"), local("Courier New");
+  size-adjust: 99%;
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
 }
 
 * {

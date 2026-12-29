@@ -307,6 +307,11 @@
   align-items: center;
 }
 
+.spread-row:not(.is-opening-spread) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
 .spread-row.is-dark-spread {
   background: #ECEAE3;
 }

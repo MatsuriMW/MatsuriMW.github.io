@@ -501,6 +501,18 @@ html:not(.js) .feat-grid > .contents {
   color: var(--ink2);
 }
 
+.inline-fig.inline-video {
+  cursor: default;
+}
+
+.inline-fig video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  background: var(--dark);
+}
+
 .prose img {
   height: auto;
   border: 1px solid var(--rule);
@@ -734,6 +746,11 @@ html:not(.js) .feat-grid > .contents {
   border-bottom: 1px solid var(--rule);
 }
 
+.idx-year:nth-child(n+3) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
 .idx-year.miss {
   display: none;
 }
@@ -888,7 +905,7 @@ html:not(.js) .feat-grid > .contents {
   text-align: center;
   font: 400 10px/1 var(--f-mono);
   letter-spacing: 0.16em;
-  color: var(--ink3);
+  color: #626159;
 }
 
 .sec-latest {

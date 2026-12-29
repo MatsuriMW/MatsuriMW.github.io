@@ -10,17 +10,22 @@
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css">
-<link rel="stylesheet" href="/css/chrome.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"></noscript>
 
-<link rel="stylesheet" href="/css/editorial.css">
+<link rel="preload" as="image" href="/images/collection-2026/plate_08.webp" fetchpriority="high">
+
+<link rel="stylesheet" href="/css/tokens.css?v=a28d87f9">
+<link rel="stylesheet" href="/css/chrome.css?v=90a96f9e">
+
+<link rel="stylesheet" href="/css/editorial.css?v=419635b8">
 
 
 <!-- 有 JS 才隐藏待增强的金属按钮；site.js 没跑起来就撤掉，避免一直不可见 -->
 <script>document.documentElement.classList.add("js");addEventListener("load",function(){if(!window.SITE)document.documentElement.classList.remove("js")})</script>
 <meta name="generator" content="Hexo 8.1.1"></head>
-<body class="is-page">
+<body class="is-page" data-fx="/demo/second-brain/fx.js?v=784f996f">
 
 
 <header class="mh" id="mh" role="banner">
@@ -123,8 +128,8 @@
     <p class="statement">以本地 Markdown 为正本，为时间、多 Agent 协作、记忆与日常触达做一套 notational interface（记号型界面）。</p>
     <a class="text-action" href="#contents" data-jump="contents">目录 · Contents ↓</a>
   </div>
-  <figure class="pf-cover-img" data-zoom="/images/collection-2026/plate_08.jpg" data-cap="COVER — Articulate">
-    <img src="/images/collection-2026/plate_08.jpg" alt="摊开的本子、卡尺与铅笔" loading="eager">
+  <figure class="pf-cover-img" data-zoom="/images/collection-2026/plate_08.webp" data-cap="COVER — Articulate">
+    <img src="/images/collection-2026/plate_08.webp" alt="摊开的本子、卡尺与铅笔" loading="eager" fetchpriority="high" decoding="async">
     <figcaption><span>Cover — <i>Articulate</i></span><span>35mm still life</span></figcaption>
   </figure>
 </header>
@@ -344,7 +349,7 @@
           </div>
         </div>
         <figure class="zsheet beam rv" data-zoom="/portfolio/assets/outline-sidebar-cover.jpg" data-cap="N° 01 — Outline Sidebar">
-          <img src="/portfolio/assets/outline-sidebar-cover.jpg" alt="Outline Sidebar" loading="lazy">
+          <img src="/portfolio/assets/outline-sidebar-cover.jpg" alt="Outline Sidebar" loading="lazy" decoding="async">
           <figcaption><span>Outline Sidebar</span><span>Plate 01</span></figcaption>
         </figure>
       </div>
@@ -379,7 +384,7 @@
           </div>
         </div>
         <figure class="zsheet beam rv" data-zoom="/portfolio/assets/agent-deck-board.jpg" data-cap="N° 02 — Agent Deck · 看板">
-          <img src="/portfolio/assets/agent-deck-board.jpg" alt="重新设计 Harness" loading="lazy">
+          <img src="/portfolio/assets/agent-deck-board.jpg" alt="重新设计 Harness" loading="lazy" decoding="async">
           <figcaption><span>Agent Deck · 看板</span><span>Plate 02</span></figcaption>
         </figure>
       </div>
@@ -412,7 +417,7 @@
           </div>
         </div>
         <figure class="zsheet beam rv" data-zoom="/portfolio/assets/second-brain-demo.jpg" data-cap="N° 03 — Second Brain">
-          <img src="/portfolio/assets/second-brain-demo.jpg" alt="第二大脑" loading="lazy">
+          <img src="/portfolio/assets/second-brain-demo.jpg" alt="第二大脑" loading="lazy" decoding="async">
           <figcaption><span>Second Brain</span><span>Plate 03</span></figcaption>
         </figure>
       </div>
@@ -445,7 +450,7 @@
           </div>
         </div>
         <figure class="zsheet beam rv" data-zoom="/portfolio/assets/english-prep-demo.jpg" data-cap="N° 04 — English Prep">
-          <img src="/portfolio/assets/english-prep-demo.jpg" alt="英语备课 Agent" loading="lazy">
+          <img src="/portfolio/assets/english-prep-demo.jpg" alt="英语备课 Agent" loading="lazy" decoding="async">
           <figcaption><span>English Prep</span><span>Plate 04</span></figcaption>
         </figure>
       </div>
@@ -478,9 +483,9 @@
   <div class="lightbox-bot"><span>MATSURI · ISSUE 01 · 2026 AW</span><span>ESC 关闭</span></div>
 </div>
 
-<script src="/demo/second-brain/fx.js" defer></script>
-<script src="/js/site.js" defer></script>
 
+<script src="/js/site.js?v=906f8fb6" defer></script>
 
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/demo/*"}},{"not":{"href_matches":"/github/*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>
