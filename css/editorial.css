@@ -178,7 +178,7 @@ html:not(.js) .feat-grid > .contents {
   grid-template-columns: 22px 1fr;
   padding: 6px 0;
   font: 400 13px/1.5 var(--f-body);
-  color: var(--ink3);
+  color: var(--ink2);
   transition: color 0.18s;
 }
 

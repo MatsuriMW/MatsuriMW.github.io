@@ -239,10 +239,10 @@
     var keyRow = domEl('div', 'cm-key-row');
     var k1 = domEl('span', 'cm-key-item');
     k1.appendChild(domEl('span', 'cm-band'));
-    k1.appendChild(document.createTextNode('黄金窗 70–90%'));
+    k1.appendChild(domEl('span', null, '黄金窗 70–90%'));
     var k2 = domEl('span', 'cm-key-item');
     k2.appendChild(domEl('span', 'cm-dot'));
-    k2.appendChild(document.createTextNode('R(t, S)'));
+    k2.appendChild(domEl('span', null, 'R(t, S)'));
     keyRow.appendChild(k1);
     keyRow.appendChild(k2);
 

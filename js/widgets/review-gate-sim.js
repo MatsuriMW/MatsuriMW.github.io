@@ -165,7 +165,7 @@
       var sw = el('span', 'rg-swatch ' + item[0]);
       sw.setAttribute('aria-hidden', 'true');
       li.appendChild(sw);
-      li.appendChild(document.createTextNode(item[1]));
+      li.appendChild(el('span', null, item[1]));
       legend.appendChild(li);
     });
     head.appendChild(legend);
