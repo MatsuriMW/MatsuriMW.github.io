@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 310" width="920" height="310" role="img" aria-labelledby="hcl-fb-title">
+  <title id="hcl-fb-title">一篇本地 Markdown 日记同时驱动螺旋日程、Agent Deck 与认知地图</title>
+  <rect x="0" y="0" width="920" height="310" fill="#FAF9F6"/>
+
+  <!-- Left: local daily note -->
+  <rect x="18" y="18" width="374" height="274" fill="#FFFFFF" stroke="#272720" stroke-opacity="0.4" stroke-width="1.2"/>
+  <rect x="18" y="18" width="374" height="34" fill="#F2F0EA" stroke="#272720" stroke-opacity="0.2" stroke-width="1"/>
+  <text x="32" y="40" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#272720">2026-12-31.md</text>
+  <rect x="276" y="25" width="102" height="20" fill="#FFFFFF" stroke="#272720" stroke-width="1.2"/>
+  <text x="327" y="39" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="500" fill="#272720">✓ 本地纯文本</text>
+
+  <!-- Note rows -->
+  <rect x="28" y="64" width="354" height="36" fill="#FAF9F6"/>
+  <rect x="28" y="64" width="3" height="36" fill="#272720"/>
+  <text x="42" y="87" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="12" fill="#272720">1  09:30-10:30 架构评审会</text>
+  <text x="368" y="87" text-anchor="end" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#46453E">日程</text>
+
+  <rect x="28" y="106" width="354" height="36" fill="#FBF8D2"/>
+  <rect x="28" y="106" width="3" height="36" fill="#272720"/>
+  <text x="42" y="129" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="12" fill="#272720">2  - [ ] 写图解 Spec #A ⏱45m</text>
+  <text x="368" y="129" text-anchor="end" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#46453E">计划</text>
+
+  <rect x="28" y="148" width="354" height="36" fill="#FAF9F6"/>
+  <rect x="28" y="148" width="3" height="36" fill="#17569E"/>
+  <text x="42" y="171" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="12" fill="#272720">3  - [~] 派 Claude/Codex 补单测</text>
+  <text x="368" y="171" text-anchor="end" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#17569E">AI</text>
+
+  <rect x="28" y="190" width="354" height="36" fill="#FAF9F6"/>
+  <rect x="28" y="190" width="3" height="36" fill="#2B5B3F"/>
+  <text x="42" y="213" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="12" fill="#272720">4  - 踩坑：rAF 锁 60fps → WAAPI</text>
+  <text x="368" y="213" text-anchor="end" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#2B5B3F">踩坑</text>
+
+  <rect x="28" y="232" width="354" height="36" fill="#FAF9F6"/>
+  <rect x="28" y="232" width="3" height="36" fill="#57564F"/>
+  <text x="42" y="255" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="12" fill="#272720">5    - 实际 ⏱52m · 本地归档</text>
+  <text x="368" y="255" text-anchor="end" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#46453E">回写</text>
+
+  <!-- Note footer -->
+  <rect x="18" y="268" width="374" height="24" fill="#F2F0EA" stroke="#272720" stroke-opacity="0.16" stroke-width="1"/>
+  <text x="32" y="284" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="10" fill="#46453E">file over app · 零云端 · 任意编辑器可读写</text>
+
+  <!-- Fork connector -->
+  <path d="M392 155 H418 M418 72 V242 M418 72 H442 M418 155 H442 M418 242 H442" fill="none" stroke="#272720" stroke-width="1.4"/>
+  <path d="M437 68 L443 72 L437 76 M437 151 L443 155 L437 159 M437 238 L443 242 L437 246" fill="none" stroke="#272720" stroke-width="1.4"/>
+
+  <!-- Card 1: Nautilus Spiral -->
+  <rect x="444" y="34" width="458" height="74" fill="#FFFFFF" stroke="#272720" stroke-width="1.2"/>
+  <rect x="444" y="34" width="3" height="74" fill="#272720"/>
+  <circle cx="504" cy="71" r="24" fill="none" stroke="#272720" stroke-opacity="0.18" stroke-width="7"/>
+  <path d="M504 47 A24 24 0 0 1 527 65" fill="none" stroke="#272720" stroke-width="7"/>
+  <path d="M527 69 A24 24 0 0 1 512 93" fill="none" stroke="#17569E" stroke-width="7"/>
+  <path d="M504 56 A15 15 0 0 1 518 74" fill="none" stroke="#2B5B3F" stroke-width="3" stroke-dasharray="4 2"/>
+  <text x="504" y="75" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" fill="#272720">12h</text>
+  <text x="556" y="61" font-family="Noto Serif SC, PingFang SC, sans-serif" font-size="14" font-weight="600" fill="#272720">管时间 · 螺旋日程</text>
+  <rect x="794" y="47" width="94" height="20" fill="#FFFFFF" stroke="#272720" stroke-width="1.3"/>
+  <text x="841" y="61" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="500" fill="#272720">✓ 只读同步</text>
+  <text x="556" y="87" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" fill="#46453E">外圈排人的日程与番茄钟，内圈只读映射 AI 并行时段。</text>
+
+  <!-- Card 2: Agent Deck -->
+  <rect x="444" y="119" width="458" height="74" fill="#FFFFFF" stroke="#272720" stroke-width="1.2"/>
+  <rect x="444" y="119" width="3" height="74" fill="#272720"/>
+  <rect x="466" y="156" width="12" height="22" fill="#17569E"/>
+  <rect x="484" y="138" width="12" height="40" fill="#EFE529" stroke="#272720" stroke-width="1.3"/>
+  <rect x="502" y="148" width="12" height="30" fill="#2B5B3F"/>
+  <rect x="520" y="162" width="12" height="16" fill="#ECEAE3" stroke="#57564F" stroke-width="1"/>
+  <path d="M510 144 C510 132, 472 132, 472 146" fill="none" stroke="#272720" stroke-width="1.1" stroke-dasharray="3 2"/>
+  <text x="556" y="146" font-family="Noto Serif SC, PingFang SC, sans-serif" font-size="14" font-weight="600" fill="#272720">管 AI · Agent Deck</text>
+  <rect x="794" y="132" width="94" height="20" fill="#EFE529" stroke="#272720" stroke-width="1.3"/>
+  <text x="841" y="146" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#272720">! 1 个待审</text>
+  <text x="556" y="172" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" fill="#46453E">刻度尺盯住卡住的会话，Dreaming + Wiki 沉淀记忆回流。</text>
+
+  <!-- Card 3: Cognitive Map -->
+  <rect x="444" y="204" width="458" height="74" fill="#FFFFFF" stroke="#272720" stroke-width="1.2"/>
+  <rect x="444" y="204" width="3" height="74" fill="#272720"/>
+  <rect x="466" y="220" width="16" height="44" fill="#D3E8FC" stroke="#17569E" stroke-width="1.1"/>
+  <rect x="490" y="232" width="16" height="32" fill="#82B0E3" stroke="#17569E" stroke-width="1.1"/>
+  <rect x="490" y="222" width="16" height="10" fill="#EAF3FC" stroke="#17569E" stroke-width="1" stroke-dasharray="2 2"/>
+  <rect x="514" y="246" width="16" height="18" fill="#EFE529" stroke="#272720" stroke-width="1.2"/>
+  <text x="556" y="231" font-family="Noto Serif SC, PingFang SC, sans-serif" font-size="14" font-weight="600" fill="#272720">管自己 · 认知地图</text>
+  <rect x="784" y="217" width="104" height="20" fill="#FFFFFF" stroke="#272720" stroke-width="1.3"/>
+  <text x="836" y="231" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="500" fill="#272720">✓ 新建 FSRS 卡</text>
+  <text x="556" y="257" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" fill="#46453E">把踩过的坑转成 FSRS-6 记忆柱，写进你自己的长期权重。</text>
+</svg>
