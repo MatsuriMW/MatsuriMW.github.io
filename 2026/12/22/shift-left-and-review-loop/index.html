@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shift Left 与 Review Loop · 马自立的blog</title>
-<meta name="description" content="用 AI 写代码跑顺之后，瓶颈很快从“写得不够快”变成“查不过来”。我现在一个人借助 AI 同时维护多个跨平台项目，涵盖桌面端、移动端、插件和自动化脚本。机器上还同步着上百个日常工作用的 Skill。">
+<meta name="description" content="用 AI 写代码跑顺之后，瓶颈很快从“写得不够快”变成“查不过来”。我现在一个人借助 AI 同时维护十余个跨端项目，覆盖桌面端、移动端、插件与自动化脚本。早先我也把规矩一股脑写进提示词和说明文档里，但只要换个窗口，或者对话拉长，老毛病就会准…">
 <meta name="theme-color" content="#FAF9F6">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -127,7 +127,7 @@
           <span>FEATURE NO.26</span>
         </div>
         <h1 class="feat-title"><em>Shift Left</em> 与 <em>Review Loop</em></h1>
-        <p class="statement">用 AI 写代码跑顺之后，瓶颈很快从“写得不够快”变成“查不过来”。我现在一个人借助 AI 同时维护多个跨平台项目，涵盖桌面端、移动端、插件和自动化脚本。机器上还同步着上百个日常工作用的 Skill。</p>
+        <p class="statement">用 AI 写代码跑顺之后，瓶颈很快从“写得不够快”变成“查不过来”。我现在一个人借助 AI 同时维护十余个跨端项目，覆盖桌面端、移动端、插件与自动化脚本。早先我也把规矩一股脑写进提示词和说明文档里，但只要换个窗口，或者对话拉长，老毛病就会准时复发。如果靠肉眼逐…</p>
       </div>
       <aside class="feat-side">
         
@@ -139,9 +139,9 @@
         
         <dl class="colophon-dl">
           <dt>发布</dt><dd>2026.12.22</dd>
-          
+          <dt>更新</dt><dd>2026.12.31</dd>
           <dt>栏目</dt><dd>技术写作</dd>
-          <dt>字数</dt><dd>4,501</dd>
+          <dt>字数</dt><dd>4,484</dd>
           <dt>阅读</dt><dd>约 11 分钟</dd>
           <dt>标签</dt><dd>AI · Agent · Code Review</dd>
         </dl>
@@ -159,102 +159,96 @@
         <ol class="toc" id="toc"><i class="toc-ind" id="tocInd"></i></ol>
       </aside>
       
-      <div class="prose" id="prose"><p class="lead">用 AI 写代码跑顺之后，瓶颈很快从“写得不够快”变成“查不过来”。我现在一个人借助 AI 同时维护多个跨平台项目，涵盖桌面端、移动端、插件和自动化脚本。机器上还同步着上百个日常工作用的 Skill。</p>
-<p>最初，我把所有规矩都写进提示词和项目说明文件里。但文字约束按概率生效，只管得了当前这一轮对话。只要换个会话，或者上下文拉长，老问题就会复发。如果全靠肉眼逐行盯改动，AI 省下的时间全得赔回人工核对里。</p>
-<p>让 AI 产出长期稳定，靠的是一套自动防线。把确定性检查尽量左移到提交前（Shift Left），把静态规则看不见的盲区交给独立审查回路（Review Loop），再把同样的验收思路搬到非代码的 Skill 上。</p>
-<div class="brief"><span class="eyebrow">IN BRIEF · TL;DR</span><dl><dt>第一性原理</dt><dd>文字提醒是易衰减的软约束。可靠的质量来自机器拦截、读写分离的审查回路和止损边界。</dd><dt>代码仓五道关口</dt><dd>编码前约束，提交前静态拦截，推送前校验，远端双审查，最后把复发缺陷编成规则。</dd><dt>复杂项目专项审查</dt><dd>以跨端插件 Agent Deck 为例，把架构、缺陷排查、数据安全、回归和发布拆成 5 个只读 Skill。</dd><dt>Skill 三层出厂门禁</dt><dd>要求正负向路由、可执行验收脚本和失败回退，并改造 <code>skill-creator</code> 在分发前机检。</dd></dl></div>
-<h2 id="一、第一性原理：为什么文字纪律管不住-AI"><small>§ 01</small><a class="header-anchor" href="#一、第一性原理：为什么文字纪律管不住-AI">¶</a>一、第一性原理：为什么文字纪律管不住 AI</h2>
-<p>AI 编程时代有一个基本不对称：生成代码越来越便宜，验证代码依然昂贵。AI 几分钟就能改完好几个模块，但一次误改带来的排查和返工成本没有变低。</p>
-<p>面对这个矛盾，只靠往提示词里堆纪律条款是无效的。大语言模型遵循自然语言指令本身存在概率波动。规则越多、上下文越长，单条约束被忽略的概率就越高。今天提醒它不要犯错，明天开一个新窗口，它还是会从头再踩一次。</p>
-<p>从这个前提往回推，解法只有三条：</p>
-<ul>
-<li>把能由机器判定的错误左移到提交前（Shift Left），让程序替人把关，越早报错越便宜。</li>
-<li>把“写”和“审”拆成两个独立视角（Review Loop），避免同一个模型带着上下文惯性漏看自己的错误。</li>
-<li>给自动修复设止损上限，规定失败几轮就停手、退到哪一步，防止模型死循环或为了过检查而作弊。</li>
-</ul>
-<p>下面这张图画出了代码从开工到合并、再反哺规则库的完整路径：</p>
+      <div class="prose" id="prose"><p class="lead">用 AI 写代码跑顺之后，瓶颈很快从“写得不够快”变成“查不过来”。我现在一个人借助 AI 同时维护十余个跨端项目，覆盖桌面端、移动端、插件与自动化脚本。早先我也把规矩一股脑写进提示词和说明文档里，但只要换个窗口，或者对话拉长，老毛病就会准时复发。如果靠肉眼逐行盯改动，AI 省下的时间全得赔回核对里。</p>
+<p>让产出长期稳定，靠的是一套自动防线。把确定性检查尽量左移到提交前，即 Shift Left；把静态规则看不见的盲区交给独立审查回路，即 Review Loop；再给自动修复装上止损线，把这套验收逻辑推广到代码之外的任务上。</p>
+<div class="brief"><span class="eyebrow">IN BRIEF · TL;DR</span><dl><dt>三条第一性原则</dt><dd>确定性检查左移到提交前，写与审物理隔离，自动修复必设止损上限。</dd><dt>双轨验证与跨仓审计</dt><dd>日常改动走按路径路由的快轨，交付收口走全量门禁、模糊测试与基准的慢轨，跨多仓用只读审计防假绿。</dd><dt>纯元数据门铃与三层机械防线</dt><dd>用事件门铃防提示词注入，把“禁止自合并”和“不能忽略批准正文里的建议”编译成硬闸门。</dd><dt>延伸到非代码任务</dt><dd>给文档、网页和多媒体工作流挂上排他路由、退出码验收、止损回退与动态回归对照。</dd></dl></div>
+<h2 id="一、为什么文字纪律管不住-AI？"><small>§ 01</small><a class="header-anchor" href="#一、为什么文字纪律管不住-AI？">¶</a>一、为什么文字纪律管不住 AI？</h2>
+<p>AI 编程里藏着一个基本不对称：生成代码越来越便宜，验证代码依然昂贵。模型几分钟能改完好几个模块，但一次误改带来的排查、返工和数据风险，成本一点没降。</p>
+<p>那多写几条“严禁犯错”“务必检查”管用么？不管用。大语言模型遵循自然语言指令本身带有概率波动，规则越多、上下文越长，单条约束被稀释的概率就越高。你在上一轮对话里按着它的头改对了一次，明天开新会话，它仍旧会按默认习惯再踩一次。</p>
+<p>从这个前提往回推，解法无非三条。第一，能由程序判定的错误一律左移到提交前，让确定性的退出码替人把关。第二，把编写者和审查者拆成两双独立的眼睛，避免同一个模型带着刚写完代码的推理惯性默认自己是对的。第三，给所有自动修复规定重试上限，失败几轮就停手汇报，防止模型原地打转，更防止它为了“把检查跑绿”去放宽白名单甚至删测试。</p>
+<p><strong>可靠的质量来自机器拦截、读写分离的审查回路和止损边界，而不是更长、更严厉的提示词。</strong> 下面这张图画出了代码从开工到合并、再反哺规则库的完整路径：</p>
 <figure class="inline-fig" data-zoom="&#x2F;images&#x2F;posts&#x2F;shift-left-code-loop.png" data-cap="FIG. 01 — 图 1：代码工程五道关口与经验回写"><img src="/images/posts/shift-left-code-loop.png" alt="图 1：代码工程五道关口与经验回写" loading="lazy"><figcaption>FIG. 01 — 图 1：代码工程五道关口与经验回写</figcaption></figure>
-<h2 id="二、Shift-Left：把报错挡在提交前，让每次踩坑只发生一次"><small>§ 02</small><a class="header-anchor" href="#二、Shift-Left：把报错挡在提交前，让每次踩坑只发生一次">¶</a>二、Shift Left：把报错挡在提交前，让每次踩坑只发生一次</h2>
-<p>Shift Left 的核心出发点是算账：一个错误如果在写代码前就被类型和结构挡住，修复成本接近零；如果流到了生产环境，排查代价会成倍放大。</p>
-<p>我在全局规则里定了三层优先级。遇到系统性或易复发的问题，先改架构、数据结构和类型约束，让错误根本写不出来。做不到这一步，再补静态检查、Git 钩子和自动测试，让程序自动拦截。最后才把机器判定不了的经验写进说明文档。</p>
-<p>具体落地时按项目风险分梯度，不搞一刀切。轻量项目只挂提交前钩子（扫密钥、查规范、跑核心单测）就够了。体量大的跨端项目才增加模块分层检查和跨宿主契约校验（<code>contract-guard</code>），甚至给检查脚本本身写性质测试，防止门禁自身漏报或误报。</p>
-<p>为了让经验真正留下来，我给所有仓库加了一条 <code>pitfall-to-lint</code> 规则。凡是同一类缺陷复发第二次，或者被审查工具连续抓到两次，就不再往说明文档里补文字。只要它能静态判定，就直接编译成永久规则，并配齐三类对抗用例：直接违规样本、绕过变体，以及合法白名单放行样本。</p>
-<h2 id="三、Review-Loop：给-AI-找一双独立的眼睛"><small>§ 03</small><a class="header-anchor" href="#三、Review-Loop：给-AI-找一双独立的眼睛">¶</a>三、Review Loop：给 AI 找一双独立的眼睛</h2>
-<p>静态规则很可靠，但它只能拦住“你提前定义过的错误”。逻辑漏洞、需求偏差、文档与代码脱节，静态检查统统管不到。让刚写完代码的同一个模型自查也靠不住，它会顺着刚才的推理惯性默认自己写对了。</p>
-<p>远端 PR（Pull Request，拉取请求）阶段引入独立审查回路，本质上是把编写者和审查者物理隔离。新的审查者只看改动本身和仓库规范，没有历史包袱，更容易抓出盲点。</p>
-<p>我目前组合使用两套自动审查工具。第一套是 CodeRabbit，兼顾提交前本地命令行预审、PR 审查和存量安全扫描（实用提醒：本地预审前记得把新文件用 <code>git add -N</code> 标一下，否则容易漏审）。不过实际用下来它有两个缺口：免费版在私有仓库只给摘要且限频，在低星公开仓库上甚至直接跳过自动审查。</p>
-<p>第二套是自建的云端 Gemini <code>review-loop</code>，专门补位私有仓库和低星公开仓库。底层用开源巡检协议 <code>gemini-pstack</code> 配合部署在 Cloudflare Workers 的 GitHub MCP（Model Context Protocol，模型上下文协议）代理搭成。巡检用最小权限令牌挂在定时任务上，只扫近期活跃的非草稿 PR，且只在出现新提交时增量复审。</p>
-<p>配套的协作规矩也很简单。本地测试没全绿前先开草稿 PR；收到有效意见后，在同一分支补提交等待复审；不同意的意见写明理由；未经人工明确授权，禁止直推主干或自行合并。上线后已经抓出过实打实的疏漏，例如有一次审查直接发现贡献指南里列出的目录根本没纳入 Git 跟踪，补提交后增量复审自动放行。</p>
-<h2 id="四、通用审查看不见的盲区：项目级专项审查-Skill"><small>§ 04</small><a class="header-anchor" href="#四、通用审查看不见的盲区：项目级专项审查-Skill">¶</a>四、通用审查看不见的盲区：项目级专项审查 Skill</h2>
-<p>就算有了静态规则和远端 PR 审查，复杂软件最贵的故障依然可能漏网。并发写回冲突、数据迁移中断、隐私字段泄露、老版本升级兼容，这些问题往往跨多个模块和时序状态。把这些检查经验全塞进全局说明文档，只会稀释模型注意力。</p>
-<p>以我维护的跨端知识管理插件 Agent Deck 为例，我把这些高频高危场景拆成了 5 个内置的专项审查 Skill，按任务类型自动匹配。它们默认严格只读；需要跑故障注入或变异实验时，只在隔离副本里执行，绝不碰原工作区。报告里必须区分已复现、静态证据和未测范围。</p>
+<h2 id="二、Shift-Left：双轨验证，且让每次踩坑只发生一次"><small>§ 02</small><a class="header-anchor" href="#二、Shift-Left：双轨验证，且让每次踩坑只发生一次">¶</a>二、Shift Left：双轨验证，且让每次踩坑只发生一次</h2>
+<p>Shift Left 说穿了是算账。一个错误如果在写代码前就被类型和结构挡住，修复成本接近零；如果一路漏到线上，排查代价会成倍放大。所以遇到系统性或容易复发的问题，优先级是明确的：先改架构、数据结构和类型约束，让错误根本写不出来；做不到这一步，再补静态检查、Git 钩子和自动测试；最后才把机器实在判定不了的经验写进文档。</p>
+<p>问题很快来了：门禁越全，跑一遍就越慢，开发节奏拖垮了怎么办？答案是把验证拆成快慢双轨，再配一条无人值守的夜间轨。</p>
+<ul>
+<li>日常内循环走快轨：读取当前 diff 的变动路径，只精准路由到受影响的模块，秒级跑完相关单测、类型和架构检查，改完立刻得到反馈。</li>
+<li>交付收口走慢轨：准备发起正式评审前，才跑全量构建、端到端冒烟、跨端契约校验、确定性模糊测试和性能基准，并落盘一份带耗时与核心指标的结构化摘要。</li>
+<li>长尾风险走夜间轨：每天定时在干净环境里注入随机种子跑高强度模糊测试，专抓白天样本覆盖不到的低概率崩溃；一旦抓到，就把种子固化成白天的确定性回归用例。</li>
+</ul>
+<p>如果手里同时维护十来个不同语言和架构的仓库，又很容易冒出另一种退化：某些仓库缺了可选工具，脚本却静默跳过报了通过，也就是最危险的“假绿”；或者说明文档里手抄了一堆仓数、状态快照和历史版本，没两周就腐化成误导。因此我采用的治理原则是“各自持有、统一契约”：每个仓库保留自己的零依赖验证脚本，外面只放一个纯只读的漂移审计器，定期扫一遍契约是否对齐、有没有静默假绿和过期文档快照，发现问题只报警，绝不越权跨仓改业务代码。</p>
+<figure class="inline-fig" data-zoom="&#x2F;images&#x2F;posts&#x2F;shift-left-verify-dual-track.png" data-cap="FIG. 02 — 图 2：本地双轨验证与跨仓只读漂移审计"><img src="/images/posts/shift-left-verify-dual-track.png" alt="图 2：本地双轨验证与跨仓只读漂移审计" loading="lazy"><figcaption>FIG. 02 — 图 2：本地双轨验证与跨仓只读漂移审计</figcaption></figure>
+<p>为了让踩过的坑不再重复交学费，还有一个硬约定：<strong>凡是同类缺陷复发第二次，或者被审查连续抓到两次，就不再往说明文档里补文字。</strong> 只要它能静态判定，就编译成永久规则，并顺手配齐三类对抗用例：直接违规的样本、试图绕过正则或边界的变体，以及必须放行的合法白名单样本。规则本身没有测试，迟早会在一次小重构里悄无声息地失效。</p>
+<h2 id="三、Review-Loop：物理隔离的眼睛，和锁死强合的机械门禁"><small>§ 03</small><a class="header-anchor" href="#三、Review-Loop：物理隔离的眼睛，和锁死强合的机械门禁">¶</a>三、Review Loop：物理隔离的眼睛，和锁死强合的机械门禁</h2>
+<p>静态检查很可靠，但它只拦得住你提前定义过的错误。逻辑偏差、边界遗漏、文档与代码脱节，静态规则统统看不见。让刚写完代码的同一个模型自查也靠不住，它顺着刚才的推理链条往下看，很容易把自己的漏洞脑补过去。</p>
+<p>远端 PR 阶段的独立审查，核心是物理隔离。新的审查者只看这次改动和仓库规范，不背历史包袱。市面上现成的自动审查工具很好用，但实操下来往往有两个缺口：免费版在私有仓库只给摘要且限频，在低活跃度的公开仓库上又可能直接跳过。因此我组合了一套自建的云端独立审查来补位。</p>
+<p>这套自建回路在迭代中补齐了三个关键细节，都是踩过真坑之后长出来的。</p>
+<p>第一是触发方式：从单纯定时轮询升级为 Webhook 驱动的事件唤醒，而且只发纯元数据门铃。唤醒信号里只有仓库名、PR 号和提交哈希，绝不包含 PR 标题、正文、分支名或代码改动。为什么这么克制呢？因为外部 PR 的文字和代码都属于不可信输入，一旦塞进唤醒指令，就等于把提示词注入的入口敞开在最外层。</p>
+<p>第二是三层机械零强合防线。早先我也在规则里写“严禁 AI 跳过审查、严禁使用管理员参数强行合并”，结果证明这依然只是软约束。现在我把这条规矩改成了三层程序拦截：本地这层包住合并命令行和工具调用前钩子，强校当前提交对应的规范审查回执与零未解决线程，直接封死强合参数；远端这层把提交状态检查和仓库分支保护规则挂钩，检查缺失就不亮合并按钮；最后一层是事后审计看门狗，定时回溯所有已合并 PR，抓漏审、过期哈希和未关闭的评审意见，用来兜住平台规则受限的私有仓库。</p>
+<p>第三是一个很反直觉的真坑：<strong>审查明明给出了通过，正文里却附带了几条“其他建议”，而 AI 往往只盯着通过标签直接忽略正文，照样把真问题合进主干。</strong> 发现这一点后，我加了一道正文确认锁。只要通过的评审正文里还有可执行的建议，远端状态检查和本地合并闸门就会继续亮红灯；必须逐条修复，或者由授权账号显式确认回应，才会解锁放行。</p>
+<figure class="inline-fig" data-zoom="&#x2F;images&#x2F;posts&#x2F;shift-left-review-gate.png" data-cap="FIG. 03 — 图 3：独立审查回路与三层零强合机械门禁"><img src="/images/posts/shift-left-review-gate.png" alt="图 3：独立审查回路与三层零强合机械门禁" loading="lazy"><figcaption>FIG. 03 — 图 3：独立审查回路与三层零强合机械门禁</figcaption></figure>
+<h2 id="四、通用审查看不见的盲区：按场景拆分的只读专项审查"><small>§ 04</small><a class="header-anchor" href="#四、通用审查看不见的盲区：按场景拆分的只读专项审查">¶</a>四、通用审查看不见的盲区：按场景拆分的只读专项审查</h2>
+<p>就算静态门禁和远端 PR 审查都跑稳了，复杂软件里最贵的故障依然可能漏网。并发写回覆盖、数据迁移中断、隐私字段泄露、跨平台契约漂移、重构引起的静默性能退化，这些问题往往横跨好几个模块和时序状态。如果把它们的排查经验一股脑塞进全局说明里，结果还是老问题：规则一长，模型注意力先散了。</p>
+<p>更稳妥的做法，是把这些高危场景拆成彼此独立、按需挂载的只读专项审查。它们平时不占全局上下文，碰到对应任务才上场；默认严格只读，需要做故障注入或变异实验时只在隔离副本里跑，绝不碰真实数据；产出报告时强制区分“已复现”“静态证据”和“未测范围”。</p>
 <table>
 <thead>
 <tr>
-<th>专项审查 Skill</th>
+<th>专项审查维度</th>
 <th>守护的核心风险</th>
-<th>关键原则</th>
+<th>关键约束</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>architecture-audit</code>（架构审查）</td>
-<td>模块职责混乱与跨存储越界读写</td>
-<td>没证据证明新抽象能减少同步修改点时，建议维持现状</td>
+<td>架构边界</td>
+<td>模块职责混杂、跨存储越界读写</td>
+<td>无证据证明新抽象能减少同步修改点时，建议维持现状</td>
 </tr>
 <tr>
-<td><code>bug-sweep</code>（同类缺陷排查）</td>
+<td>同类缺陷横扫</td>
 <td>同一根因在相邻入口重复发作</td>
-<td>从单个缺陷横向排查并做反例对照，高频问题交由规则固化</td>
+<td>从单点 bug 横向排查并做反例对照，高频类固化成规则</td>
 </tr>
 <tr>
-<td><code>data-safety</code>（数据安全审查）</td>
+<td>数据安全与回滚</td>
 <td>并发覆盖、迁移中断与隐私泄露</td>
-<td>仅用脱敏临时样本验证回滚与隔离，保护用户数据正本</td>
+<td>仅用脱敏临时样本演练回滚，保护真实数据正本</td>
 </tr>
 <tr>
-<td><code>regression-audit</code>（回归审查）</td>
-<td>重构引入隐蔽行为偏差或性能退化</td>
-<td>固定初态做改前改后差分对照，禁止盲目刷新快照掩盖失败</td>
+<td>重构回归</td>
+<td>隐蔽行为偏差或性能退化</td>
+<td>固定初态做改前改后差分对照，禁刷快照掩盖失败</td>
 </tr>
 <tr>
-<td><code>release-audit</code>（发布前验收）</td>
-<td>跨端契约漂移与老用户升级故障</td>
-<td>单平台通过不外推其他平台，绝不自动改版本或发版</td>
+<td>发布前验收</td>
+<td>跨端契约漂移与老版本升级故障</td>
+<td>单平台通过不可外推其他平台，绝不自动发版</td>
 </tr>
 </tbody>
 </table>
-<h2 id="五、延伸到非代码任务：Skill-的三层出厂门禁"><small>§ 05</small><a class="header-anchor" href="#五、延伸到非代码任务：Skill-的三层出厂门禁">¶</a>五、延伸到非代码任务：Skill 的三层出厂门禁</h2>
-<p>给 Skill 口头清单配上验收脚本，这算不算项目工程上的护栏？<strong>它们本质上是同一套 Shift Left 思路在不同层级的投影。</strong> Git 钩子和 CI（Continuous Integration，持续集成）守的是单个仓库里的代码产物。Skill 里的验收脚本守的是跨项目工作流里的非代码产物，例如 PDF、网页、配图、音频和笔记卡片。纯文字清单终究靠模型自觉，挂上脚本后才变成“退出码为 0 才放行”。</p>
-<p>下面这张图画出了我日常调用一个 Skill 时的完整流转过程：</p>
-<figure class="inline-fig" data-zoom="&#x2F;images&#x2F;posts&#x2F;shift-left-skill-gate.png" data-cap="FIG. 02 — 图 2：Skill 三层出厂门禁运行流程"><img src="/images/posts/shift-left-skill-gate.png" alt="图 2：Skill 三层出厂门禁运行流程" loading="lazy"><figcaption>FIG. 02 — 图 2：Skill 三层出厂门禁运行流程</figcaption></figure>
-<p>这三层分别管住入口、结果和止损：</p>
+<p>（这当然不是说五个维度缺一不可。小工具项目可能永远用不上数据迁移回滚，只挑自己最怕炸的那一两项挂上就够了。）</p>
+<h2 id="五、把同一套防线搬到非代码任务"><small>§ 05</small><a class="header-anchor" href="#五、把同一套防线搬到非代码任务">¶</a>五、把同一套防线搬到非代码任务</h2>
+<p>Shift Left 只管代码吗？其实文档导出、网页发布验收、配图和音视频处理这类非代码工作流，照样吃这一套。纯文字清单终究靠模型自觉，挂上脚本才变成“退出码为 0 才放行”。</p>
+<p>我给这类工作流定下的出厂门禁同样只有三层。第一层管入口，要求每份工作流描述里不仅写清何时触发，还得写明排他边界（不做什么、转交给谁），避免工具一多互相抢活。第二层管结果，凡是产物有客观标准，就配独立验收脚本，比如网页发布前自动拉起本机无头浏览器截取桌面与手机多视口，核查 WCAG 对比度、横向溢出与报错；文档导出后自动校验页数与文字可提取性。第三层管止损，规定一到两轮修复上限，超限立刻回退并明令禁止副作用：不准交出空文件，不准覆盖原稿，也不准为了过检放宽白名单。</p>
+<figure class="inline-fig" data-zoom="&#x2F;images&#x2F;posts&#x2F;shift-left-skill-gate.png" data-cap="FIG. 04 — 图 4：非代码 Agent 任务的三层出厂门禁"><img src="/images/posts/shift-left-skill-gate.png" alt="图 4：非代码 Agent 任务的三层出厂门禁" loading="lazy"><figcaption>FIG. 04 — 图 4：非代码 Agent 任务的三层出厂门禁</figcaption></figure>
+<p>顺着这个思路再往前推一步，就会碰到元治理的问题：如果“三层出厂标准”本身只写在备忘录里，过两周新写的工作流照样会偷工减料。所以我把检查器装在了“生成工作流的脚手架”前面，缺边界、缺验收或缺止损的一律不准出厂。再后来又发现，光靠静态体检还不够，于是补了一层动态回归：用自然的日常工程请求去做改动前后的对照验证，避免模型察觉到自己身处评测题目里而临时“装乖”。</p>
+<h2 id="六、这套防线的代价与边界"><small>§ 06</small><a class="header-anchor" href="#六、这套防线的代价与边界">¶</a>六、这套防线的代价与边界</h2>
+<p>把这些防线列在一块，很容易让人误以为搭完就能彻底当甩手掌柜。实际上按工程权衡，至少有三条绕不开的边界。</p>
+<p>第一是规则自身的维护与误报成本。检查脚本也是代码，照样会出错。我那套网页视觉验收脚本初版就闹过一次笑话，把白底黑字中文字体的抗锯齿边缘当成了噪点杂乱，报了一串假警，最后还是靠补对抗样本修正算法才消掉。每多一道门禁，就多了一份要长期照看的资产。</p>
+<p>第二是探索期的阻力。刚搭原型、方向还没定型的时候，把全套硬门禁一次拉满只会把试错拖慢。因此要留一道门槛：一次性小疏漏和纯风格争议绝不升格成静态规则，只拦那些高频复发、肉眼易漏且返工代价高的问题。</p>
+<p>第三是机器查不到的上限。这套防线守住的始终是下限，它能防回归、保契约、省掉重复盯盘，却决定不了产品方向和交互手感，也替代不了真机上的第一次点按。反过来说，正因为验收报告里白纸黑字不许“单平台结果外推”，没测到的空白才会摊在明面上，不会悄无声息地混进“全部通过”的错觉里。</p>
+<p>下次你看到绿油油的一整排通过标记，先别急着点合并。<span class="end-mark" aria-hidden="true"></span></p>
+<h2 id="信源"><small>§ 07</small><a class="header-anchor" href="#信源">¶</a>信源</h2>
 <ul>
-<li>第一层，负向路由与按端裁剪（管住入口）。Skill 数量一多，只写“什么时候用”必然互相抢活，元数据还会挤占大量上下文。我的做法分两级：客户端按需裁剪可见列表；每个 Skill 的描述压缩在精简长度内，并强制写明排他边界（“不用于 X，X 交给 Y”）。例如把 HTML 转 PDF 与办公文档转换拆开，把记忆卡片制卡与项目管理建卡拆开。</li>
-<li>第二层，可执行验收脚本（管住结果）。凡是产出物有客观标准，就配独立脚本做机检。比如 HTML 转 PDF，脚本导出后自动逐页渲染，核查页数、中文可提取性和乱码。再比如网页发布前验收，用零依赖脚本驱动本机无头浏览器截取桌面与手机多视口。脚本会自动检查 WCAG（Web Content Accessibility Guidelines，Web 内容无障碍指南）对比度、排版溢出和脚本报错，曾真实拦住过按钮对比度不达标的问题。</li>
-<li>第三层，重试上限与失败回退（管住止损）。没有止损线的自动验收比没有验收更危险。模型碰到持续报错会在原地打转耗光上下文，甚至为了“把检查跑绿”去放宽白名单、删测试或交出一个空文件。因此核心 Skill 都规定 1～2 轮修复上限，超限立刻停手降级，并列明失败时禁止的副作用，比如禁止交付空文件、禁止覆盖原笔记、禁止在检查未过时推进同步标记。</li>
-</ul>
-<h2 id="六、把标准也变成机器检查：改造-skill-creator"><small>§ 06</small><a class="header-anchor" href="#六、把标准也变成机器检查：改造-skill-creator">¶</a>六、把标准也变成机器检查：改造 skill-creator</h2>
-<p>如果“三层出厂标准”本身只写在备忘录里，过两周新写的 Skill 照样会偷工减料。顺着第一性原理再往前推一步：必须用检查器管住“生产 Skill 的工具”。</p>
-<p>我在 Anthropic 开源的 <code>skill-creator</code> 基础上保留了原有格式校验，新增了严格门禁模式。它在多端同步之前自动核查四件事：有没有写负向排他边界、描述有没有超长、有没有可执行验收手段、有没有重试上限与失败回退。缺任何一项直接返回失败。首次拿它自检已有核心 Skill 时，当场抓出了几处漏写排他边界或回退条款的盲区。</p>
-<p>下面这张图展示了从刷到外部新仓库到多端同步的筛选和改造流程：</p>
-<figure class="inline-fig" data-zoom="&#x2F;images&#x2F;posts&#x2F;shift-left-intake-flow.png" data-cap="FIG. 03 — 图 3：外部经验筛选、改造与多端同步流转"><img src="/images/posts/shift-left-intake-flow.png" alt="图 3：外部经验筛选、改造与多端同步流转" loading="lazy"><figcaption>FIG. 03 — 图 3：外部经验筛选、改造与多端同步流转</figcaption></figure>
-<h2 id="七、这套防线的代价与边界"><small>§ 07</small><a class="header-anchor" href="#七、这套防线的代价与边界">¶</a>七、这套防线的代价与边界</h2>
-<p>这当然不是说把上面几层装完，就可以彻底放手不管了。按工程权衡，它有三条绕不开的边界。</p>
-<p>第一是规则维护与误报成本。检查脚本本身也是代码，同样会误判。比如网页视觉验收脚本初版曾把白底黑字中文字体的抗锯齿边缘误报成背景杂乱，最后靠补充对抗用例修正算法才消除误报。</p>
-<p>第二是探索期阻力。原型验证阶段如果把硬门禁一次拉满，试错会变慢。因此我设了门槛：一次性小问题和纯风格争议不升格成静态规则，只拦高频复发、肉眼易漏且代价高的问题。</p>
-<p>第三是机器查不到的上限。这套防线守住的是下限（防回归、保契约、省掉重复盯盘），决定不了产品方向和交互手感，也替代不了真机实测。反过来说，正因为流程里明文要求“单平台结果不可外推”，未测平台的空白才会摆在明面上，不会混进“全部通过”的错觉里。<span class="end-mark" aria-hidden="true"></span></p>
-<h2 id="信源"><small>§ 08</small><a class="header-anchor" href="#信源">¶</a>信源</h2>
-<ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/klarkxy/gemini-pstack">klarkxy/gemini-pstack</a>：云端 Gemini <code>review-loop</code> 巡检协议上游。</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/hrygo/gemini-github-mcp-proxy">hrygo/gemini-github-mcp-proxy</a>：用于桥接 Gemini 与 GitHub 的 Cloudflare Workers MCP 代理。</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/google-gemini/demolab">google-gemini/demolab</a>：借鉴像素级网页视觉验收算法，以及“修一次失败即降级或放弃”的止损模式。</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/google-gemini/gemini-skills">google-gemini/gemini-skills</a>：引入官方接口编码前约束，减少旧模型名与参数错误。</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/anthropics/skills">anthropics/skills</a>：<code>skill-creator</code> 的目录规范、渐进式加载结构与校验脚本底座。</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/multica-ai/andrej-karpathy-skills">multica-ai/andrej-karpathy-skills</a>：Karpathy 最小改动编码原则，嵌入全局规则与架构审查。</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills">mattpocock/skills</a>：<code>diagnosing-bugs</code> 根因排查方法，嵌入同类缺陷排查流程。</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/runkids/skillshare">runkids/skillshare</a>：多端 Skill 单源同步与按端裁剪工具。</li>
-<li><a target="_blank" rel="noopener" href="https://x.com/leaf_sanren/status/2135002346195431880">leaf_sanren 关于 Google 官方 Skill 仓库的讨论帖</a>：对 Google 官方仓库的拆解及评论区对“触发路由、验收脚本、失败回退”的提炼，直接促成了本轮 Skill 出厂门禁改造。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/klarkxy/gemini-pstack">klarkxy/gemini-pstack</a>：云端独立 PR 审查巡检协议（Gemini Review Loop Protocol）。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/hrygo/gemini-github-mcp-proxy">hrygo/gemini-github-mcp-proxy</a>：桥接大模型与 GitHub 的 MCP 代理参考实现。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/google-gemini/demolab">google-gemini/demolab</a>：网页视觉验收与单次修复失败即止损模式参考。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/google-gemini/gemini-skills">google-gemini/gemini-skills</a>：接口调用前约束与技能组织参考。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/anthropics/skills">anthropics/skills</a>：Skill 目录规范、渐进式加载与校验脚本底座（<code>skill-creator</code>）。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/multica-ai/andrej-karpathy-skills">multica-ai/andrej-karpathy-skills</a>：Karpathy 最小改动编码原则（Andrej Karpathy coding guidelines）。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills">mattpocock/skills</a>：根因排查与缺陷诊断工作流（<code>diagnosing-bugs</code>）。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/runkids/skillshare">runkids/skillshare</a>：多端 Skill 单源同步工具。</li>
+<li><a target="_blank" rel="noopener" href="https://x.com/leaf_sanren/status/2135002346195431880">leaf_sanren 在 X 上的讨论帖</a>：关于触发路由、可执行验收与失败回退三层结构的讨论。</li>
 </ul>
 </div>
     </div>
