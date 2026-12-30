@@ -1685,10 +1685,12 @@ body.is-standalone .project-wrap {
 html[data-jw-lang="en"] .jw-pro-buy .jw-pro-qr-box {
   grid-template-columns: minmax(0, 1fr);
 }
-html[data-jw-lang="en"] .jw-pro-buy .jw-pro-qr-figure {
+html[data-jw-lang="en"] .jw-pro-buy .jw-pro-qr-figure,
+html[data-jw-lang="en"] .jw-pro-buy .jw-pro-qr-domestic {
   display: none;
 }
-.jw-pro-intl-soon {
+.jw-pro-intl-soon,
+.jw-pro-intl-live {
   margin: 0;
   padding: 12px 14px;
   border: 1px solid rgba(250, 249, 246, 0.13);
@@ -1708,11 +1710,18 @@ html[data-jw-lang="en"] .jw-pro-buy .jw-pro-qr-figure {
   line-height: 1.4;
   color: var(--paper);
 }
-.jw-pro-intl-soon p {
+.jw-pro-intl-soon p,
+.jw-pro-intl-live p {
   margin: 0;
   font-size: 13px;
   line-height: 1.65;
   color: rgba(250, 249, 246, 0.78);
+}
+.jw-pro-intl-live p b {
+  color: var(--paper);
+}
+.jw-pro-intl-live .jw-pro-actions {
+  margin-top: 12px;
 }
 .jw-pro-buy code {
   font-size: 0.875em;
