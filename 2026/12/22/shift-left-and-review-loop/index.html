@@ -17,7 +17,10 @@
 <link rel="stylesheet" href="/css/tokens.css?v=a28d87f9">
 <link rel="stylesheet" href="/css/chrome.css?v=8e503ee7">
 
-<link rel="stylesheet" href="/css/editorial.css?v=419635b8">
+<link rel="stylesheet" href="/css/editorial.css?v=78c26503">
+
+
+<link rel="stylesheet" href="/css/widgets/review-gate-sim.css?v=24064d68">
 
 
 <!-- 有 JS 才隐藏待增强的金属按钮；site.js 没跑起来就撤掉，避免一直不可见 -->
@@ -141,7 +144,7 @@
           <dt>发布</dt><dd>2026.12.22</dd>
           <dt>更新</dt><dd>2026.12.31</dd>
           <dt>栏目</dt><dd>技术写作</dd>
-          <dt>字数</dt><dd>4,484</dd>
+          <dt>字数</dt><dd>4,503</dd>
           <dt>阅读</dt><dd>约 11 分钟</dd>
           <dt>标签</dt><dd>AI · Agent · Code Review</dd>
         </dl>
@@ -186,7 +189,7 @@
 <p>第一是触发方式：从单纯定时轮询升级为 Webhook 驱动的事件唤醒，而且只发纯元数据门铃。唤醒信号里只有仓库名、PR 号和提交哈希，绝不包含 PR 标题、正文、分支名或代码改动。为什么这么克制呢？因为外部 PR 的文字和代码都属于不可信输入，一旦塞进唤醒指令，就等于把提示词注入的入口敞开在最外层。</p>
 <p>第二是三层机械零强合防线。早先我也在规则里写“严禁 AI 跳过审查、严禁使用管理员参数强行合并”，结果证明这依然只是软约束。现在我把这条规矩改成了三层程序拦截：本地这层包住合并命令行和工具调用前钩子，强校当前提交对应的规范审查回执与零未解决线程，直接封死强合参数；远端这层把提交状态检查和仓库分支保护规则挂钩，检查缺失就不亮合并按钮；最后一层是事后审计看门狗，定时回溯所有已合并 PR，抓漏审、过期哈希和未关闭的评审意见，用来兜住平台规则受限的私有仓库。</p>
 <p>第三是一个很反直觉的真坑：<strong>审查明明给出了通过，正文里却附带了几条“其他建议”，而 AI 往往只盯着通过标签直接忽略正文，照样把真问题合进主干。</strong> 发现这一点后，我加了一道正文确认锁。只要通过的评审正文里还有可执行的建议，远端状态检查和本地合并闸门就会继续亮红灯；必须逐条修复，或者由授权账号显式确认回应，才会解锁放行。</p>
-<figure class="inline-fig" data-zoom="&#x2F;images&#x2F;posts&#x2F;shift-left-review-gate.png" data-cap="FIG. 03 — 图 3：独立审查回路与三层零强合机械门禁"><img src="/images/posts/shift-left-review-gate.png" alt="图 3：独立审查回路与三层零强合机械门禁" loading="lazy"><figcaption>FIG. 03 — 图 3：独立审查回路与三层零强合机械门禁</figcaption></figure>
+<figure class="inline-fig inline-interactive" data-widget="review-gate-sim" data-caption="独立审查回路与三层零强合机械门禁模拟器"><div class="iw-stage" data-iw-ignore><img class="iw-fallback" src="&#x2F;images&#x2F;posts&#x2F;shift-left-review-gate.png" alt="独立审查回路与三层零强合机械门禁模拟器" loading="lazy" decoding="async"></div><div class="iw-controls" data-iw-ignore></div><figcaption class="iw-cap">FIG. 03 — 独立审查回路与三层零强合机械门禁模拟器</figcaption></figure>
 <h2 id="四、通用审查看不见的盲区：按场景拆分的只读专项审查"><small>§ 04</small><a class="header-anchor" href="#四、通用审查看不见的盲区：按场景拆分的只读专项审查">¶</a>四、通用审查看不见的盲区：按场景拆分的只读专项审查</h2>
 <p>就算静态门禁和远端 PR 审查都跑稳了，复杂软件里最贵的故障依然可能漏网。并发写回覆盖、数据迁移中断、隐私字段泄露、跨平台契约漂移、重构引起的静默性能退化，这些问题往往横跨好几个模块和时序状态。如果把它们的排查经验一股脑塞进全局说明里，结果还是老问题：规则一长，模型注意力先散了。</p>
 <p>更稳妥的做法，是把这些高危场景拆成彼此独立、按需挂载的只读专项审查。它们平时不占全局上下文，碰到对应任务才上场；默认严格只读，需要做故障注入或变异实验时只在隔离副本里跑，绝不碰真实数据；产出报告时强制区分“已复现”“静态证据”和“未测范围”。</p>
@@ -301,6 +304,12 @@
 
 
 <script src="/js/site.js?v=c496a732" defer></script>
+
+<script src="/js/widgets/runtime.js?v=0b7bacef" defer></script>
+
+<script src="/js/widgets/review-gate-sim.js?v=381ce6ec" defer></script>
+
+
 
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/demo/*"}},{"not":{"href_matches":"/github/*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 <script defer src="/_vercel/insights/script.js"></script>

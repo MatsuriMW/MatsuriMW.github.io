@@ -513,6 +513,119 @@ html:not(.js) .feat-grid > .contents {
   background: var(--dark);
 }
 
+.inline-fig.inline-interactive {
+  cursor: default;
+  margin: 34px 0;
+  color: var(--ink);
+}
+
+.inline-fig.inline-interactive .iw-frame,
+.inline-fig.inline-interactive .iw-stage {
+  position: relative;
+  background: var(--sheet);
+}
+
+.inline-fig.inline-interactive > .iw-stage {
+  border: 1px solid var(--rule2);
+  padding: 16px;
+  touch-action: pan-y;
+}
+
+.inline-fig.inline-interactive > .iw-controls {
+  border: 1px solid var(--rule2);
+  border-top: 0;
+  background: var(--table);
+}
+
+.inline-fig.inline-interactive:not([data-iw-mounted="1"]) > .iw-controls:empty {
+  display: none;
+}
+
+.inline-fig.inline-interactive .iw-fallback {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  cursor: default;
+}
+
+/* 隔离 .prose 级联，防止段落/列表/代码/图片样式渗入交互组件 */
+.prose .inline-interactive p,
+.prose .inline-interactive ul,
+.prose .inline-interactive ol,
+.prose .inline-interactive li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose .inline-interactive img {
+  border: 0;
+  margin: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.prose .inline-interactive code {
+  background: transparent;
+  padding: 0;
+  font-family: var(--f-mono);
+}
+
+.inline-interactive button {
+  touch-action: manipulation;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.inline-interactive button:focus-visible,
+.inline-interactive input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* 色盲三重编码徽标：颜色 + 线型 + 符号文本 */
+.iw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  font: 500 10.5px/1.25 var(--f-mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.iw-badge--pass {
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+
+.iw-badge--block {
+  background: #fdf4f4;
+  color: #7f1d1d;
+  border: 2px dashed #9e2a2b;
+}
+
+.iw-badge--hold {
+  background: var(--yellow);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+
+.iw-badge--idle {
+  background: var(--table);
+  color: #57564f;
+  border: 1px solid var(--rule2);
+}
+
+.inline-fig.inline-interactive > .iw-cap {
+  margin-top: 10px;
+}
+
 .prose img {
   height: auto;
   border: 1px solid var(--rule);

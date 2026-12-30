@@ -17,7 +17,10 @@
 <link rel="stylesheet" href="/css/tokens.css?v=a28d87f9">
 <link rel="stylesheet" href="/css/chrome.css?v=8e503ee7">
 
-<link rel="stylesheet" href="/css/editorial.css?v=419635b8">
+<link rel="stylesheet" href="/css/editorial.css?v=78c26503">
+
+
+<link rel="stylesheet" href="/css/widgets/cognitive-map-dsr-sim.css?v=5d6c1b3f">
 
 
 <!-- 有 JS 才隐藏待增强的金属按钮；site.js 没跑起来就撤掉，避免一直不可见 -->
@@ -139,11 +142,11 @@
         
         <dl class="colophon-dl">
           <dt>发布</dt><dd>2026.12.29</dd>
-          
+          <dt>更新</dt><dd>2026.12.31</dd>
           <dt>栏目</dt><dd>数字工具箱</dd>
-          <dt>字数</dt><dd>8,365</dd>
+          <dt>字数</dt><dd>8,399</dd>
           <dt>阅读</dt><dd>约 21 分钟</dd>
-          <dt>标签</dt><dd>Obsidian · notational interface · Agent · UI 设计</dd>
+          <dt>标签</dt><dd>notational interface · Agent · Obsidian · UI 设计</dd>
         </dl>
       </aside>
     </header>
@@ -192,7 +195,7 @@
 <figure class="inline-fig" data-zoom="&#x2F;images&#x2F;agent-deck-guide&#x2F;attention-ruler-time-axis.webp" data-cap="FIG. 05 — Agent Deck 注意力刻度尺等距时间轴模式：四档时间窗口、四层独立投影与右侧「未标日期」抽屉"><img src="/images/agent-deck-guide/attention-ruler-time-axis.webp" alt="Agent Deck 注意力刻度尺等距时间轴模式：四档时间窗口、四层独立投影与右侧「未标日期」抽屉" loading="lazy"><figcaption>FIG. 05 — Agent Deck 注意力刻度尺等距时间轴模式：四档时间窗口、四层独立投影与右侧「未标日期」抽屉</figcaption></figure>
 <figure class="inline-fig" data-zoom="&#x2F;images&#x2F;agent-deck-guide&#x2F;attention-ruler-search-projection.webp" data-cap="FIG. 06 — Agent Deck 双模式实时搜索投影：在时间轴与看板列序下同步高亮命中条块并步进定位"><img src="/images/agent-deck-guide/attention-ruler-search-projection.webp" alt="Agent Deck 双模式实时搜索投影：在时间轴与看板列序下同步高亮命中条块并步进定位" loading="lazy"><figcaption>FIG. 06 — Agent Deck 双模式实时搜索投影：在时间轴与看板列序下同步高亮命中条块并步进定位</figcaption></figure>
 <p>第三件是记忆与学习。间隔重复软件大家都不陌生，可绝大多数卡片工具只给你看一个冷冰冰的「今日待复习 42 张」。数字背后，每张卡的记忆稳定性、当下这一秒的提取概率、历史卡壳次数，全藏在数据库里。做 Cognitive Map 时，我试着把 FSRS-6 记忆算法里的三个核心变量翻译成了一座 2.5D 建筑群：每张卡片占一块等大宅基地，建筑总高度按对数映射记忆稳定性，实体蓝柱与顶部虚线脚手架的分割水位映射此刻的可提取概率，反复答错的高难卡片外墙焊上交叉斜撑，而经过苏格拉底式深挖追问的卡片则往地下扎出深浅不一的桩基。放眼望去，一片发虚的脚手架就是正在遗忘的黄金修复窗，几座孤零零的玻璃矮楼就是还没稳固的新概念。可回头拿 Bret Victor（2006）在 Magic Ink 里划的那条线一量，我不得不承认，这座 2.5D 城市目前还停留在「一眼看懂」的静态可读阶段——看清了哪两栋高楼之间缺一座知识桥，人还得退回纯文本编辑器里去手敲双链。如果将来允许在地图上直接点选两三根柱子，原地拉起一条定向漫游路线、合成一张对比卡草稿，或者经预览确认后直接把双链天桥焊上去，它才算真正从可读的图表迈进可操纵的记号。</p>
-<figure class="inline-fig" data-zoom="&#x2F;images&#x2F;posts&#x2F;notational-interface-cognitive-map-dsr.svg" data-cap="FIG. 07 — Cognitive Map 的 2.5D 记忆柱与 FSRS-6 几何映射解剖图（高度、虚实水位、交叉斜撑与地下桩基）"><img src="/images/posts/notational-interface-cognitive-map-dsr.svg" alt="Cognitive Map 的 2.5D 记忆柱与 FSRS-6 几何映射解剖图（高度、虚实水位、交叉斜撑与地下桩基）" loading="lazy"><figcaption>FIG. 07 — Cognitive Map 的 2.5D 记忆柱与 FSRS-6 几何映射解剖图（高度、虚实水位、交叉斜撑与地下桩基）</figcaption></figure>
+<figure class="inline-fig inline-interactive" data-widget="cognitive-map-dsr-sim" data-caption="Cognitive Map 2.5D 记忆柱与 FSRS-6 几何映射交互解剖"><div class="iw-stage" data-iw-ignore><img class="iw-fallback" src="&#x2F;images&#x2F;posts&#x2F;notational-interface-cognitive-map-dsr.svg" alt="Cognitive Map 2.5D 记忆柱与 FSRS-6 几何映射交互解剖" loading="lazy" decoding="async"></div><div class="iw-controls" data-iw-ignore></div><figcaption class="iw-cap">FIG. 07 — Cognitive Map 2.5D 记忆柱与 FSRS-6 几何映射交互解剖</figcaption></figure>
 <p>第四件反而是关于克制的教训。我最近在原版开源项目上改出一款贴在 MacBook 刘海里的轻量工具，叫刘海记，鼠标碰一下顶部就展开待办、日程、GitHub 状态和速记，移开就收起。看到 Ocarina 常驻屏幕边缘拉出四层跨年时间轴时，我第一反应也心痒过，盘算着要不要给刘海也塞一套多尺度回望。冷静五分钟后还是按住了手。刘海是横向宽、纵向矮的瞬时触达口，人碰它一眼只是想确认「接下来两小时空不空」「刚才那个念头记没记下来」；把跨年人生档案硬塞进刘海，只会把一件趁手的小刀改沉。它在记号设计上最恰当的尺度，至多是在多日日程与已完成列表顶部放一条十六像素高的横向日期微带，周末微微染底，跨日事件单走顶边细线，敲下搜索时只亮出命中的那几天。超过这个边界，就该老老实实交给专门的大屏工具去管。</p>
 <p><strong>真正耐用的 notational interface，靠的是替每一类问题挑出刚好够用、不多一寸的视觉语法。</strong></p>
 <h2 id="四、好记号也会反噬"><small>§ 04</small><a class="header-anchor" href="#四、好记号也会反噬">¶</a>四、好记号也会反噬</h2>
@@ -224,7 +227,7 @@
   <footer class="feat-end page-wrap">
     
     <div class="tags">
-      <a href="/tags/Obsidian/">Obsidian</a><a href="/tags/notational-interface/">notational interface</a><a href="/tags/Agent/">Agent</a><a href="/tags/UI-%E8%AE%BE%E8%AE%A1/">UI 设计</a>
+      <a href="/tags/notational-interface/">notational interface</a><a href="/tags/Agent/">Agent</a><a href="/tags/Obsidian/">Obsidian</a><a href="/tags/UI-%E8%AE%BE%E8%AE%A1/">UI 设计</a>
     </div>
     
     <nav class="next-pair" aria-label="上下篇">
@@ -267,6 +270,12 @@
 
 
 <script src="/js/site.js?v=c496a732" defer></script>
+
+<script src="/js/widgets/runtime.js?v=0b7bacef" defer></script>
+
+<script src="/js/widgets/cognitive-map-dsr-sim.js?v=6cb47cc6" defer></script>
+
+
 
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/demo/*"}},{"not":{"href_matches":"/github/*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
