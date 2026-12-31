@@ -36,12 +36,12 @@
   <!-- 4 Strands -->
   <rect x="244" y="70" width="222" height="39" fill="#EEF5FC"/>
   <rect x="244" y="70" width="3" height="39" fill="#17569E"/>
-  <text x="255" y="87" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" font-weight="600" fill="#272720">AI 记忆脉络</text>
+  <text x="255" y="87" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" font-weight="600" fill="#272720">AI 记忆层（Context Layer）</text>
   <text x="255" y="102" font-family="-apple-system, PingFang SC, sans-serif" font-size="10.5" fill="#46453E">结论、上下文与可复用规则</text>
 
   <rect x="244" y="114" width="222" height="39" fill="#EDF4EF"/>
   <rect x="244" y="114" width="3" height="39" fill="#2B5B3F"/>
-  <text x="255" y="131" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" font-weight="600" fill="#272720">认知增量脉络</text>
+  <text x="255" y="131" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" font-weight="600" fill="#272720">认知增量循环</text>
   <text x="255" y="146" font-family="-apple-system, PingFang SC, sans-serif" font-size="10.5" fill="#46453E">旁问、盲区与待内化概念</text>
 
   <rect x="244" y="158" width="222" height="39" fill="#FBF4E4"/>
