@@ -1,0 +1,352 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用语音宏做即时约束：AI 编程的输入侧补完 · 马自立的blog</title>
+<meta name="description" content="上一篇《Shift Left 与 Review Loop》讨论的是输出侧防线；这篇补上输入侧的一环：如何用语音宏把高杠杆工程约束即时注入当前对话，对抗口语衰减与长上下文稀释。">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"></noscript>
+
+<link rel="stylesheet" href="/css/tokens.css?v=a28d87f9">
+<link rel="stylesheet" href="/css/chrome.css?v=8e503ee7">
+
+<link rel="stylesheet" href="/css/editorial.css?v=7bc8fccb">
+
+
+<link rel="stylesheet" href="/css/widgets/base.css?v=91d1bb02">
+
+<link rel="stylesheet" href="/css/widgets/voice-macro-sim.css?v=8d8b69ca">
+
+
+
+<!-- 有 JS 才隐藏待增强的金属按钮；site.js 没跑起来就撤掉，避免一直不可见 -->
+<script>document.documentElement.classList.add("js");addEventListener("load",function(){if(!window.SITE)document.documentElement.classList.remove("js")})</script>
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body class="is-post">
+
+
+<header class="mh" id="mh" role="banner">
+  <div class="mh-inner">
+    <nav class="mh-nav" aria-label="主导航">
+      
+        
+        <a class="mh-link" href="/">首页</a>
+        
+      
+        
+        <a class="mh-link" href="/collections/2027-ss/">2027 S/S</a>
+        
+      
+        
+        <div class="mh-drop" id="drop">
+          <a class="mh-link" href="/portfolio/">作品集</a>
+          <button class="mh-caret" type="button" aria-label="展开作品集里的项目" aria-haspopup="true" aria-expanded="false">▼</button>
+          <div class="mh-panel">
+            
+            <a href="/portfolio/outline-sidebar/"><i>01</i><b>Outline Sidebar</b><span>Antigravity / dsh 会话认知目录</span></a>
+            
+            <a href="/portfolio/journal-workflow/"><i>02</i><b>重新设计 Harness</b><span>Agent Deck + 螺旋日程 + Outline Journal</span></a>
+            
+            <a href="/portfolio/second-brain/"><i>03</i><b>第二大脑</b><span>对我的笔记库提问的 RAG</span></a>
+            
+            <a href="/portfolio/english-prep/"><i>04</i><b>英语备课 Agent</b><span>教培 Personal Agent</span></a>
+            
+            
+            <div class="mh-suite">
+              <a class="mh-suite-head" href="/portfolio/#notational-suite">NOTATIONAL SUITE · 四款记号型工具 ↓</a>
+              <div class="mh-suite-grid">
+                
+                <a href="/demo/nautilus-spiral/">螺旋日程</a>
+                
+                <a href="/portfolio/journal-workflow/">智能体甲板</a>
+                
+                <a href="https://github.com/MatsuriMW/cognitive-map" target="_blank" rel="noopener">认知地图 ↗</a>
+                
+                <a href="https://github.com/MatsuriMW/notchpad" target="_blank" rel="noopener">刘海记 ↗</a>
+                
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+      
+        
+        <a class="mh-link" href="/skills/">Skills</a>
+        
+      
+        
+        <a class="mh-link" href="/archives/">归档</a>
+        
+      
+        
+        <a class="mh-link" href="/categories/">分类</a>
+        
+      
+        
+        <a class="mh-link" href="/about/">关于</a>
+        
+      
+    </nav>
+    <a class="mh-mast" id="mast" href="/" aria-label="MATSURI Home">MATSURI</a>
+    <div class="mh-util">
+      
+      <span id="utilText">FEATURE · NO.28</span>
+    </div>
+    <button class="mh-menu" id="menuBtn" type="button" aria-label="展开菜单" aria-expanded="false">MENU</button>
+  </div>
+  <div class="mh-drawer">
+    
+    <a href="/">首页</a>
+    
+    <a href="/collections/2027-ss/">2027 S/S</a>
+    
+    <a href="/portfolio/">作品集</a>
+    
+    <a href="/skills/">Skills</a>
+    
+    <a href="/archives/">归档</a>
+    
+    <a href="/categories/">分类</a>
+    
+    <a href="/about/">关于</a>
+    
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main class="">
+
+<article class="post">
+  <div class="page-wrap">
+    <header class="feat-head">
+      <div>
+        <div class="feat-kicker eyebrow">
+          <a href="/categories/%E6%8A%80%E6%9C%AF%E5%86%99%E4%BD%9C/">技术写作</a><span>·</span>
+          <span>FEATURE NO.28</span>
+        </div>
+        <h1 class="feat-title">用语音宏做即时约束：<em>AI</em> 编程的输入侧补完</h1>
+        <p class="statement">上一篇《Shift Left 与 Review Loop》讨论的是输出侧防线；这篇补上输入侧的一环：如何用语音宏把高杠杆工程约束即时注入当前对话，对抗口语衰减与长上下文稀释。</p>
+      </div>
+      <aside class="feat-side">
+        
+        <div class="tcover-slot">
+
+  <div class="tcover t-dark"><div class="tc-top"><span>MATSURI</span><i>No.28</i></div><b class="tc-num" aria-hidden="true">28</b><div class="tc-title">用语音宏做即时约束：<em>AI</em> 编程的输入侧补完</div><div class="tc-foot"><span>技术写作</span><span>2027.01</span></div></div>
+
+</div>
+        
+        <dl class="colophon-dl">
+          <dt>发布</dt><dd>2027.01.02</dd>
+          
+          <dt>栏目</dt><dd>技术写作</dd>
+          <dt>字数</dt><dd>5,835</dd>
+          <dt>阅读</dt><dd>约 15 分钟</dd>
+          <dt>标签</dt><dd>AI · Agent · Vibecoding · Voxt</dd>
+        </dl>
+      </aside>
+    </header>
+  </div>
+
+  
+
+  <div class="page-wrap">
+    <div class="feat-grid">
+      
+      <aside class="contents" id="contentsAside">
+        <span class="eyebrow">CONTENTS · 目录</span>
+        <ol class="toc" id="toc"><i class="toc-ind" id="tocInd"></i></ol>
+      </aside>
+      
+      <div class="prose" id="prose"><p class="lead">用语音对着编辑器写代码，最初确实顺畅。Karpathy（2025）在 2025 年 2 月提出 vibe coding 时，专门提到自己搭配 SuperWhisper 口述指令，“几乎不碰键盘”。但如果你真的靠语音高强度维护十余个项目，很快会撞上一种退化：前几次你还能把根因排查、测试要求和边界条件说全，到了第五次、第十次，嘴上的话一定越缩越短，最后只剩一句“你帮我改一下”。模型拿到的约束一旦变糊，写出来的代码质量立刻掉档。</p>
+<p>上一篇 <a href="/2026/12/22/shift-left-and-review-loop/">Shift Left 与 Review Loop</a> 讲的是输出侧防线：提交前用双轨验证拦住确定性错误，提交后用独立审阅回路和三层机械闸门防住盲区。可输出侧防线拦得住坏代码合进主干，拦不住对话开头就跑偏。如果输入侧本身含糊不清，模型在错误方向上狂奔半小时，再严格的门禁也只能在终点把你叫停返工。这篇补上输入侧的那一环：怎么用语音宏，把清醒时打磨好的工程约束低成本地放回每一轮口语对话里。</p>
+<div class="brief"><span class="eyebrow">IN BRIEF · TL;DR</span><dl><dt>口语会偷懒，全局手册会稀释</dt><dd>高压力与重复操作会让人省略关键步骤，长上下文会让埋在中间的静态规则失去注意力。</dd><dt>语音宏做的是即时约束注入</dt><dd>花四到六个字的口语成本，按需把七十字左右的具体指令放进最新一条用户消息，跨客户端通用。</dd><dt>二十八条片段既配油门，也配刹车</dt><dd>覆盖探索立项、编码纠偏、跨端实测与交付收口四个阶段，专门克制模型盲目附和、乱改无关代码和叠补丁死循环。</dd><dt>软引导仍须配硬门禁</dt><dd>触发词要防误触、防同音、防互含，日常只形成六到八条肌肉记忆，底线依然交给程序检查和审阅回路。</dd></dl></div>
+<h2 id="一、为什么口述指令和全局手册都会衰减？"><small>§ 01</small><a class="header-anchor" href="#一、为什么口述指令和全局手册都会衰减？">¶</a>一、为什么口述指令和全局手册都会衰减？</h2>
+<p>先看一个跨领域的对照。经验丰富的主刀医生难道不懂消毒、核对患者姓名和清点器械这些基本流程吗？当然懂。可外科医生阿图·葛文德在《清单革命》中剖析过，在高压、疲劳和反复操作下，人的工作记忆一定会漏步骤（Gawande，2009）。世界卫生组织在八家医院推行 19 项手术安全核对清单，跟踪基线 3733 例和实施后 3955 例手术，把死亡率从 1.5% 降到了 0.8%，并发症率从 11.0% 降到了 7.0%（Haynes 等，2009）。真正降低事故率的，是关键节点上简短可执行的核对动作，比再编写一本更厚的教科书管用得多。</p>
+<p>回到 AI 编程，同一套规律出现在人和模型两边。人的这一侧，第 1 轮对话会老老实实口述“先定位根因、补确定性回归测试、检查同类位置、不要顺手改无关文件”，到了第 5 轮赶时间或犯困，嘴上自然压缩成“修一下这个 bug”。模型的这一侧，把所有规矩一股脑写进全局系统提示词或仓库说明文档，同样会衰减。Liu 等（2024）的长上下文研究测出过一个明确现象：语言模型在长上下文开头和末尾的召回表现较好，放在中间位置的关键信息召回率会显著下降。对话一拉长，埋在系统提示词中段的几十条禁令，权重很快就被后续的工具输出和报错日志冲散。</p>
+<p>Anthropic（2025）在智能体编码实践中也给出了同方向的建议：把复杂任务拆成探索、规划和编码几个阶段，按阶段切换约束，减少让一份静态说明文档扛下所有场景的情况。三份来自医学外科、长上下文测评和工程实践的材料，落在了同一个结论上。<strong>稳定的高质量输入，靠的是在需要的那一秒把高杠杆约束注入当前对话。</strong></p>
+<h2 id="二、语音宏：用五个字的成本，调用七十字的工程约束"><small>§ 02</small><a class="header-anchor" href="#二、语音宏：用五个字的成本，调用七十字的工程约束">¶</a>二、语音宏：用五个字的成本，调用七十字的工程约束</h2>
+<p>做法其实很朴素：用本地语音工具 Voxt 的“片段”功能做语音宏。它在本机完成语音转文字后，遇到预设触发词会先用 <code>⟦触发词⟧</code> 标记保护起来，保留它在句子里的位置，等文本整理完再展开成预先存好的完整文字。这样一来，你在任何输入框里说出几个字，粘贴出来的就是一段结构严谨、没有口语水词的长指令。</p>
+<p>这套做法为什么比单纯多写几条全局规则管用？原因有三点。</p>
+<p>第一，它挡住了口语的偷懒衰减。平时状态好、刚踩完坑时，你能把一条工程要求写得很准，存成“两轮审查落盘”后，以后每次只需念出六个字，实际粘贴出来的就是下面这 73 个字，约束强度每次完全一致：</p>
+<blockquote>
+<p>结合当前本地代码与实际运行情况，把这份改进方案审查并迭代两轮，确认能落地后落盘成 spec，再新开一个会话把 spec 和必要上下文交接过去执行。</p>
+</blockquote>
+<p>第二，它借用了上下文末尾的位置权重。全局规则写得再细，平时也一直躺在上文里占空间、被稀释。语音宏按需展开，平时零负担；一旦你说出口，这段约束就出现在最新一条用户消息里，模型对它的注意力远高于埋在系统提示词深处的静态条文。</p>
+<p>第三，它把工作流抽到了输入法层，跨客户端通用。日常开发里，我同时在用 Antigravity、Codex、DeepSeek Harness 和网页端工具。如果给每个客户端分别配一套指令模板，维护起来很快就会漂移。把常用指令收进 Voxt 后，所有能收文字的窗口立刻共享同一套快捷语，连 <code>/whiteboard</code>、<code>/compact</code>、<code>/grill-me</code> 这类语音很难念准的斜杠命令，也能直接映射成“打开白板”“压缩会话上下文”“先拷打方案”。</p>
+<p><strong>语音宏真正的价值，是把你清醒时的工程判断力封存起来，按需复用到每一轮口语指令里。</strong></p>
+<figure class="inline-fig inline-interactive" data-widget="voice-macro-sim" data-caption="语音宏即时展开、末尾注入与防误触冲突模拟器"><div class="iw-stage" data-iw-ignore><img class="iw-fallback" src="&#x2F;images&#x2F;posts&#x2F;voice-macro-sim-fallback.png" alt="语音宏即时展开、末尾注入与防误触冲突模拟器" loading="lazy" decoding="async"></div><div class="iw-controls" data-iw-ignore></div><figcaption class="iw-cap">FIG. 01 — 语音宏即时展开、末尾注入与防误触冲突模拟器</figcaption></figure>
+<h2 id="三、二十八条片段怎么拆：既要油门，也要刹车"><small>§ 03</small><a class="header-anchor" href="#三、二十八条片段怎么拆：既要油门，也要刹车">¶</a>三、二十八条片段怎么拆：既要油门，也要刹车</h2>
+<p>最开始我只写了 7 条片段：打开白板、两轮审查落盘、抽统一层、检查验证闭环、一键到发版、审核到发版、收尾并归档。用了一阵后回头看，这 7 条明显偏科：它们全押在中后段的推进和发版上，像一台只装了油门的车。而在实际协作里，真正把代码改坏的，通常是大模型的四个老毛病：顺着用户的话盲目附和、修小问题时顺手乱改无关代码、连续修错两三次后往补丁上继续叠补丁、先写完实现再补一堆只拟合错误逻辑的假测试。</p>
+<p>于是我在第二轮把片段扩充到 28 条，按研发阶段补齐了“刹车片”和针对多端项目的专属指令。下表按四个阶段挑了最具代表性的触发词：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表触发词</th>
+<th>核心约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>探索立项</td>
+<td>只读摸底、调研找借鉴、反向挑刺、先拷打方案</td>
+<td>强制先读后写，拉取外链原文做对比，先唱反调找过度设计再动代码</td>
+</tr>
+<tr>
+<td>编码纠偏</td>
+<td>先写红测试、锁定最小改动、抽统一层、停手重想</td>
+<td>锁定测试红灯，控制改动范围，连续修错失败时清现场换假设</td>
+</tr>
+<tr>
+<td>跨端实测</td>
+<td>同步重载实测、跨端查一致、提交前自审、代码安全排雷</td>
+<td>核对正本目录并构建到运行环境，排查宿主契约漂移、diff 边界与密钥路径泄露</td>
+</tr>
+<tr>
+<td>交付复利</td>
+<td>根因加护栏、拉取审查意见、沉淀项目教训、全量更新文档</td>
+<td>定向核验 PR 行内线程，把纠偏转成测试或规则，按最新代码同步用户向说明</td>
+</tr>
+</tbody>
+</table>
+<p>在这组片段里，最值钱的是两对成对设计的开关。第一对是“抽统一层”和“锁定最小改动”。做架构整理时喊“抽统一层”，允许模型顺手合并重复模块、理顺自解释的文件路径；动交易脚本或第三方上游分支时喊“锁定最小改动”，把爆炸半径死死按在当前问题范围内，禁止新增依赖和顺手重命名。有这两档切换，你就能根据风险高低随时切换保守模式和重构模式。</p>
+<p>第二对是“根因加护栏”和“沉淀项目教训”。前者管这一次缺陷：不要只打表面补丁，排查同类位置并补上确定性回归测试；后者管以后所有会话：能用静态检查、lint 或回归测试拦截的，优先加进验证脚本，机器判不了的才提炼成一两句约束补进当前项目的 <code>AGENTS.md</code> 或本地 spec。前者保当下，后者攒复利。</p>
+<p>下面摘录 6 条我正在实际使用的片段原文，全部保持存库原样，可以看到每条怎么把抽象要求压成具体动作：</p>
+<table>
+<thead>
+<tr>
+<th>触发词</th>
+<th>角色</th>
+<th>真实展开原文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抽统一层</td>
+<td>重构油门</td>
+<td>在推进改动的过程中，顺便审查是否有值得抽出来的统一层或共享模块，并检查文件和路径命名是否都自解释，值得重构的可以直接一并处理。</td>
+</tr>
+<tr>
+<td>锁定最小改动</td>
+<td>范围刹车</td>
+<td>这次只做最小手术式改动：严格限定在当前问题范围内，不要顺手重构无关代码、不要改动无关文件与命名、不要新增依赖；改完列出改动清单和影响面，跑最小相关验证确认未破坏现有行为。</td>
+</tr>
+<tr>
+<td>停手重想</td>
+<td>死循环熔断</td>
+<td>先停手，不要再往刚才的补丁上继续叠补丁。先复盘已经试过什么、各自被什么真实证据证伪，把无效的试探性改动清干净，再从第一性原理提出 2 个不同方向的新假设并逐一验证。</td>
+</tr>
+<tr>
+<td>同步重载实测</td>
+<td>跨端实机验证</td>
+<td>先确认当前仓库的正本位置与同步方式（以仓库 README 为准，避免改错非正本目录），把最新版构建并同步到实际运行环境（如主库插件目录或本地客户端），再实机跑一遍验证目标效果确实生效，不要只看单测通过，完成后提示我查验。</td>
+</tr>
+<tr>
+<td>根因加护栏</td>
+<td>修 Bug 防复发</td>
+<td>不要只打表面补丁。先定位这次 Bug 的根因并排查代码库里的同类位置，从根因修复后补上确定性回归测试；如果属于易复发或跨文件约束问题，顺手评估用静态检查或 verify-loop 永久拦截。</td>
+</tr>
+<tr>
+<td>沉淀项目教训</td>
+<td>规则复利</td>
+<td>把刚才踩的坑或我纠正你的规范按 Shift Left 原则沉淀下来：能用静态检查、lint 或回归测试机检拦截的优先加进验证闭环，无法机检的再提炼成一两句精简约束补进当前项目的 <code>AGENTS.md</code> 或本地 spec，确保以后不再重犯。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一套顺手的语音指令集，必须同时配齐推进任务的油门和克制模型失控的刹车。</strong></p>
+<h2 id="四、两轮打磨出来的防误触规矩"><small>§ 04</small><a class="header-anchor" href="#四、两轮打磨出来的防误触规矩">¶</a>四、两轮打磨出来的防误触规矩</h2>
+<p>Voxt 靠文本触发词识别片段，直接写完往里塞很容易踩两个坑。一个是触发词选得太像日常口语，聊天说到一半突然展开一整段提示词，画面很狼狈；另一个是触发词里夹带英文缩写或普通话同音字，语音识别听偏一个字，整条片段就哑火了。比如在我的真实听写记录里，<code>PR</code> 就经常被转成“皮儿”或“批啊”，“抽统一层”有时会变成“抽同一层”。</p>
+<p>所以首批 7 条写入之前，我先拿 791 条历史对话和 340 条口述记录跑了一遍误触回测，并对照 547 条个人词典排查冲突，确认零误触、零冲突后才备份数据库写入。扩充到 28 条时，我又按同样标准做了两轮审查。</p>
+<p>第一轮专治日常误触和概念撞车。“最小改动”平时说话太常出现，改成“锁定最小改动”；“压缩上下文”和“拷打方案”加上动词前缀，改成“压缩会话上下文”和“先拷打方案”；“讲清来龙去脉”范围太宽，收窄成“讲清代码脉络”；“安全排雷”容易和内容发布风险检查混淆，改成“代码安全排雷”。另一处重要边界是“拉取审查意见”和“审核到发版”的分工：前者只在当前会话拉取并核验 <code>head_sha</code> 对应的行内线程，后者才另开新会话盯到发版收口。</p>
+<p>第二轮专治普通话听写同音字和拗口缩写。“看帖找借鉴”里“帖”和“贴”同音，改成“调研找借鉴”；“实机重载看”里“实机”极易听成“实际”，改成“同步重载实测”；“全量更文档”念起来磕巴，补全为“全量更新文档”；“拉审阅意见”换成平时嘴里最常用的“拉取审查意见”。下面这条“拉取审查意见”的原文，直接把触发词绑到了仓库里的 <code>review-loop-fix</code>、<code>head_sha</code> 和零强合规则上：</p>
+<blockquote>
+<p>用 review-loop-fix 拉取当前项目开放 PR 上最新的云端 Gemini 审阅意见与行内线程，先核验每条是否仍适用于当前 head_sha（忽略过期意见），逐条修复有效问题并回复 resolve 所有线程；验证全绿后再推送，严禁强行合并。</p>
+</blockquote>
+<p>入库前我还用脚本跑了一遍两两子串检查，确认 28 条触发词都是四到七字的纯中文短语，且任意两条之间没有子串包含关系，避免短词吃掉长词。</p>
+<p><strong>语音触发词的设计标准只有三条：念着不磕巴、日常不误触、彼此不互含。</strong></p>
+<h2 id="五、软引导的边界：为什么它替代不了硬门禁？"><small>§ 05</small><a class="header-anchor" href="#五、软引导的边界：为什么它替代不了硬门禁？">¶</a>五、软引导的边界：为什么它替代不了硬门禁？</h2>
+<p>这当然不是说存好 28 条语音宏，AI 写代码就不会再出事故了。提示词哪怕打磨得再严密、放进最新一条消息里权重再高，本质上依然是概率性的软约束。对话拉长之后，模型还是有可能口头答应“已实机测试”却只跑了个单元测试，或者顺手忽略了你要求的范围限制。在我这套工作流里，语音宏之所以站得住脚，前提是身后站着上一篇搭好的 <code>verify-loop</code>、<code>review-loop</code> 和本地零强合闸门。</p>
+<p>落到日常使用，还有三条现实边界要提前防住。</p>
+<p>第一，单轮对话尽量只挂一个主片段，不要把互斥指令堆在一起。你同时说“抽统一层”和“锁定最小改动”，或者既要“只读摸底”又要“一键到发版”，模型收到相互打架的目标，往往会挑一条折中的路糊弄过去。把它们当作阶段开关来用，动手前选探索类，改代码时选约束类，卡壳时喊“停手重想”，交付前再切到自审和收尾。</p>
+<p>第二，不要试图死记硬背 28 条触发词。数量一过二十，开口那一秒就会犹豫“那个词叫同步重载实测还是实机重载看”，只要犹豫两秒，人就会放弃它、退回随口口述。更务实的用法是按二八定律，日常只把最常用的六到八条练成肌肉记忆，其余当工具箱备查。用满一两周后回头统计一次，几乎没触发过的直接删掉，念着别扭的改成嘴边最自然蹦出来的说法。</p>
+<p>第三，发现同一类约束靠口令反复喊还是失守，就立刻把它升级成程序拦截。比如密钥不能落盘、不能强行合并 PR、某个非正本目录不能直接修改，这些规矩喊再多遍口令也不如一条退出码为 1 的校验脚本可靠。</p>
+<p><strong>语音宏负责把模型推上正确轨道，真正锁死代码下限的，依然是程序执行的硬门禁。</strong></p>
+<p>下一次你深吸一口气，准备对着麦克风重新叮嘱一遍那些说了十次的老规矩时，先停半秒钟。<span class="end-mark" aria-hidden="true"></span></p>
+<h2 id="信源"><small>§ 06</small><a class="header-anchor" href="#信源">¶</a>信源</h2>
+<ul>
+<li>Karpathy（2025）：Andrej Karpathy 于 2025 年 2 月 2 日在 X 平台发布的关于 vibe coding 与 SuperWhisper 语音编程实践的公开帖。</li>
+<li>Gawande（2009）：Atul Gawande，《清单革命》（<em>The Checklist Manifesto: How to Get Things Right</em>），Metropolitan Books，2009。</li>
+<li>Haynes 等（2009）：Alex B. Haynes 等，<em>A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population</em>，<em>The New England Journal of Medicine</em>，2009（世界卫生组织安全手术核对清单 8 家医院临床评估）。</li>
+<li>Liu 等（2024）：Nelson F. Liu 等，<em>Lost in the Middle: How Language Models Use Long Contexts</em>，<em>Transactions of the Association for Computational Linguistics (TACL)</em>，2024 年第 12 卷第 157–173 页（arXiv 预印本发布于 2023 年 7 月）。</li>
+<li>Anthropic（2025）：Anthropic 官方工程文档，<em>Claude Code: Best practices for agentic coding</em>，2025（关于 Explore → Plan → Code 分阶段工作流与上下文管理）。</li>
+<li>本站关联文章：<a href="/2026/12/22/shift-left-and-review-loop/">Shift Left 与 Review Loop</a>（输出侧双轨验证与三层机械零强合防线）。</li>
+</ul>
+</div>
+    </div>
+  </div>
+
+  <footer class="feat-end page-wrap">
+    
+    <div class="tags">
+      <a href="/tags/AI/">AI</a><a href="/tags/Agent/">Agent</a><a href="/tags/Vibecoding/">Vibecoding</a><a href="/tags/Voxt/">Voxt</a>
+    </div>
+    
+    <nav class="next-pair" aria-label="上下篇">
+      
+        <a class="next-card" href="/archives/">
+          <span class="eyebrow">← NEWER</span>
+          <b>（这是最新一篇）</b>
+          <span class="eyebrow">回到目录</span>
+        </a>
+      
+      
+        
+        <a class="next-card" href="/2026/12/29/notational-interface/">
+          <span class="eyebrow">OLDER →</span>
+          <b>当软件不再缺按钮：从 notational interface 说起</b>
+          <span class="eyebrow">数字工具箱 · 2026.12.29</span>
+        </a>
+      
+    </nav>
+  </footer>
+</article>
+
+</main>
+<footer class="colophon">
+  <div class="page-wrap">
+    <div class="colophon-mast">MATSURI<small>© 2016–2027 马自立 · ISSUE 01 · 2026 AW</small></div>
+    <nav class="colophon-social" aria-label="社交链接">
+      <a href="https://github.com/MatsuriMW" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/Matsurimywaifu" target="_blank" rel="noopener">X</a><a href="https://www.xiaohongshu.com/user/profile/622da76b00000000100083ac" target="_blank" rel="noopener">小红书</a><a href="https://space.bilibili.com/10509882" target="_blank" rel="noopener">B 站</a><a href="https://steamcommunity.com/id/2530121681/" target="_blank" rel="noopener">Steam</a><a href="mailto:klauschen2799@gmail.com">邮箱</a>
+    </nav>
+    <div class="colophon-r">Hexo · Vercel<br><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="回到顶部">↑</button>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="看大图">
+  <div class="lightbox-top"><span id="lbCap"></span><button type="button" id="lbClose">CLOSE ×</button></div>
+  <div class="lightbox-stage"><img id="lbImg" alt=""></div>
+  <div class="lightbox-bot"><span>MATSURI · ISSUE 01 · 2026 AW</span><span>ESC 关闭</span></div>
+</div>
+
+
+<script src="/js/site.js?v=c496a732" defer></script>
+
+<script src="/js/widgets/runtime.js?v=0b7bacef" defer></script>
+
+<script src="/js/widgets/voice-macro-sim.js?v=32813d05" defer></script>
+
+
+
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/demo/*"}},{"not":{"href_matches":"/github/*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

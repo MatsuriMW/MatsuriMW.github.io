@@ -1,0 +1,464 @@
+/* voice-macro-sim —— 语音宏即时展开、末尾注入与防误触冲突模拟器 */
+.vm-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  height: 348px;
+  overflow: hidden;
+}
+
+.vm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  font: 400 10.5px/1.3 var(--f-mono);
+  letter-spacing: 0.06em;
+  color: #57564f;
+}
+
+.vm-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.vm-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 500 10px/1.2 var(--f-mono);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.vm-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+}
+
+.vm-swatch--pass {
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+}
+
+.vm-swatch--hold {
+  background: var(--yellow);
+  border: 1.5px solid var(--ink);
+}
+
+.vm-swatch--block {
+  background: #fdf4f4;
+  border: 2px dashed #9e2a2b;
+}
+
+.vm-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) 16px minmax(0, 1.82fr) 16px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  height: 212px;
+}
+
+.vm-node {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 11px;
+  background: var(--sheet);
+  border: 1px solid var(--rule2);
+  color: var(--ink);
+  min-width: 0;
+  transition: opacity 0.2s var(--ease), border-color 0.2s var(--ease), background-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.vm-node[data-state="pass"] {
+  border: 1.5px solid var(--ink);
+  background: var(--sheet);
+}
+
+.vm-node[data-state="hold"] {
+  border: 1.5px solid var(--ink);
+  background: #fbf8d2;
+}
+
+.vm-node[data-state="block"] {
+  border: 2px dashed #9e2a2b;
+  background: #fdf4f4;
+}
+
+.vm-node[data-state="idle"] {
+  border: 1px solid var(--rule2);
+  background: var(--table);
+}
+
+.vm-node.is-dim {
+  opacity: 0.42;
+}
+
+.vm-node.is-active {
+  transform: translateY(-2px);
+}
+
+.vm-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.vm-idx {
+  font: 500 10.5px/1 var(--f-mono);
+  color: #57564f;
+  font-variant-numeric: tabular-nums;
+}
+
+.vm-node-title {
+  margin: 7px 0 6px;
+  font: 600 12.5px/1.3 var(--f-zh);
+  color: var(--ink);
+}
+
+.vm-node-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  font: 400 11.5px/1.55 var(--f-body);
+  color: #272720;
+}
+
+.vm-spoken-line,
+.vm-expanded-text,
+.vm-inject-title,
+.vm-inject-desc {
+  margin: 0;
+}
+
+.vm-chip {
+  display: inline-block;
+  padding: 0 4px;
+  margin: 1px 0;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.vm-chip--match {
+  background: #fbf8d2;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+.vm-chip--hold {
+  background: var(--yellow);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+.vm-chip--plain {
+  background: var(--table);
+  border: 1px solid var(--rule2);
+  color: #46453e;
+}
+
+.vm-chip--conflict {
+  background: #fdf4f4;
+  border: 1.5px dashed #9e2a2b;
+  color: #7f1d1d;
+}
+
+.vm-expanded-text {
+  font: 400 11.5px/1.6 var(--f-body);
+  color: #272720;
+}
+
+.vm-inject-title {
+  font: 600 12px/1.35 var(--f-body);
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.vm-inject-desc {
+  font: 400 11px/1.5 var(--f-body);
+  color: #46453e;
+}
+
+.vm-node-foot {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(39, 39, 32, 0.14);
+  font: 400 10px/1.3 var(--f-mono);
+  color: #46453e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vm-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #57564f;
+}
+
+.vm-arrow svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.vm-arrow .vm-arrow-v {
+  display: none;
+}
+
+.vm-meters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  height: 52px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+
+.vm-meter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 9px;
+  background: var(--table);
+  border: 1px solid var(--rule2);
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.vm-meter[data-state="pass"] {
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+}
+
+.vm-meter[data-state="hold"] {
+  background: var(--yellow);
+  border: 1.5px solid var(--ink);
+}
+
+.vm-meter[data-state="block"] {
+  background: #fdf4f4;
+  border: 2px dashed #9e2a2b;
+}
+
+.vm-meter-name {
+  font: 400 10px/1.2 var(--f-mono);
+  color: #46453e;
+}
+
+.vm-meter-val {
+  font: 600 11.5px/1.25 var(--f-body);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vm-meter[data-state="block"] .vm-meter-val {
+  color: #7f1d1d;
+}
+
+/* 控件区 */
+.vm-controls {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vm-ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vm-scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vm-btn {
+  padding: 0 11px;
+  min-height: 36px;
+  font: 500 12px/1 var(--f-body);
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--rule2);
+  white-space: nowrap;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.vm-btn:hover {
+  border-color: var(--ink);
+}
+
+.vm-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.vm-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vm-btn--ghost {
+  background: transparent;
+}
+
+.vm-step-num {
+  display: inline-block;
+  min-width: 64px;
+  text-align: right;
+  font: 500 11px/1 var(--f-mono);
+  color: #46453e;
+  font-variant-numeric: tabular-nums;
+}
+
+.vm-diag {
+  display: flex;
+  align-items: center;
+  height: 62px;
+  padding: 8px 10px;
+  background: var(--sheet);
+  border: 1px solid var(--rule2);
+  font: 400 12.5px/1.55 var(--f-body);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.vm-diag-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 639px) {
+  .inline-fig.inline-interactive > .vm-stage {
+    padding: 12px;
+  }
+
+  .vm-stage {
+    height: 590px;
+    gap: 8px;
+  }
+
+  .vm-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding-bottom: 6px;
+  }
+
+  .vm-flow {
+    grid-template-columns: 1fr;
+    grid-template-rows: 116px 14px 168px 14px 144px;
+    height: 456px;
+  }
+
+  .vm-node {
+    padding: 8px 10px;
+  }
+
+  .vm-node-title {
+    margin: 5px 0 4px;
+    font-size: 12px;
+  }
+
+  .vm-expanded-text {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .vm-node-foot {
+    margin-top: 5px;
+    padding-top: 4px;
+  }
+
+  .vm-arrow .vm-arrow-h {
+    display: none;
+  }
+
+  .vm-arrow .vm-arrow-v {
+    display: block;
+  }
+
+  .vm-meters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: 52px;
+    gap: 5px;
+    padding-top: 6px;
+  }
+
+  .vm-meter {
+    padding: 4px 6px;
+  }
+
+  .vm-meter-val {
+    font-size: 10.5px;
+  }
+
+  .vm-controls {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .vm-scenarios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .vm-btn {
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+
+  .vm-ctrl-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vm-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .vm-diag {
+    height: 98px;
+    align-items: flex-start;
+  }
+
+  .vm-diag-text {
+    -webkit-line-clamp: 4;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vm-node,
+  .vm-meter,
+  .vm-btn {
+    transition-duration: 0.01ms;
+  }
+}
