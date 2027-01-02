@@ -64,7 +64,7 @@
         <button type="button" data-src="nautilus-spiral-promo-360p30.mp4">360p<small>1.1 MB</small></button>
         <button type="button" data-src="nautilus-spiral-promo-720p30.mp4">720p<small>2.4 MB</small></button>
         <button type="button" data-src="nautilus-spiral-promo-1080p30.mp4">1080p<small>4 MB</small></button>
-        <button type="button" data-src="nautilus-spiral-promo-4k30.mp4">4K<small>9.5 MB</small></button>
+        <button type="button" data-src="https://github.com/MatsuriMW/MatsuriMW.github.io/releases/download/media-demo-videos/nautilus-spiral-promo-4k30.mp4">4K<small>9.5 MB</small></button>
       </div>
     </div>
   </div>
@@ -88,7 +88,7 @@
     function pick(src, keep) {
       var t = v.currentTime, playing = !v.paused && !v.ended;
       btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.src === src)); });
-      if (v.currentSrc && v.currentSrc.split('/').pop() === src) return;
+      if (v.currentSrc && v.currentSrc.split('/').pop() === src.split('/').pop()) return;
       v.src = src;
       if (keep) v.addEventListener('loadedmetadata', function once() {
         v.removeEventListener('loadedmetadata', once);
@@ -100,7 +100,8 @@
     var saved = null;
     try { saved = localStorage.getItem('ns-demo-quality'); } catch (e) {}
     var small = window.matchMedia('(max-width: 700px)').matches || (navigator.connection && navigator.connection.saveData);
-    var start = btns.some(function (b) { return b.dataset.src === saved; }) ? saved : (small ? 'nautilus-spiral-promo-720p30.mp4' : 'nautilus-spiral-promo-1080p30.mp4');
+    var match = btns.find(function (b) { return b.dataset.src === saved || b.dataset.src.split('/').pop() === saved; });
+    var start = match ? match.dataset.src : (small ? 'nautilus-spiral-promo-720p30.mp4' : 'nautilus-spiral-promo-1080p30.mp4');
     pick(start, false);
     btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.src, true); }); });
   })();

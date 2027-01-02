@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/ask.mjs": { "includeFiles": "api/_data/**", "maxDuration": 60, "memory": 1024 },
+    "api/ask.mjs": { "includeFiles": "api/_data/*", "excludeFiles": "api/_data/english/**", "maxDuration": 60, "memory": 1024 },
     "api/english.mjs": { "includeFiles": "api/_data/english/**", "maxDuration": 120, "memory": 1024 }
   },
   "redirects": [
@@ -13,7 +13,9 @@
     { "source": "/portfolio/skills", "destination": "/skills/", "permanent": true },
     { "source": "/portfolio/skills/", "destination": "/skills/", "permanent": true },
     { "source": "/portfolio/telegram-companion", "destination": "/portfolio/", "permanent": true },
-    { "source": "/portfolio/telegram-companion/", "destination": "/portfolio/", "permanent": true }
+    { "source": "/portfolio/telegram-companion/", "destination": "/portfolio/", "permanent": true },
+    { "source": "/demo/agent-deck/agent-deck-demo-4k60.mp4", "destination": "https://github.com/MatsuriMW/MatsuriMW.github.io/releases/download/media-demo-videos/agent-deck-demo-4k60.mp4", "permanent": false },
+    { "source": "/demo/nautilus-spiral/nautilus-spiral-promo-4k30.mp4", "destination": "https://github.com/MatsuriMW/MatsuriMW.github.io/releases/download/media-demo-videos/nautilus-spiral-promo-4k30.mp4", "permanent": false }
   ],
   "headers": [
     {
